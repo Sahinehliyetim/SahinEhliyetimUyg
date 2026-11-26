@@ -1,912 +1,220 @@
 <!doctype html>
 <html lang="tr">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-    <title>İlk Yardım Konu Anlatımı</title>
-
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1813888095277705"
-     crossorigin="anonymous"></script>
-
-    <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-
-      <!-- Google Font -->
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-<!-- Font Awesome Icons -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <style>
-      /* GENEL TEMA */
-
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-        font-family: "Poppins", sans-serif;
-      }
-      .main-title {
-        background: white;
-        border-radius: 25px;
-        padding: 25px;
-        margin-bottom: 25px;
-        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
-        text-align: center;
-      }
-
-      .main-title h1 {
-        color: var(--green);
-        font-size: 32px;
-        margin-bottom: 12px;
-      }
-
-      .info {
-        background: #1f4037;
-        color: white;
-        padding: 12px 20px;
-        border-radius: 18px;
-        font-size: 14px;
-        display: inline-block;
-      }
-
-      
-      /* üst banner sistemi back-btn:active e kadar */
-      :root {
-  --primary: #1B2FAF;
-  --secondary: #D62828;
-  --bg: #F4F6FB;
-  --card: #ffffff;
-  --text: #1e293b;
-  --muted: #64748b;
-  --radius: 18px;
-  --shadow: 0 10px 30px rgba(0,0,0,.08);
-}
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  transition: .3s;
-  padding-top: env(safe-area-inset-top);
-
-
-}
-      /* ÜST BAR */
-
-   .top-bar {
-  background: linear-gradient(135deg,var(--primary),#3b5bfd);
-  color: white;
-
-  padding: 15px 18px;
-  padding-top: calc(15px + env(safe-area-inset-top));
-
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-
-  border-radius: 0 0 25px 25px;
-  box-shadow: var(--shadow);
-
-  margin-top: 15px;
-}
-
-
-.top-bar h2 {
-  margin: 0;
-  font-size: 20px;
-  font-weight: 600;
-}
-
-.top-icons {
-  display: flex;
-  gap: 15px;
-}
-
-.top-icons i {
-  font-size: 20px;
-  cursor: pointer;
-  transition: .3s;
-}
-
-.top-icons i:hover {
-  transform: scale(1.2);
-}
-
-
-/* BACK BUTTON */
-
-/* HEADER FIX */
-
-.top-bar{
-  position: relative;
-  justify-content: center;
-}
-
-/* BACK BUTTON FIXED */
-
-.back-btn{
-  position: absolute;
-  left: 15px;
-  top: 50%;
-  transform: translateY(-50%);
-
-  background: rgba(255,255,255,0.18);
-  border: none;
-  color: white;
-
-  width: 38px;
-  height: 38px;
-
-  border-radius: 50%;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  font-size: 16px;
-  cursor: pointer;
-
-  transition: .25s;
-  backdrop-filter: blur(6px);
-}
-
-.back-btn:hover{
-  background: rgba(255,255,255,0.28);
-}
-
-.back-btn:active{
-  transform: translateY(-50%) scale(.9);
-}
-
-      /* ANA ALAN */
-
-      .container {
-        max-width: 900px;
-        margin: auto;
-        padding: 25px;
-        animation: fade 0.7s ease;
-      }
-
-      @keyframes fade {
-        from {
-          opacity: 0;
-          transform: translateY(25px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
-      }
-
-      /* BAŞLIK KUTUSU */
-
-      .main-box {
-        background: white;
-        border-radius: 25px;
-        padding: 28px;
-        margin-bottom: 25px;
-        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
-        text-align: center;
-      }
-
-      .main-box h1 {
-        color: #1f4037;
-        margin-bottom: 10px;
-      }
-
-      .main-box p {
-        font-size: 15px;
-        color: #555;
-      }
-
-      /* KONU KARTLARI */
-
-      .topic {
-        background: white;
-        border-radius: 22px;
-        padding: 25px;
-        margin-bottom: 22px;
-        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
-        transition: 0.35s;
-      }
-
-      .topic:hover {
-        transform: translateY(-6px);
-        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.18);
-      }
-
-      .topic h3 {
-        color: #1f4037;
-        margin-bottom: 12px;
-      }
-
-      .topic p {
-        line-height: 1.8;
-        font-size: 15px;
-        margin-bottom: 12px;
-      }
-
-      /* ÖRNEK */
-
-      .example {
-        background: #e9f7ec;
-        border-left: 5px solid #1f4037;
-        padding: 14px;
-        border-radius: 12px;
-        font-size: 14px;
-      }
-
-
-
-      /* ================= MODERN HEADER ================= */
-
-.app-header{
-
-
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-
-  padding:14px 18px;
-
-  background:linear-gradient(
-    135deg,
-    #2563eb,
-    #3b82f6,
-    #06b6d4
-  );
-
-  border-radius:0 0 22px 22px;
-
-  box-shadow:0 8px 25px rgba(0,0,0,.18);
-
-  backdrop-filter: blur(10px);
-}
-
-
-/* SOL TARAF */
-
-.header-left{
-  display:flex;
-  align-items:center;
-  gap:10px;
-}
-
-.app-logo{
-  font-size:22px;
-}
-
-.app-title{
-  font-size:18px;
-  font-weight:700;
-  color:white;
-  letter-spacing:.5px;
-}
-
-
-/* SAĞ TARAF */
-
-.header-right{
-  display:flex;
-  gap:8px;
-}
-
-.header-btn{
-  width:34px;
-  height:34px;
-
-  border:none;
-  border-radius:50%;
-
-  background:rgba(255,255,255,.18);
-  color:white;
-
-  font-size:16px;
-  cursor:pointer;
-
-  display:flex;
-  align-items:center;
-  justify-content:center;
-
-  transition:.25s;
-}
-
-.header-btn:hover{
-  background:rgba(255,255,255,.35);
-  transform:scale(1.1);
-}
-
-
-/* DARK MODE */
-
-body.dark .app-header{
-  background:linear-gradient(
-    135deg,
-    #020617,
-    #020b2a,
-    #020f3a
-  );
-}
-
-
-.app-header{
-  position: relative;
-}
-
-.app-title{
-  margin-left: 45px; /* Ok kadar boşluk bırakır */
-  font-weight: 600;
-  font-size: 17px;
-}
-
-body.dark .topic{
-  background:linear-gradient(
-    135deg,
-    #020617,
-    #020b2a,
-    #020f3a
-  );
-  color: white;
-}
-
-body.dark .topic p{
-  background:linear-gradient(
-    135deg,
-    #020617,
-    #020b2a,
-    #020f3a
-  );
-  color: white;
-}
-
-body.dark .main-title{
-  background:linear-gradient(
-    135deg,
-    #020617,
-    #020b2a,
-    #020f3a
-  );
-  color: white;
-}
-
-body.dark .example{
-  background:linear-gradient(
-    135deg,
-    #020617,
-    #020b2a,
-    #020f3a
-  );
-  color: white;
-}
-
-body.dark{
-  background:linear-gradient(
-    135deg,
-    #020617,
-    #020b2a,
-    #020f3a
-  );
-}
-
-      .app-header{
-    position: sticky;
-    z-index: 999;
-
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-
-    padding:18px 18px 16px;
-
-    background:linear-gradient(
-        135deg,
-        #050505 0%,
-        #101010 40%,
-        #1a1a1a 70%,
-        #f4b400 180%
-    );
-
-    border-bottom-left-radius:24px;
-    border-bottom-right-radius:24px;
-
-    border-bottom:2px solid rgba(255,200,0,.35);
-
-    box-shadow:
-        0 8px 25px rgba(0,0,0,.35),
-        inset 0 -1px rgba(255,215,0,.18);
-
-    backdrop-filter: blur(18px);
-}
-
-.app-header::before{
-    content:'';
-    position:absolute;
-    inset:0;
-    background:radial-gradient(
-        circle at top right,
-        rgba(255,200,0,.18),
-        transparent 35%
-    );
-    pointer-events:none;
-}
-
-.app-title{
-    font-size:24px;
-    font-weight:900;
-    color:#fff;
-    letter-spacing:.5px;
-    text-shadow:0 0 16px rgba(255,200,0,.25);
-}
-
-.app-title::first-letter{
-    color:#f4b400;
-}
-
-.back-btn{
-    width:46px;
-    height:46px;
-    border:none;
-    border-radius:50%;
-
-    background:rgba(255,255,255,.08);
-    backdrop-filter:blur(12px);
-
-    color:#f4b400;
-    font-size:20px;
-    cursor:pointer;
-
-    display:flex;
-    align-items:center;
-    justify-content:center;
-
-    transition:.25s ease;
-
-    box-shadow:
-        inset 0 1px rgba(255,255,255,.12),
-        0 4px 14px rgba(0,0,0,.25);
-}
-
-.back-btn:hover{
-    transform:translateY(-2px) scale(1.05);
-    background:#f4b400;
-    color:#000;
-    box-shadow:0 8px 20px rgba(255,200,0,.35);
-}
-
-/* TÜM KOPYALAMA / SEÇMEYİ KAPAT */
-
-*{
-  -webkit-user-select:none !important;
-  -moz-user-select:none !important;
-  -ms-user-select:none !important;
-  user-select:none !important;
-
-  -webkit-touch-callout:none !important;
-  -webkit-tap-highlight-color:transparent !important;
-}
-
-
-/* ŞAHİN HEADER */
-
-.seh-header-wrap{
-
-    position:sticky;
-    top:0;
-    z-index:99999;
-
-    width:100%;
-    height:78px;
-
-    display:flex;
-    align-items:flex-start;
-
-    padding:12px 18px;
-
-    background:linear-gradient(
-        135deg,
-        #050505 0%,
-        #101010 45%,
-        #1a1a1a 75%,
-        #f4b400 220%
-    );
-
-    border-bottom-left-radius:26px;
-    border-bottom-right-radius:26px;
-
-    border-bottom:2px solid rgba(255,200,0,.22);
-
-    box-shadow:
-        0 8px 25px rgba(0,0,0,.30),
-        inset 0 -1px rgba(255,215,0,.10);
-
-    overflow:hidden;
-}
-
-.seh-header-wrap::before{
-
-    content:'';
-
-    position:absolute;
-    inset:0;
-
-    background:radial-gradient(
-        circle at top right,
-        rgba(255,200,0,.15),
-        transparent 40%
-    );
-
-    pointer-events:none;
-}
-
-/* GERİ BUTONU */
-
-.seh-back-button{
-
-    width:50px;
-    height:50px;
-
-    border:none;
-
-    border-radius:18px;
-
-    background:rgba(255,255,255,.05);
-
-    color:#facc15;
-
-    font-size:19px;
-
-    display:flex;
-    align-items:center;
-    justify-content:center;
-
-    cursor:pointer;
-
-    position:relative;
-    z-index:2;
-
-    outline:none;
-
-    -webkit-tap-highlight-color:transparent;
-
-    box-shadow:
-        inset 0 1px rgba(255,255,255,.05),
-        0 4px 12px rgba(0,0,0,.18);
-}
-
-.seh-back-button:active{
-    transform:scale(.96);
-}
-
-html,
-body{
-    margin:0 !important;
-    padding:0 !important;
-    overflow-x:hidden;
-}
-
-/* Kamera boşluğunu sıfırla */
-
-body{
-    padding-top:0 !important;
-}
-
-/* HEADER */
-
-.seh-header-wrap{
-    margin-top:0 !important;
-    top:0 !important;
-}
-    </style>
-  
-<style id="seh-topic-modern-v9">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>İlk Yardım Konu Anlatımı</title>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1813888095277705" crossorigin="anonymous"></script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+<style>/* Temel değişkenler ve sayfa */
 :root{--yellow:#f3c742;--yellow-strong:#dcae19;--yellow-soft:#fff6d8;--bg:#f8f8f5;--card:#fff;--text:#181815;--muted:#76766f;--line:#e7e5dc;--shadow:0 12px 34px rgba(28,27,20,.07)}
 body.dark{--bg:#11110f;--card:#191916;--text:#f5f3e9;--muted:#aaa89e;--line:#32312a;--yellow-soft:#332d16;--shadow:0 14px 38px rgba(0,0,0,.32)}
-html,body{max-width:100%;overflow-x:hidden!important} body{margin:0!important;background:var(--bg)!important;color:var(--text)!important;font-family:Manrope,system-ui,sans-serif!important;padding-bottom:30px!important}
+*{box-sizing:border-box;-webkit-user-select:none!important;-moz-user-select:none!important;-ms-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important;-webkit-tap-highlight-color:transparent!important}html,body{max-width:100%;overflow-x:hidden!important;margin:0!important;padding:0!important}body{background:var(--bg)!important;color:var(--text)!important;font-family:Manrope,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;padding-bottom:calc(95px + env(safe-area-inset-bottom))!important;transition:background-color .2s ease,color .2s ease}
+/* Header */
 .seh-header-wrap,.seh-header-wrap::before,.seh-header-wrap::after{background:var(--bg)!important;background-image:none!important;border:0!important;box-shadow:none!important;color:var(--text)!important}
-.seh-header-wrap{position:sticky!important;top:0!important;z-index:100!important;height:56px!important;width:min(100%,760px)!important;margin:0 auto!important;padding:0 15px!important;display:grid!important;grid-template-columns:36px 1fr 36px!important;align-items:center!important;gap:9px!important}
-.seh-back-button{width:36px!important;height:36px!important;border:1px solid var(--line)!important;border-radius:12px!important;background:var(--card)!important;color:var(--text)!important;display:grid!important;place-items:center!important;font-size:12px!important;box-shadow:0 5px 14px rgba(28,27,20,.06)!important}
-.seh-header-title{display:flex!important;justify-content:center!important;align-items:center!important;gap:7px!important;font-size:14px!important;font-weight:800!important;color:var(--text)!important}
-.seh-title-icon{width:28px!important;height:28px!important;border-radius:9px!important;background:var(--yellow-soft)!important;color:var(--yellow-strong)!important;display:grid!important;place-items:center!important;font-size:11px!important}
-.container{width:min(100%,760px)!important;box-sizing:border-box!important;margin:0 auto!important;padding:10px 15px 30px!important}
-.main-title{background:linear-gradient(135deg,var(--card),var(--yellow-soft))!important;border:1px solid var(--line)!important;border-radius:23px!important;box-shadow:var(--shadow)!important;padding:18px!important;margin:4px 0 14px!important}
-.main-title h1{display:flex!important;align-items:center!important;gap:9px!important;color:var(--text)!important;font-size:20px!important;line-height:1.2!important;margin:0 0 10px!important;letter-spacing:-.4px!important}
-.main-title .info{background:var(--card)!important;border:1px solid var(--line)!important;color:var(--muted)!important;border-radius:13px!important;padding:10px 12px!important;font-size:10px!important;line-height:1.5!important}
-.grid,.topic{display:grid;gap:10px}
-.card,.topic{background:var(--card)!important;color:var(--text)!important;border:1px solid var(--line)!important;border-radius:19px!important;box-shadow:var(--shadow)!important;padding:16px!important;margin:0 0 10px!important}
-.card h3,.topic h3{display:flex!important;align-items:center!important;gap:8px!important;color:var(--text)!important;font-size:14px!important;line-height:1.3!important;margin:0 0 9px!important}
-.topic-heading-icon{width:30px;height:30px;border-radius:10px;background:var(--yellow-soft);color:var(--yellow-strong);display:inline-grid;place-items:center;font-size:12px;flex:0 0 30px}
-.card p,.topic p{color:var(--muted)!important;font-size:10.5px!important;line-height:1.65!important;margin:0 0 9px!important}
-.example{background:var(--yellow-soft)!important;color:var(--text)!important;border:1px solid var(--line)!important;border-radius:13px!important;padding:11px 12px!important;font-size:10px!important;line-height:1.55!important}
-body.dark .seh-header-wrap,body.dark .seh-header-spacer{background:var(--bg)!important}
-body.dark .main-title,body.dark .card,body.dark .topic,body.dark .main-title .info{background:var(--card)!important;color:var(--text)!important;border-color:var(--line)!important}
-body.dark .example{background:var(--yellow-soft)!important;color:var(--text)!important;border-color:var(--line)!important}
-@media(min-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.topic{margin-bottom:12px}}
-@media(max-width:520px){.container{padding:8px 12px 26px!important}.main-title{padding:15px!important;border-radius:19px!important}.main-title h1{font-size:18px!important}.card,.topic{padding:14px!important;border-radius:17px!important}.card h3,.topic h3{font-size:12px!important}.card p,.topic p{font-size:9.5px!important;line-height:1.58!important}.example{font-size:9px!important}}
-</style>
-
-<style id="seh-unified-header-v10">
-:root{--yellow:#f3c742;--yellow-strong:#dcae19;--yellow-soft:#fff6d8;--bg:#f8f8f5;--card:#fff;--text:#181815;--muted:#76766f;--line:#e7e5dc;}
-body.dark{--bg:#11110f;--card:#191916;--text:#f5f3e9;--muted:#aaa89e;--line:#32312a;--yellow-soft:#332d16;}
-.seh-header-wrap,.seh-header-wrap::before,.seh-header-wrap::after{background:var(--bg)!important;background-image:none!important;border:0!important;box-shadow:none!important;color:var(--text)!important;}
-.seh-header-wrap{position:sticky!important;top:0!important;z-index:9999!important;height:56px!important;width:min(100%,760px)!important;margin:0 auto!important;padding:0 15px!important;display:grid!important;grid-template-columns:36px 1fr 36px!important;align-items:center!important;gap:9px!important;box-sizing:border-box!important;}
-.seh-back-button{width:36px!important;height:36px!important;border:1px solid var(--line)!important;border-radius:12px!important;background:var(--card)!important;color:var(--text)!important;display:grid!important;place-items:center!important;font-size:12px!important;box-shadow:0 5px 14px rgba(28,27,20,.06)!important;transition:transform .18s ease,background .18s ease!important;}
-.seh-back-button:active{transform:scale(.94)!important;background:var(--yellow-soft)!important;}
-.seh-header-title{display:flex!important;justify-content:center!important;align-items:center!important;gap:7px!important;font-size:14px!important;font-weight:800!important;color:var(--text)!important;white-space:nowrap!important;}
-.seh-title-icon{width:28px!important;height:28px!important;border-radius:9px!important;background:var(--yellow-soft)!important;color:var(--yellow-strong)!important;display:grid!important;place-items:center!important;font-size:11px!important;flex:0 0 28px!important;}
-.seh-header-spacer{width:36px!important;height:36px!important;}
-</style>
-
-<style id="seh-modern-content-v10">
-html,body{max-width:100%;overflow-x:hidden!important;}
-body{background:var(--bg)!important;color:var(--text)!important;font-family:Manrope,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;}
-body.dark{background:var(--bg)!important;color:var(--text)!important;}
-.container{width:min(100%,760px)!important;max-width:760px!important;margin:0 auto!important;padding:16px 15px 32px!important;box-sizing:border-box!important;}
-.main-title,.hero{background:linear-gradient(135deg,var(--card),var(--yellow-soft))!important;border:1px solid var(--line)!important;border-radius:22px!important;box-shadow:0 12px 34px rgba(28,27,20,.07)!important;color:var(--text)!important;}
-.main-title{padding:18px!important;margin:0 0 12px!important;}
-.main-title h1,.hero h1{color:var(--text)!important;margin:0 0 7px!important;font-size:21px!important;line-height:1.2!important;font-weight:850!important;letter-spacing:-.4px!important;}
-.main-title .info{display:flex!important;align-items:center!important;gap:7px!important;background:var(--card)!important;border:1px solid var(--line)!important;border-radius:12px!important;padding:9px 11px!important;color:var(--muted)!important;font-size:10.5px!important;line-height:1.45!important;}
-.main-title .info i{color:var(--yellow-strong)!important;}
-.grid,.container .list{display:grid!important;grid-template-columns:1fr!important;gap:10px!important;}
-.card,.topic,.tip,.download-card,.info-card,.news-card{background:var(--card)!important;color:var(--text)!important;border:1px solid var(--line)!important;border-radius:19px!important;box-shadow:0 10px 28px rgba(28,27,20,.055)!important;transition:none!important;transform:none!important;}
-.card,.topic{padding:16px!important;margin:0 0 10px!important;}
-.card h3,.topic h3,.tip h4,.download-card h3,.info-card h3,.news-content h3{color:var(--text)!important;}
-.card h3,.topic h3{font-size:14px!important;line-height:1.35!important;margin:0 0 8px!important;font-weight:850!important;display:flex!important;align-items:center!important;gap:8px!important;}
-.topic-heading-icon{color:var(--yellow-strong)!important;font-size:13px!important;flex:0 0 auto!important;}
-.card p,.topic p,.tip p,.download-card p,.info-card p,.hero p,.desc{color:var(--muted)!important;font-size:11px!important;line-height:1.65!important;}
-.example{margin-top:10px!important;padding:10px 11px!important;background:var(--yellow-soft)!important;border:1px solid var(--line)!important;border-radius:12px!important;color:var(--text)!important;font-size:10.5px!important;line-height:1.55!important;}
-.example b{color:var(--yellow-strong)!important;}
-.hero{padding:18px!important;margin:14px 15px 12px!important;}
-.hero .badge,.hero .hero-kicker{display:inline-flex!important;align-items:center!important;gap:7px!important;background:var(--yellow-soft)!important;color:var(--yellow-strong)!important;border:1px solid var(--line)!important;border-radius:999px!important;padding:7px 10px!important;font-size:9.5px!important;font-weight:800!important;margin-bottom:9px!important;}
-.download-card,.info-card,.tip{padding:16px!important;margin:0!important;}
-.download-card .icon,.info-card .icon-box{width:44px!important;height:44px!important;border-radius:13px!important;background:var(--yellow-soft)!important;color:var(--yellow-strong)!important;display:grid!important;place-items:center!important;font-size:17px!important;margin:0 0 11px!important;}
-.download-card .red,.download-card .blue,.download-card .yellow,.download-card .green,.info-card .red,.info-card .blue,.info-card .yellow,.info-card .green{background:var(--yellow-soft)!important;color:var(--yellow-strong)!important;}
-.download-card h3,.info-card h3{font-size:14px!important;margin:0 0 6px!important;font-weight:850!important;}
-.download-btn,.news-btn{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;background:var(--yellow)!important;color:#181815!important;border:0!important;border-radius:11px!important;padding:9px 13px!important;font-size:10px!important;font-weight:850!important;text-decoration:none!important;box-shadow:none!important;transition:transform .16s ease!important;}
-.download-btn:active,.news-btn:active{transform:scale(.96)!important;}
-.tip{display:block!important;}
-.tip h4{font-size:13px!important;display:flex!important;align-items:center!important;gap:8px!important;margin:0 0 6px!important;}
-.tip h4 i{color:var(--yellow-strong)!important;}
-.contact-box{display:flex!important;align-items:center!important;gap:10px!important;padding:10px!important;background:var(--yellow-soft)!important;border:1px solid var(--line)!important;border-radius:13px!important;color:var(--text)!important;}
-.contact-icon{width:32px!important;height:32px!important;border-radius:10px!important;background:var(--yellow)!important;color:#181815!important;display:grid!important;place-items:center!important;}
-.contact-box a{color:var(--text)!important;font-size:11px!important;font-weight:750!important;}
-.footer{color:var(--muted)!important;text-align:center!important;font-size:9px!important;padding:0 15px 25px!important;}
-body.dark .main-title,body.dark .hero{box-shadow:0 14px 38px rgba(0,0,0,.25)!important;}
-body.dark .card,body.dark .topic,body.dark .tip,body.dark .download-card,body.dark .info-card,body.dark .news-card{box-shadow:0 12px 30px rgba(0,0,0,.22)!important;}
-@media(max-width:520px){.container{padding-left:11px!important;padding-right:11px!important}.hero{margin-left:11px!important;margin-right:11px!important}.main-title h1,.hero h1{font-size:19px!important;}.card,.topic,.tip,.download-card,.info-card{padding:14px!important;border-radius:17px!important;}}
-</style>
-<style id="seh-scroll-style-v10">.seh-scroll-v10{position:fixed!important;right:14px!important;bottom:18px!important;width:40px!important;height:40px!important;border:1px solid var(--line)!important;border-radius:13px!important;background:var(--card)!important;color:var(--text)!important;display:grid!important;place-items:center!important;z-index:999!important;box-shadow:0 10px 24px rgba(0,0,0,.14)!important;opacity:0!important;visibility:hidden!important;transform:translateY(12px) scale(.92)!important;transition:opacity .22s ease,transform .22s ease,visibility .22s ease,background .16s ease!important}.seh-scroll-v10.show{opacity:1!important;visibility:visible!important;transform:translateY(0) scale(1)!important}.seh-scroll-v10:active{background:var(--yellow)!important;color:#181815!important;transform:scale(.94)!important}</style>
-<style id="seh-darkmode-unified-fix">
-/* Unified Şahin Ehliyetim dark mode fixes */
-html, body { background: var(--bg, #f8fafc); }
-body.dark, body.dark html { background: #11110f !important; color: #f5f3e9 !important; }
-body.dark .bottom-nav {
-  background: rgba(25, 25, 22, .97) !important;
-  border-color: rgba(244, 196, 48, .22) !important;
-  box-shadow: 0 16px 38px rgba(0, 0, 0, .42) !important;
-}
-body.dark .bottom-nav button { color: #aaa89e !important; background: transparent !important; }
-body.dark .bottom-nav button.active {
-  background: linear-gradient(135deg, #ffd84d, #f4c430) !important;
-  color: #27220f !important;
-}
-body.dark .bottom-nav .premium-btn { color: #f4c430 !important; }
-body.dark .bottom-nav button:not(.active):hover { color: #f4c430 !important; background: #332d16 !important; }
-body.dark .premium-modal, body.dark .premium-box-modern, body.dark .choice-card,
-body.dark .modal-content, body.dark .popup, body.dark .popup-content,
-body.dark .premium-popup, body.dark .ad-popup, body.dark .watch-ad-popup {
-  background: #191916 !important; color: #f5f3e9 !important; border-color: #32312a !important;
-}
-body.dark .premium-modal *, body.dark .premium-box-modern *, body.dark .choice-card *,
-body.dark .modal-content *, body.dark .popup *, body.dark .popup-content *,
-body.dark .premium-popup *, body.dark .ad-popup *, body.dark .watch-ad-popup * { color: inherit; }
-body.dark .premium-modal p, body.dark .premium-box-modern .desc,
-body.dark .choice-card p, body.dark .popup p, body.dark .popup-content p { color: #aaa89e !important; }
-</style>
-
-<style id="seh-premium-popup-v2">
-.premium-modal{position:fixed!important;inset:0!important;display:none;align-items:center!important;justify-content:center!important;padding:18px!important;background:rgba(9,9,7,.72)!important;backdrop-filter:blur(12px)!important;-webkit-backdrop-filter:blur(12px)!important;z-index:10001!important;}
-.premium-modal[style*="display: flex"],.premium-modal[style*="display:flex"],.premium-modal.open{display:flex!important;}
-.premium-box-modern{position:relative!important;width:min(100%,420px)!important;padding:22px!important;border:1px solid rgba(244,196,48,.38)!important;border-radius:28px!important;background:linear-gradient(145deg,#fffdf5 0%,#fff7d6 100%)!important;color:#171717!important;box-shadow:0 30px 90px rgba(0,0,0,.38),0 10px 30px rgba(244,196,48,.12)!important;overflow:hidden!important;}
-.premium-box-modern:before{content:"";position:absolute;left:-70px;top:-85px;width:190px;height:190px;border-radius:50%;background:rgba(244,196,48,.18);filter:blur(3px);pointer-events:none;}
-.premium-box-modern>*{position:relative;z-index:1;}
-.premium-modal-head{display:flex!important;align-items:center!important;gap:13px!important;margin-bottom:18px!important;}
-.premium-modal-icon{width:52px!important;height:52px!important;flex:0 0 52px!important;border-radius:17px!important;display:grid!important;place-items:center!important;background:linear-gradient(135deg,#ffd84d,#f4c430)!important;color:#27220f!important;font-size:20px!important;box-shadow:0 10px 25px rgba(244,196,48,.28)!important;}
-.premium-modal-title h3,.premium-box-modern h3{margin:0!important;color:#171717!important;font-size:19px!important;font-weight:800!important;line-height:1.2!important;}
-.premium-modal-title p,.premium-box-modern .desc{margin:4px 0 0!important;color:#77766f!important;font-size:10.5px!important;line-height:1.55!important;}
-.choice-card{position:relative!important;display:flex!important;align-items:center!important;gap:13px!important;margin:10px 0!important;padding:15px!important;border-radius:19px!important;cursor:pointer!important;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease!important;}
-.choice-card:hover{transform:translateY(-2px)!important;box-shadow:0 12px 25px rgba(28,27,20,.10)!important;}
-.choice-card.ad{background:linear-gradient(135deg,#fff 0%,#f5f8ff 100%)!important;border:1px solid #d6dfed!important;}
-.choice-card.premium{background:linear-gradient(135deg,#fff8d8 0%,#ffefaa 100%)!important;border:1px solid #e4b72b!important;}
-.choice-icon{width:44px!important;height:44px!important;flex:0 0 44px!important;border-radius:14px!important;display:grid!important;place-items:center!important;font-size:17px!important;}
-.choice-card.ad .choice-icon{background:#e8f1ff!important;color:#2563eb!important;}
-.choice-card.premium .choice-icon{background:#f4c430!important;color:#27220f!important;}
-.choice-copy{min-width:0!important;}
-.choice-head{font-size:12.5px!important;font-weight:800!important;color:#171717!important;}
-.choice-copy p,.choice-card p{margin:4px 0 0!important;font-size:9.5px!important;line-height:1.55!important;color:#77766f!important;}
-.choice-arrow{margin-left:auto!important;color:#a17b00!important;font-size:12px!important;}
-.cancel-btn{width:100%!important;margin-top:13px!important;padding:12px!important;border:1px solid #dedbd0!important;border-radius:15px!important;background:#f4f1e7!important;color:#55534b!important;font-size:10.5px!important;font-weight:800!important;cursor:pointer!important;}
-body.dark .premium-modal{background:rgba(0,0,0,.78)!important;}
-body.dark .premium-box-modern{background:linear-gradient(145deg,#191916 0%,#27261e 100%)!important;border-color:rgba(244,196,48,.34)!important;color:#f7f6ef!important;box-shadow:0 30px 90px rgba(0,0,0,.68)!important;}
-body.dark .premium-box-modern:before{background:rgba(244,196,48,.10)!important;}
-body.dark .premium-modal-title h3,body.dark .premium-box-modern h3,body.dark .choice-head{color:#f7f6ef!important;}
-body.dark .premium-modal-title p,body.dark .premium-box-modern .desc,body.dark .choice-copy p,body.dark .choice-card p{color:#aaa89e!important;}
-body.dark .choice-card.ad{background:linear-gradient(135deg,#1b2633,#18202a)!important;border-color:#344a61!important;}
-body.dark .choice-card.ad .choice-icon{background:#233b55!important;color:#9fc4ff!important;}
-body.dark .choice-card.premium{background:linear-gradient(135deg,#332d16,#433812)!important;border-color:#a77d08!important;}
-body.dark .choice-card.premium .choice-icon{background:#f4c430!important;color:#27220f!important;}
-body.dark .choice-arrow{color:#f4c430!important;}
-body.dark .cancel-btn{background:#24231e!important;color:#aaa89e!important;border-color:#3b392f!important;}
+.seh-header-wrap{position:sticky!important;top:0!important;z-index:9999!important;height:56px!important;width:min(100%,760px)!important;margin:0 auto!important;padding:0 15px!important;display:grid!important;grid-template-columns:36px 1fr 36px!important;align-items:center!important;gap:9px!important;box-sizing:border-box!important}
+.seh-back-button{width:36px!important;height:36px!important;border:1px solid var(--line)!important;border-radius:12px!important;background:var(--card)!important;color:var(--text)!important;display:grid!important;place-items:center!important;font-size:12px!important;box-shadow:0 5px 14px rgba(28,27,20,.06)!important;transition:transform .18s ease,background-color .18s ease!important}
+.seh-back-button:active{transform:scale(.94)!important;background:var(--yellow-soft)!important}
+.seh-header-title{display:flex!important;justify-content:center!important;align-items:center!important;gap:7px!important;font-size:14px!important;font-weight:800!important;color:var(--text)!important;white-space:nowrap!important}
+.seh-title-icon{width:28px!important;height:28px!important;border-radius:9px!important;background:var(--yellow-soft)!important;color:var(--yellow-strong)!important;display:grid!important;place-items:center!important;font-size:11px!important;flex:0 0 28px!important}
+.seh-header-spacer{width:36px!important;height:36px!important}
+/* Main content */
+.container{width:min(100%,760px)!important;max-width:760px!important;margin:0 auto!important;padding:16px 15px 32px!important;box-sizing:border-box!important}
+.main-title{background:linear-gradient(135deg,var(--card),var(--yellow-soft))!important;border:1px solid var(--line)!important;border-radius:22px!important;box-shadow:0 12px 34px rgba(28,27,20,.07)!important;color:var(--text)!important;padding:18px!important;margin:0 0 12px!important}
+.main-title h1{display:flex!important;align-items:center!important;gap:9px!important;color:var(--text)!important;margin:0 0 7px!important;font-size:21px!important;line-height:1.2!important;font-weight:850!important;letter-spacing:-.4px!important}
+.main-title .info{display:flex!important;align-items:center!important;gap:7px!important;background:var(--card)!important;border:1px solid var(--line)!important;border-radius:12px!important;padding:9px 11px!important;color:var(--muted)!important;font-size:10.5px!important;line-height:1.45!important}
+.main-title .info i{color:var(--yellow-strong)!important}
+.topic-heading-icon{color:var(--yellow-strong)!important;font-size:13px!important;flex:0 0 auto!important}
+/* Learning structure */
+.traffic-learning{display:grid;gap:13px;margin:0 0 22px}
+.traffic-learning-intro{background:var(--card);border:1px solid var(--line);border-radius:19px;padding:16px;box-shadow:var(--shadow)}
+.traffic-learning-kicker{display:inline-flex;align-items:center;gap:6px;padding:6px 9px;border-radius:30px;background:var(--yellow-soft);color:var(--yellow-strong);font-size:10px;font-weight:800;margin-bottom:9px}
+.traffic-learning-intro h2{font-size:17px;line-height:1.35;color:var(--text);margin:0 0 7px}
+.traffic-learning-intro p{font-size:11px;line-height:1.7;color:var(--muted);margin:0}
+.traffic-lesson{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+.traffic-lesson-heading{display:flex;align-items:center;gap:10px;padding:14px;border-bottom:1px solid var(--line)}
+.traffic-lesson-number{width:31px;height:31px;display:grid;place-items:center;border-radius:10px;background:var(--yellow-soft);color:var(--yellow-strong);font-size:11px;font-weight:900;flex:0 0 31px}
+.traffic-lesson-title{min-width:0;flex:1}
+.traffic-lesson-title strong{display:block;color:var(--text);font-size:12px}
+.traffic-lesson-title small{display:block;color:var(--muted);font-size:9px;margin-top:3px}
+.traffic-listen-button{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--yellow);color:#181815;font:800 9px Poppins,sans-serif;cursor:pointer;white-space:nowrap}
+.traffic-listen-button:active{transform:scale(.96)}
+.traffic-listen-button.is-playing{background:#24200b;color:#ffe66b;border-color:#24200b}
+.traffic-lesson-body{padding:12px 14px 15px}
+.traffic-lesson-body h4{font-size:11px;color:var(--text);margin:14px 0 6px}
+.traffic-lesson-body p,.traffic-lesson-body li{font-size:10.5px;line-height:1.75;color:var(--muted)}
+.traffic-lesson-body p{margin:7px 0}
+.traffic-lesson-body ul,.traffic-lesson-body ol{padding-left:18px;margin:7px 0}
+.traffic-note{margin-top:10px;padding:11px 12px;border-radius:12px;background:var(--yellow-soft);border:1px solid var(--line);color:var(--text);font-size:10px;line-height:1.7}
+.traffic-note b{color:var(--yellow-strong)}
+.traffic-visual{margin:11px 0;padding:12px;border:1px solid var(--line);border-radius:13px;background:var(--bg)}
+.traffic-visual-kicker{display:flex;align-items:center;gap:6px;color:var(--yellow-strong);font-size:9px;font-weight:850;margin-bottom:8px}
+.traffic-visual-caption{font-size:9px;color:var(--muted);text-align:center;margin-top:9px;line-height:1.5}
+.fy-flow{padding:12px;border:1px solid var(--line);border-radius:11px;background:var(--card);color:var(--text);font-size:10px;line-height:1.7;text-align:center;font-weight:700}
+.visual-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.mini-visual{padding:12px 8px;border:1px solid var(--line);border-radius:12px;background:var(--card);text-align:center}
+.mini-visual b{display:block;color:var(--text);font-size:10px;margin:6px 0 3px}
+.mini-visual small{display:block;color:var(--muted);font-size:9px;line-height:1.5}
+.pulse-symbol{width:34px;height:34px;margin:auto;border-radius:11px;background:var(--yellow-soft);color:var(--yellow-strong);display:grid;place-items:center;font-size:13px;font-weight:900}
+/* Topic quizzes use same interaction pattern as Motor page */
+.traffic-check{margin-top:12px;padding:12px;border:1px dashed var(--yellow-strong);border-radius:13px}
+.traffic-check strong{display:block;font-size:10px;color:var(--text);margin-bottom:8px;line-height:1.5}
+.traffic-check button{display:block;width:100%;text-align:left;margin-top:6px;padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--text);font:500 10px Poppins,sans-serif}
+.traffic-check button.correct{border-color:#24965b;background:rgba(36,150,91,.10)}
+.traffic-check button.wrong{border-color:#d62828;background:rgba(214,40,40,.08)}
+.traffic-check button:disabled{opacity:1}
+.traffic-check-feedback{font-size:9px;color:var(--muted);margin-top:8px;line-height:1.5}
+/* Speech highlighting: intentionally no automatic scrolling */
+.motor-speech-word{border-radius:3px;transition:background-color .12s ease,color .12s ease,box-shadow .12s ease;padding:0 1px}
+.motor-speech-word.is-current{background:#ffe66b!important;color:#24200b!important;box-shadow:0 0 0 2px #ffe66b;border-radius:4px}
+.motor-speech-word.is-current *{color:#24200b!important}
+.motor-speech-panel{position:fixed!important;left:50%!important;bottom:calc(12px + env(safe-area-inset-bottom))!important;transform:translateX(-50%) translateY(18px)!important;width:min(calc(100% - 24px),520px)!important;z-index:100000!important;display:flex!important;align-items:center!important;gap:10px!important;padding:11px 12px!important;border:1px solid rgba(220,174,25,.35)!important;border-radius:17px!important;background:var(--card)!important;color:var(--text)!important;box-shadow:0 14px 42px rgba(0,0,0,.22)!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important;transition:opacity .2s ease,transform .2s ease,visibility .2s ease!important}
+.motor-speech-panel.show{opacity:1!important;visibility:visible!important;pointer-events:auto!important;transform:translateX(-50%) translateY(0)!important}
+.motor-speech-meta{min-width:0!important;flex:1!important}
+.motor-speech-label{font-size:9px!important;font-weight:800!important;color:var(--yellow-strong)!important;letter-spacing:.3px!important;margin-bottom:3px!important}
+.motor-speech-title{font-size:11px!important;font-weight:800!important;color:var(--text)!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+.motor-speech-controls{display:flex!important;align-items:center!important;gap:6px!important;flex:0 0 auto!important}
+.motor-speech-control{width:34px!important;height:34px!important;border:1px solid var(--line)!important;border-radius:11px!important;background:var(--bg)!important;color:var(--text)!important;display:grid!important;place-items:center!important;font-size:12px!important;cursor:pointer!important;transition:transform .15s ease,background-color .15s ease!important}
+.motor-speech-control:active{transform:scale(.93)!important;background:var(--yellow-soft)!important}
+.motor-speech-control.primary{background:var(--yellow)!important;border-color:var(--yellow)!important;color:#181815!important}
+.motor-speech-control.close{background:transparent!important;border-color:transparent!important;color:var(--muted)!important;width:26px!important}
+.seh-scroll-v10{position:fixed!important;right:14px!important;bottom:18px!important;width:40px!important;height:40px!important;border:1px solid var(--line)!important;border-radius:13px!important;background:var(--card)!important;color:var(--text)!important;display:grid!important;place-items:center!important;z-index:999!important;box-shadow:0 10px 24px rgba(0,0,0,.14)!important;opacity:0!important;visibility:hidden!important;transform:translateY(12px) scale(.92)!important;transition:opacity .22s ease,transform .22s ease,visibility .22s ease,background-color .16s ease!important}
+.seh-scroll-v10.show{opacity:1!important;visibility:visible!important;transform:translateY(0) scale(1)!important}
+.seh-scroll-v10:active{background:var(--yellow)!important;color:#181815!important;transform:scale(.94)!important}
+.fy-disclaimer{display:flex;gap:10px;align-items:flex-start;margin-top:14px;padding:13px;border:1px solid var(--line);border-radius:14px;background:var(--yellow-soft);color:var(--text)}
+.fy-disclaimer>i{color:var(--yellow-strong);margin-top:2px}.fy-disclaimer p{font-size:10px;line-height:1.6;margin:0;color:var(--muted)}
+body.dark .traffic-lesson,body.dark .traffic-learning-intro{background:var(--card);color:var(--text);border-color:var(--line)}
+body.dark .traffic-lesson-body p,body.dark .traffic-lesson-body li{color:var(--muted)}
+body.dark .traffic-visual,body.dark .traffic-check button{background:var(--bg)}
+@media(min-width:700px){.traffic-learning{gap:15px}.traffic-lesson-body{padding:16px 18px 18px}.traffic-listen-button{font-size:10px}}
+@media(max-width:520px){.container{padding:8px 11px 26px!important}.main-title{padding:15px!important;border-radius:19px!important}.main-title h1{font-size:19px!important}.traffic-lesson-body{padding:11px 12px 14px}}
+@media(max-width:420px){.traffic-lesson-heading{gap:7px;padding:11px}.traffic-listen-button{padding:7px 8px;font-size:8px;gap:4px}.traffic-lesson-body p,.traffic-lesson-body li{font-size:10px}.motor-speech-panel{gap:7px!important;padding:9px!important}.motor-speech-control{width:31px!important;height:31px!important}.motor-speech-title{font-size:10px!important}}
 </style>
 </head>
-
-  <body>
+<body>
 <header class="seh-header-wrap"><button class="seh-back-button" onclick="history.back()" aria-label="Geri"><i class="fa-solid fa-arrow-left"></i></button><div class="seh-header-title"><span class="seh-title-icon"><i class="fa-solid fa-kit-medical"></i></span>İlk Yardım Konu Anlatımı</div><div class="seh-header-spacer"></div></header>
-
-    <!-- İÇERİK -->
-
-    <div class="container">
-      <!-- BAŞLIK -->
-
-      <div class="main-title">
-        <h1><i class="fa-solid fa-kit-medical topic-heading-icon"></i> İlk Yardım Konu Anlatımı</h1>
-
-        <div class="info">
-          <i class="fa-solid fa-circle-info"></i> 2026 Ehliyet Sınavında Bu Konudan <b>12</b> Adet Soru Çıkmaktadır.
-        </div>
-      </div>
-
-      <!-- KONU 1 -->
-
-      <div class="topic">
-        <h3><i class="fa-solid fa-truck-medical topic-heading-icon"></i> 1. İlk Yardım Nedir?</h3>
-
-        <p>
-          İlk yardım; kaza geçiren veya aniden rahatsızlanan kişiye, sağlık
-          ekipleri gelene kadar yapılan, hayat kurtarıcı ilk müdahalelerdir.
-        </p>
-
-        <p>
-          İlk yardım yapan kişi doktor olmak zorunda değildir. Önemli olan doğru
-          ve bilinçli müdahale yapmaktır. Yanlış yapılan bir müdahale kişinin
-          durumunu daha kötü hale getirebilir.
-        </p>
-
-        <div class="example">
-          <b>Örnek:</b><br />
-          Trafik kazasında yaralanan bir kişiye, ambulans gelene kadar
-          kanamasını durdurmak için bezle bastırman ilk yardımdır.
-        </div>
-      </div>
-
-      <!-- KONU 2 -->
-
-      <div class="topic">
-        <h3><i class="fa-solid fa-heart-pulse topic-heading-icon"></i> 2. Temel Yaşam Desteği (Kalp Masajı – Suni Solunum)</h3>
-
-        <p>
-          Bir kişinin kalbi durmuşsa veya nefes almıyorsa, hayati tehlike
-          vardır. Bu durumda temel yaşam desteği uygulanır.
-        </p>
-
-        <p>
-          Temel yaşam desteği şu sırayla yapılır: Kontrol → Solunum → Kalp
-          Masajı → Suni Solunum
-        </p>
-
-        <p>
-          Kalp masajı 30 kez, suni solunum 2 kez yapılır. Bu döngü ambulans
-          gelene kadar devam eder.
-        </p>
-
-        <div class="example">
-          <b>Örnek:</b><br />
-          Bayılan ve nefes almayan bir kişiye 30 kez göğüs basısı yaptıktan
-          sonra 2 nefes verilir. Bu işlem tekrar edilir.
-        </div>
-      </div>
-
-      <!-- KONU 3 -->
-
-      <div class="topic">
-        <h3><i class="fa-solid fa-droplet topic-heading-icon"></i> 3. Kanamalar</h3>
-
-        <p>
-          Kanama, vücuttan kan kaybıdır. Fazla kan kaybı ölüme bile yol
-          açabilir. Bu yüzden hızlı müdahale şarttır.
-        </p>
-
-        <p>
-          Kanamalarda yapılması gereken en önemli şey, kanayan yere temiz bezle
-          baskı uygulamaktır.
-        </p>
-
-        <p>
-          Eğer kanama durmazsa, baskı artırılır ve gerekiyorsa turnike
-          uygulanır.
-        </p>
-
-        <div class="example">
-          <b>Örnek:</b><br />
-          Elinden kan akan birine, temiz mendille bastırarak kanamayı durdurmak
-          gerekir.
-        </div>
-      </div>
-
-      <!-- KONU 4 -->
-
-      <div class="topic">
-        <h3><i class="fa-solid fa-fire topic-heading-icon"></i> 4. Yanıklar</h3>
-
-        <p>
-          Yanık; sıcak su, ateş, elektrik veya kimyasal maddeler nedeniyle
-          oluşur. Yanıklar ciddi izler bırakabilir.
-        </p>
-
-        <p>
-          Yanık oluştuğunda yapılması gereken ilk şey, bölgeyi hemen soğuk suyla
-          yıkamaktır.
-        </p>
-
-        <p>
-          Yanık üzerine diş macunu, yağ vb. sürülmez. Bu yanlış bir davranıştır.
-        </p>
-
-        <div class="example">
-          <b>Örnek:</b><br />
-          Kaynar su dökülen elinizi 10 dakika soğuk su altında tutmak gerekir.
-        </div>
-      </div>
-
-      <!-- KONU 5 -->
-
-      <div class="topic">
-        <h3><i class="fa-solid fa-bone topic-heading-icon"></i> 5. Kırık – Çıkık – Burkulma</h3>
-
-        <p>
-          Kırık: Kemik kırılmasıdır.<br />
-          Çıkık: Eklem yerinden çıkmasıdır.<br />
-          Burkulma: Bağların zarar görmesidir.
-        </p>
-
-        <p>
-          Bu durumlarda yaralı bölge kesinlikle hareket ettirilmemelidir.
-          Sabitleme yapılmalıdır.
-        </p>
-
-        <div class="example">
-          <b>Örnek:</b><br />
-          Ayağı kırılan kişiye tahta koyup bandajla sabitlemek gerekir.
-        </div>
-      </div>
-    </div>
-        <script>
-      /* DARK MODE AUTO LOAD */
-
+<div class="container">
+<div class="main-title"><h1><i class="fa-solid fa-kit-medical topic-heading-icon"></i> İlk Yardım Konu Anlatımı</h1><div class="info"><i class="fa-solid fa-circle-info"></i> 2026 Ehliyet Sınavında Bu Konudan <b>12</b> Adet Soru Çıkmaktadır.</div></div>
+<section class="traffic-learning" aria-label="Detaylı ilk yardım dersleri">
+<div class="traffic-learning-intro"><span class="traffic-learning-kicker"><i class="fa-solid fa-graduation-cap"></i> ADIM ADIM ÖĞREN</span><h2>İlk yardım konularını adım adım öğren</h2><p>Her konuyu ayrıntılı şekilde incele. Şemaları takip et, önemli noktaları öğren ve bölüm sonlarındaki sorularla kendini dene. Dinlemek istediğin konunun yanındaki Sesli Dinle düğmesini kullanabilirsin.</p></div>
+<section class="traffic-lesson">
+<div class="traffic-lesson-heading"><span class="traffic-lesson-number">01</span><span class="traffic-lesson-title"><strong>İlk yardımın temel ilkeleri ve KBK</strong><small>İlk yardımın amacı, KBK sıralaması ve ilk yardımcı sorumlulukları</small></span></div>
+<div class="traffic-lesson-body">İlk yardım; kaza, yaralanma veya ani hastalık durumunda, sağlık görevlileri olay yerine ulaşıncaya kadar, mevcut imkânlarla ve ilaçsız olarak yapılan hayat kurtarıcı müdahalelerdir. Amaç yalnızca yarayı tedavi etmek değildir: yaşamı korumak, durumun kötüleşmesini önlemek ve iyileşmeyi kolaylaştırmaktır.
+<h4>İlk yardımın üç temel adımı: KBK</h4>
+<ul><li><b>Koruma:</b> Olay yerindeki tehlikeleri belirleyip güvenli alan oluştur. Trafik akışını durdur, elektrik kaynağını kapat, yangın veya gaz tehlikesinden uzak dur. Kendi güvenliğini sağlamadan müdahaleye başlama.</li><li><b>Bildirme:</b> Türkiye'de acil sağlık yardımı için <b>112</b> aranır. Açık adresi, olayın ne olduğunu, yaralı sayısını ve durumlarını net biçimde bildir. Görevli söylemeden telefonu kapatma.</li><li><b>Kurtarma:</b> Güvenli şekilde yaklaş, yaralının durumunu değerlendir ve bildiğin ilk yardım uygulamalarını yap. Gereksiz yere hareket ettirme.</li></ul>
+<h4>İlk yardım ile acil tedavi arasındaki fark</h4>
+<p>İlk yardım, sağlık personeli gelene kadar yapılan temel müdahaledir. Acil tedavi ise sağlık kuruluşunda, yetkili sağlık personelince tıbbi araç ve ilaçlarla uygulanır. İlk yardımcı teşhis koymaz ve ilaç vermez.</p>
+<div class="traffic-note"><b>Sınav ipucu:</b> İlk yardımın temel uygulamaları Koruma – Bildirme – Kurtarma (KBK) şeklindedir. Türkiye'deki acil çağrı numarası 112'dir.</div><div class="traffic-visual"><div class="fy-visual-kicker"><i class="fa-solid fa-diagram-project"></i> KONU ŞEMASI</div><div class="fy-flow">KBK akışı: Önce güvenlik → 112'ye haber ver → güvenli müdahale</div></div><div class="traffic-check"><strong>Kontrol sorusu 1: KBK sıralamasında olay yerindeki tehlikeleri ortadan kaldırıp güvenli alan oluşturma hangi adımdır?</strong><button type="button" data-correct="true">Koruma</button><button type="button" data-correct="false">Bildirme</button><button type="button" data-correct="false">Kurtarma</button><button type="button" data-correct="false">Acil tedavi</button><div class="traffic-check-feedback">Bir seçeneğe dokunarak cevabını kontrol et.</div></div><div class="traffic-check"><strong>Kontrol sorusu 2: İlk yardımın temel amacı hangisidir?</strong><button type="button" data-correct="false">Kesin teşhis koymak</button><button type="button" data-correct="true">Yaşamı korumak ve durumun kötüleşmesini önlemek</button><button type="button" data-correct="false">İlaç tedavisi uygulamak</button><button type="button" data-correct="false">Yaralıyı hemen araçla hastaneye götürmek</button><div class="traffic-check-feedback">Bir seçeneğe dokunarak cevabını kontrol et.</div></div></div></section><section class="traffic-lesson">
+<div class="traffic-lesson-heading"><span class="traffic-lesson-number">02</span><span class="traffic-lesson-title"><strong>Olay yeri ve hasta/yaralı değerlendirmesi</strong><small>Güvenli yaklaşım, bilinç kontrolü ve 112 bildirimi</small></span></div>
+<div class="traffic-lesson-body">Olay yerine ulaşınca aceleyle yaralıya dokunmak yerine önce çevreyi gözlemle. Trafik, yangın, elektrik, yakıt sızıntısı, cam kırıkları veya şiddet riski varsa güvenli yaklaşım sağlanmalıdır. Birden fazla yaralı varsa yardım çağır ve çevredeki kişilere görev ver.
+<h4>İlk değerlendirme</h4>
+<ul><li><b>Güvenlik:</b> Kendinin, yaralının ve çevredekilerin güvenliğini kontrol et.</li><li><b>Bilinç:</b> Yaralıya seslen ve omuzlarına nazikçe dokunarak tepki verip vermediğini kontrol et.</li><li><b>Yardım çağır:</b> Tepki yoksa 112'yi ara veya bir kişiye arat. Telefonu hoparlöre alıp görevlinin yönlendirmelerini izle.</li><li><b>Solunum:</b> Hava yolunu açıp normal solunumu en fazla 10 saniye değerlendir. Aralıklı iç çekme/gasping normal solunum değildir.</li></ul>
+<h4>112 aranırken verilecek bilgiler</h4>
+<p>Olayın kesin yeri ve mümkünse belirgin adres tarifi; olayın türü; yaralı sayısı; yaralıların görünen durumu; yapılan ilk yardım uygulamaları bildirilir. Sorulara sakin ve açık cevap verilir.</p>
+<h4>İkincil kazayı önleme</h4>
+<p>Trafik kazasında güvenli mesafeden uyarı işaretleri oluşturulmalı, araçların geliş yönü dikkate alınmalı ve yakıt/yangın tehlikesine yaklaşılmamalıdır. Yaralı, yangın veya patlama gibi yakın ve ciddi tehlike yoksa yerinden oynatılmaz.</p>
+<div class="traffic-note"><b>Önemli:</b> Omurga yaralanması şüphesinde baş-boyun-gövde ekseni korunur. Hayati tehlike oluşturan bir durum yoksa yaralı taşınmaz.</div><div class="traffic-visual"><div class="fy-visual-kicker"><i class="fa-solid fa-diagram-project"></i> KONU ŞEMASI</div><div class="fy-flow">Değerlendirme sırası: Güvenlik → Bilinç → 112 → Hava yolu ve solunum</div></div><div class="traffic-check"><strong>Kontrol sorusu 1: Bilinci kapalı bir kişide ilk yardımcı solunumu ne kadar süre değerlendirmelidir?</strong><button type="button" data-correct="false">1 dakika</button><button type="button" data-correct="true">En fazla 10 saniye</button><button type="button" data-correct="false">30 saniye</button><button type="button" data-correct="false">Süre sınırı yoktur</button><div class="traffic-check-feedback">Bir seçeneğe dokunarak cevabını kontrol et.</div></div><div class="traffic-check"><strong>Kontrol sorusu 2: 112 aranırken aşağıdakilerden hangisi mutlaka bildirilmelidir?</strong><button type="button" data-correct="false">Yaralının sevdiği hastane</button><button type="button" data-correct="true">Olayın yeri ve yaralı sayısı</button><button type="button" data-correct="false">İlk yardımcının mesleği</button><button type="button" data-correct="false">Kazanın tahmini maddi zararı</button><div class="traffic-check-feedback">Bir seçeneğe dokunarak cevabını kontrol et.</div></div></div></section><section class="traffic-lesson">
+<div class="traffic-lesson-heading"><span class="traffic-lesson-number">03</span><span class="traffic-lesson-title"><strong>Temel yaşam desteği ve kalp masajı</strong><small>Tepkisiz ve normal solunumu olmayan yetişkine temel yaklaşım</small></span></div>
+<div class="traffic-lesson-body">Temel yaşam desteği, normal solunumu olmayan ve tepkisiz kişide kalp-dolaşım işlevlerini desteklemek için yapılan müdahalelerdir. Böyle bir durumda zaman çok önemlidir; 112 aranmalı, mümkünse çevreden otomatik eksternal defibrilatör (OED/AED) istenmelidir.
+<h4>Yetişkinde temel yaklaşım</h4>
+<ol><li>Olay yerinin güvenli olduğundan emin ol.</li><li>Kişiye seslenip omuzlarına nazikçe dokunarak tepki kontrolü yap.</li><li>Tepki yoksa 112'yi ara/arat ve OED iste.</li><li>Hava yolunu aç, normal solunumu en fazla 10 saniye değerlendir.</li><li>Normal solunum yoksa göğüs basısına başla. Eğitimliysen 30 bası – 2 solunum döngüsünü uygula.</li></ol>
+<h4>Göğüs basısının temel özellikleri</h4>
+<p>Yetişkinde eller göğüs kemiğinin ortasına yerleştirilir. Kollar düz tutulur; göğüs yaklaşık <b>5–6 cm</b> çökecek şekilde, dakikada <b>100–120</b> bası hızında bası uygulanır. Her basıdan sonra göğsün tamamen geri yükselmesine izin verilir. Kesintiler mümkün olduğunca kısa tutulur.</p>
+<div class="visual-grid"><div class="mini-visual"><div class="pulse-symbol">30</div><b>30 göğüs basısı</b><small>Yetişkin CPR döngüsünde</small></div><div class="mini-visual"><div class="pulse-symbol">2</div><b>2 kurtarıcı soluk</b><small>Eğitimli ve uygulayabilecek durumdaysan</small></div></div>
+<p>Solunum vermeyi bilmiyorsan veya yapamıyorsan, 112 görevlisinin yönlendirmesiyle kesintisiz göğüs basısı yap. OED gelirse cihazı aç ve sesli talimatlarını uygula; analiz/şok sırasında kimsenin kişiye dokunmadığından emin ol.</p>
+<div class="traffic-note"><b>Dikkat:</b> Bu sayfa sınav amaçlı temel bilgidir; gerçek acil durumda 112 operatörünün yönlendirmesi izlenmeli ve uygulamalı ilk yardım eğitimi alınmalıdır. Çocuk ve bebeklerde teknik farklılıklar bulunur.</div><div class="traffic-visual"><div class="fy-visual-kicker"><i class="fa-solid fa-diagram-project"></i> KONU ŞEMASI</div><div class="fy-flow">Yetişkin CPR: 100–120 bası/dk • 5–6 cm derinlik • 30:2</div></div><div class="traffic-check"><strong>Kontrol sorusu 1: Yetişkinlerde göğüs basısı hızı hangi aralıkta olmalıdır?</strong><button type="button" data-correct="false">Dakikada 40–60</button><button type="button" data-correct="false">Dakikada 60–80</button><button type="button" data-correct="true">Dakikada 100–120</button><button type="button" data-correct="false">Dakikada 140–160</button><div class="traffic-check-feedback">Bir seçeneğe dokunarak cevabını kontrol et.</div></div><div class="traffic-check"><strong>Kontrol sorusu 2: Yetişkin temel yaşam desteğinde eğitimli ilk yardımcının bası-solunum oranı hangisidir?</strong><button type="button" data-correct="false">15:1</button><button type="button" data-correct="true">30:2</button><button type="button" data-correct="false">5:1</button><button type="button" data-correct="false">10:2</button><div class="traffic-check-feedback">Bir seçeneğe dokunarak cevabını kontrol et.</div></div></div></section><section class="traffic-lesson">
+<div class="traffic-lesson-heading"><span class="traffic-lesson-number">04</span><span class="traffic-lesson-title"><strong>Hava yolu tıkanıklıkları ve boğulma</strong><small>Kısmi ve tam tıkanmada doğru müdahale</small></span></div>
+<div class="traffic-lesson-body">Hava yolu tıkanıklığı, yabancı bir cismin solunum yolundan hava geçişini kısmen veya tamamen engellemesidir. Kısmi tıkanmada kişi genellikle öksürebilir ve konuşabilir; tam tıkanmada konuşamaz, etkili öksüremez ve nefes alamaz.
+<h4>Kısmi tıkanma</h4>
+<p>Kişi güçlü şekilde öksürebiliyor ve nefes alabiliyorsa öksürmeye teşvik et. Sırtına gelişigüzel vurma ve su içirmeye çalışma. Kötüleşme ihtimaline karşı yanında kal.</p>
+<h4>Tam tıkanma – bilinci açık yetişkin/çocuk</h4>
+<p>Öksüremeyen, konuşamayan veya nefes alamayan kişide 112'yi arat. Eğitimliysen güncel ilk yardım eğitiminde öğretilen sırt vuruşları ve karın basısı uygulamalarını sırayla uygula. Gebelerde ve belirgin obez kişilerde karın basısı yerine göğüs basısı tekniği gerekebilir. Kişi bilincini kaybederse güvenli zemine yatır ve temel yaşam desteğine geç.</p>
+<h4>Bilinci kapanırsa</h4>
+<p>112 aranmış olmalı; normal solunum yoksa göğüs basısına başla. Ağız içinde yalnızca açıkça görülen ve kolayca alınabilen cisim çıkarılır. Görmeden parmakla ağız içinde arama yapılmaz.</p>
+<div class="traffic-note"><b>Sınav ipucu:</b> Kısmi tıkanmada etkili öksürük desteklenir. Tam tıkanmada hızlı yardım çağrılır ve uygun tıkanıklık giderme manevraları uygulanır.</div><div class="traffic-visual"><div class="fy-visual-kicker"><i class="fa-solid fa-diagram-project"></i> KONU ŞEMASI</div><div class="fy-flow">Kısmi tıkanma: Etkili öksürüğü destekle • Tam tıkanma: 112 + uygun manevra</div></div><div class="traffic-check"><strong>Kontrol sorusu 1: Yabancı cisimle kısmi tıkanma yaşayan ve güçlü öksürebilen kişiye ne yapılmalıdır?</strong><button type="button" data-correct="false">Hemen su içirilir</button><button type="button" data-correct="true">Öksürmeye teşvik edilir ve izlenir</button><button type="button" data-correct="false">Sırtüstü yatırılıp ayakları kaldırılır</button><button type="button" data-correct="false">Ağzına parmak sokulur</button><div class="traffic-check-feedback">Bir seçeneğe dokunarak cevabını kontrol et.</div></div><div class="traffic-check"><strong>Kontrol sorusu 2: Ağız içinde görünmeyen yabancı cisim için hangi davranış doğrudur?</strong><button type="button" data-correct="false">Parmakla körlemesine aranır</button><button type="button" data-correct="false">Cımbızla derine itilir</button><button type="button" data-correct="true">Körlemesine müdahale edilmez</button><button type="button" data-correct="false">Kişiye yiyecek yedirilir</button><div class="traffic-check-feedback">Bir seçeneğe dokunarak cevabını kontrol et.</div></div></div></section><section class="traffic-lesson">
+<div class="traffic-lesson-heading"><span class="traffic-lesson-number">05</span><span class="traffic-lesson-title"><strong>Kanamalar, şok ve yaralanmalar</strong><small>Dış kanama, şok belirtileri ve yara bakımı</small></span></div>
+<div class="traffic-lesson-body">Kanama, damar bütünlüğünün bozulmasıyla kanın damar dışına çıkmasıdır. Dış kanama gözle görülebilir; iç kanama ise dışarıdan fark edilmeyebilir ve ciddi travma sonrasında gelişebilir.
+<h4>Dış kanamada ilk yardım</h4>
+<ul><li>Kişiyi güvenli yere al ve 112'yi ara; ciddi kanamada yardım geciktirilmez.</li><li>Uygunsa eldiven kullan. Kanayan yaranın üzerine temiz bez veya gazlı bezle doğrudan ve sürekli basınç uygula.</li><li>Bez kanla dolarsa ilk bezi kaldırmadan üzerine yenisini koy ve basıncı sürdür.</li><li>Kanama kontrol altına alındığında basınçlı bandajla sabitle. Yaraya saplanmış cismi çıkarma; cismin çevresine basınç uygula.</li></ul>
+<h4>Turnike</h4>
+<p>Turnike, yaşamı tehdit eden kol/bacak kanamalarında doğrudan bası ile kontrol sağlanamıyorsa veya uygun koşullarda başka yöntem mümkün değilse, eğitimli kişilerce kullanılan özel bir yöntemdir. Uygulama saati kaydedilir; sağlık personeli gelene kadar gevşetilmez veya çıkarılmaz. Günlük hayatta gelişigüzel ip, tel gibi malzemelerle turnike yapılmaz.</p>
+<h4>İç kanama ve şok belirtileri</h4>
+<p>Soluk, soğuk ve nemli cilt; hızlı-zayıf nabız; hızlı solunum; susama, huzursuzluk veya bilinç değişikliği şok belirtisi olabilir. İç kanama şüphesinde 112 aranır, kişi gereksiz hareket ettirilmez, sıcak tutulur; yiyecek ve içecek verilmez. Solunum ve bilinç takip edilir.</p>
+<div class="traffic-note"><b>Unutma:</b> Ciddi dış kanamada ilk tercih doğrudan basıdır. Kanamayı görmek için bası sık sık kaldırılmaz.</div><div class="traffic-visual"><div class="fy-visual-kicker"><i class="fa-solid fa-diagram-project"></i> KONU ŞEMASI</div><div class="fy-flow">Kanama kontrolü: Doğrudan bası → Basınçlı bandaj → Gerektiğinde eğitimli turnike</div></div><div class="traffic-check"><strong>Kontrol sorusu 1: Ciddi dış kanamada ilk uygulanacak temel yöntem hangisidir?</strong><button type="button" data-correct="true">Yaraya doğrudan bası uygulamak</button><button type="button" data-correct="false">Yarayı sürekli yıkamak</button><button type="button" data-correct="false">Yaralıya su içirmek</button><button type="button" data-correct="false">Kanayan yere masaj yapmak</button><div class="traffic-check-feedback">Bir seçeneğe dokunarak cevabını kontrol et.</div></div><div class="traffic-check"><strong>Kontrol sorusu 2: İç kanama şüphesi olan kişiye aşağıdakilerden hangisi verilmemelidir?</strong><button type="button" data-correct="false">112 yardımı</button><button type="button" data-correct="false">Üzerini örterek sıcak tutma</button><button type="button" data-correct="true">Yiyecek ve içecek</button><button type="button" data-correct="false">Yaşam bulgularını takip</button><div class="traffic-check-feedback">Bir seçeneğe dokunarak cevabını kontrol et.</div></div></div></section><section class="traffic-lesson">
+<div class="traffic-lesson-heading"><span class="traffic-lesson-number">06</span><span class="traffic-lesson-title"><strong>Kırık, çıkık, burkulma ve yanıklar</strong><small>Kas-iskelet yaralanmaları ve yanıklarda ilk yardım</small></span></div>
+<div class="traffic-lesson-body">Kırık kemik bütünlüğünün bozulmasıdır. Çıkık, eklem kemiklerinin normal konumundan ayrılmasıdır. Burkulma ise eklem çevresindeki bağların zorlanması veya zedelenmesidir. Şişlik, ağrı, şekil bozukluğu ve hareket kısıtlılığı görülebilir.
+<h4>Kırık, çıkık ve burkulmada</h4>
+<ul><li>Yaralı bölgeyi bulunduğu pozisyonda sabit tut; düzeltmeye veya yerine oturtmaya çalışma.</li><li>Kırık şüphesinde eklemler dahil bölgeyi hareket ettirme. Atel uygulaması eğitimli şekilde, bulunduğu pozisyon korunarak yapılır.</li><li>Açık kırıkta görünen kemiği içeri itme; temiz örtüyle çevresini koru.</li><li>Şiddetli ağrı, şekil bozukluğu, uyuşma veya dolaşım bozukluğu varsa 112'yi ara.</li></ul>
+<h4>Yanıklarda ilk yardım</h4>
+<p>Isı yanığında kişiyi ısı kaynağından uzaklaştır. Yanık bölgeyi mümkün olan en kısa sürede serin/ılık akan su altında yaklaşık <b>20 dakika</b> soğut. Takı ve sıkı eşyaları şişlik oluşmadan çıkar; deriye yapışmış giysiyi çekme. Soğutma sonrası temiz, yapışmayan örtüyle gevşekçe kapat.</p>
+<p>Buz, diş macunu, yoğurt, yağ veya krem sürme; su toplamış kabarcıkları patlatma. Büyük, derin, elektrik/kimyasal kaynaklı veya yüz-el-ayak-genital bölgeyi etkileyen yanıklarda 112/tıbbi yardım gerekir.</p>
+<div class="traffic-note"><b>Sınav ipucu:</b> Kırık/çıkıkta kemiği yerine oturtmak yanlıştır. Yanıkta ilk adım uygun akan suyla soğutmaktır; buz doğrudan uygulanmaz.</div><div class="traffic-visual"><div class="fy-visual-kicker"><i class="fa-solid fa-diagram-project"></i> KONU ŞEMASI</div><div class="fy-flow">Kırıkta: Sabitle • Yanıkta: Akan suyla soğut • Yapışan giysiyi çekme</div></div><div class="traffic-check"><strong>Kontrol sorusu 1: Kırık şüphesi olan uzva nasıl müdahale edilmelidir?</strong><button type="button" data-correct="false">Kemik yerine oturtulur</button><button type="button" data-correct="true">Bölge bulunduğu pozisyonda sabitlenir</button><button type="button" data-correct="false">Eklem zorla hareket ettirilir</button><button type="button" data-correct="false">Yaralı yürütülür</button><div class="traffic-check-feedback">Bir seçeneğe dokunarak cevabını kontrol et.</div></div><div class="traffic-check"><strong>Kontrol sorusu 2: Isı yanığında önerilen ilk soğutma yaklaşımı hangisidir?</strong><button type="button" data-correct="false">Diş macunu sürmek</button><button type="button" data-correct="false">Buzla bastırmak</button><button type="button" data-correct="true">Serin akan su altında yaklaşık 20 dakika soğutmak</button><button type="button" data-correct="false">Kabarcıkları patlatmak</button><div class="traffic-check-feedback">Bir seçeneğe dokunarak cevabını kontrol et.</div></div></div></section><section class="traffic-lesson">
+<div class="traffic-lesson-heading"><span class="traffic-lesson-number">07</span><span class="traffic-lesson-title"><strong>Bilinç bozuklukları, bayılma ve nöbet</strong><small>Bayılma, bilinç kaybı ve epileptik nöbette yaklaşım</small></span></div>
+<div class="traffic-lesson-body">Bilinç; kişinin kendisinin ve çevresinin farkında olmasıdır. Bayılma, beyne giden kan akımının kısa süreli azalmasına bağlı geçici bilinç kaybıdır. Bilinç değişikliği; kafa travması, kan şekeri sorunları, kalp-dolaşım problemleri veya başka ciddi nedenlerden kaynaklanabilir.
+<h4>Bayılmada</h4>
+<p>Kişi düşmeden önce güvenli şekilde yatırılır. Solunumu ve bilinci kontrol edilir; sıkı giysiler gevşetilir, temiz hava sağlanır. Bilinci tam açılmadan yiyecek-içecek verilmez. Kısa sürede düzelmeme, yaralanma, göğüs ağrısı, nefes darlığı veya tekrarlama varsa 112 aranır.</p>
+<h4>Bilinci kapalı ama normal soluyan kişi</h4>
+<p>Omurga yaralanması şüphesi yoksa ve solunum normalse hava yolunu açık tutmak için yan/koma pozisyonu verilebilir. Solunum sürekli izlenir. Omurga yaralanması şüphesinde gereksiz hareketten kaçınılır; hava yolunu korumak önceliklidir.</p>
+<h4>Epileptik nöbette</h4>
+<ul><li>Kişinin çevresindeki sert ve keskin eşyaları uzaklaştır, başının altına yumuşak bir şey koy.</li><li>Hareketlerini zorla durdurma; ağzına kaşık, parmak veya başka bir cisim sokma.</li><li>Nöbetin süresini takip et. Nöbet uzarsa, tekrarlarsa, ilk nöbetse, yaralanma/solunum sorunu varsa veya kişi toparlanmıyorsa 112'yi ara.</li><li>Nöbet bitince solunumu kontrol et ve uygun pozisyon ver.</li></ul>
+<div class="traffic-note"><b>Önemli:</b> Bilinci kapalı kişiye ağızdan hiçbir şey verilmez. Normal solunum yoksa temel yaşam desteği gerekir.</div><div class="traffic-visual"><div class="fy-visual-kicker"><i class="fa-solid fa-diagram-project"></i> KONU ŞEMASI</div><div class="fy-flow">Nöbette: Çevreyi güvenli yap • Ağza cisim sokma • Süreyi takip et</div></div><div class="traffic-check"><strong>Kontrol sorusu 1: Nöbet geçiren kişinin ağzına ne yapılmalıdır?</strong><button type="button" data-correct="false">Kaşık yerleştirilir</button><button type="button" data-correct="false">Parmak sokulur</button><button type="button" data-correct="true">Hiçbir cisim sokulmaz</button><button type="button" data-correct="false">Su dökülür</button><div class="traffic-check-feedback">Bir seçeneğe dokunarak cevabını kontrol et.</div></div><div class="traffic-check"><strong>Kontrol sorusu 2: Bilinci kapalı fakat normal soluyan kişide, omurga yaralanması şüphesi yoksa temel amaç nedir?</strong><button type="button" data-correct="false">Yiyecek vermek</button><button type="button" data-correct="true">Hava yolunun açık kalmasını sağlamak</button><button type="button" data-correct="false">Ayağa kaldırmak</button><button type="button" data-correct="false">Yüzüne tokat atmak</button><div class="traffic-check-feedback">Bir seçeneğe dokunarak cevabını kontrol et.</div></div></div></section><section class="traffic-lesson">
+<div class="traffic-lesson-heading"><span class="traffic-lesson-number">08</span><span class="traffic-lesson-title"><strong>Zehirlenmeler, hayvan ısırıkları ve boğulmalar</strong><small>Zehirlenme, ısırık ve suda boğulmada güvenli yaklaşım</small></span></div>
+<div class="traffic-lesson-body">Zehirlenme; zehirli maddenin solunum, sindirim, deri veya enjeksiyon yoluyla vücuda girmesiyle oluşabilir. İlaçlar, temizlik maddeleri, gazlar, tarım ilaçları ve bozulmuş gıdalar zehirlenmeye neden olabilir.
+<h4>Zehirlenmede ilk yardım</h4>
+<ul><li>Önce kendi güvenliğini sağla; gaz veya kimyasal bulunan ortama korumasız girme.</li><li>112'yi ara ve maddenin adını, miktarını, maruz kalma yolunu ve zamanı bildir. Ambalajı sağlık ekibine göstermek üzere sakla.</li><li>Kişiyi kusturmaya çalışma; doktor/uzman söylemeden süt, su, yiyecek veya ilaç verme.</li><li>Solunum yoluyla zehirlenmede, güvenliyse kişiyi temiz havaya çıkar. Elektrik düğmelerini açıp kapatma ve kıvılcım oluşturma.</li><li>Deri/göz temasında kirlenmiş giysileri dikkatle çıkarıp bol suyla durula; 112'nin yönlendirmesini izle.</li></ul>
+<h4>Hayvan ısırığı ve sokmalar</h4>
+<p>Isırık bölgesi bol su ve sabunla yıkanır, temiz örtüyle kapatılır ve sağlık kuruluşuna başvurulur. Kuduz ve tetanos açısından değerlendirme gerekir. Şiddetli alerjik reaksiyon, nefes darlığı veya yüz/dil şişmesi varsa 112 aranır. Yarayı emme, kesme veya yakma gibi uygulamalar yapılmaz.</p>
+<h4>Suda boğulma</h4>
+<p>Kurtarıcı kendi güvenliğini tehlikeye atmadan yardım çağırır; eğitimli değilse suya kontrolsüz girmez. Kişi sudan güvenli şekilde çıkarıldığında 112 aranır. Normal solunum yoksa temel yaşam desteğine başlanır; eğitimli kişiler kurtarıcı solukları da uygular. Akciğerlerden su çıkarmak için kişiyi ters çevirip bastırmak veya karına basmak doğru değildir.</p>
+<div class="traffic-note"><b>Sınav ipucu:</b> Zehirlenmede kusturulmaz. Bilinmeyen maddeye karşı kendi kendine panzehir uygulanmaz; 112'nin talimatı izlenir.</div><div class="traffic-visual"><div class="fy-visual-kicker"><i class="fa-solid fa-diagram-project"></i> KONU ŞEMASI</div><div class="fy-flow">Zehirlenme: Güvenlik + 112 • Kusturma ve bilinçsizce madde verme</div></div><div class="traffic-check"><strong>Kontrol sorusu 1: Kimyasal madde içtiği düşünülen kişi için hangi davranış yanlıştır?</strong><button type="button" data-correct="false">112'yi aramak</button><button type="button" data-correct="false">Maddenin ambalajını saklamak</button><button type="button" data-correct="true">Kişiyi kusturmaya çalışmak</button><button type="button" data-correct="false">Maruz kalma bilgisini bildirmek</button><div class="traffic-check-feedback">Bir seçeneğe dokunarak cevabını kontrol et.</div></div><div class="traffic-check"><strong>Kontrol sorusu 2: Hayvan ısırığında doğru yaklaşım hangisidir?</strong><button type="button" data-correct="false">Yarayı emmek</button><button type="button" data-correct="true">Yarayı sabunlu suyla yıkayıp sağlık kuruluşuna başvurmak</button><button type="button" data-correct="false">Yarayı yakmak</button><button type="button" data-correct="false">Hiçbir işlem yapmamak</button><div class="traffic-check-feedback">Bir seçeneğe dokunarak cevabını kontrol et.</div></div></div></section></section>
+<div class="fy-disclaimer"><i class="fa-solid fa-shield-heart"></i><p><b>Güvenlik notu:</b> Bu içerik ehliyet sınavına hazırlık amacıyla hazırlanmıştır; uygulamalı ilk yardım eğitiminin yerini tutmaz. Gerçek acil durumda 112'yi arayın ve çağrı görevlisinin talimatlarını izleyin.</p></div>
+</div>
+<script>
+(function(){if(localStorage.getItem("theme")==="true"){document.body.classList.add("dark");}})();
+document.addEventListener("contextmenu",e=>e.preventDefault());
+document.addEventListener("selectstart",e=>e.preventDefault());
+document.addEventListener("copy",e=>e.preventDefault());document.addEventListener("cut",e=>e.preventDefault());document.addEventListener("paste",e=>e.preventDefault());
+document.addEventListener("touchstart",function(){},{passive:true});
+</script>
+<button class="seh-scroll-v10" id="sehScrollV10" aria-label="Yukarı çık"><i class="fa-solid fa-arrow-up"></i></button>
+<script id="seh-scroll-v10">(function(){const b=document.getElementById('sehScrollV10');if(!b)return;const t=()=>b.classList.toggle('show',window.scrollY>280);window.addEventListener('scroll',t,{passive:true});t();b.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));})();</script>
+<div class="motor-speech-panel" id="motorSpeechPanel" role="region" aria-label="Sesli anlatım kontrolleri">
+<div class="motor-speech-meta"><div class="motor-speech-label" id="motorSpeechStatus">SESLİ ANLATIM</div><div class="motor-speech-title" id="motorSpeechTitle">Konu seçilmedi</div></div>
+<div class="motor-speech-controls"><button class="motor-speech-control" id="motorSpeechRestart" type="button" aria-label="Sıfırdan başlat" title="Sıfırdan başlat"><i class="fa-solid fa-rotate-left"></i></button><button class="motor-speech-control primary" id="motorSpeechPause" type="button" aria-label="Duraklat" title="Duraklat"><i class="fa-solid fa-pause"></i></button><button class="motor-speech-control" id="motorSpeechStop" type="button" aria-label="Durdur" title="Durdur"><i class="fa-solid fa-stop"></i></button></div>
+<button class="motor-speech-control close" id="motorSpeechClose" type="button" aria-label="Kapat" title="Kapat"><i class="fa-solid fa-xmark"></i></button></div>
+<script id="seh-motor-voice-v2-js">
 (function(){
-
-if(localStorage.getItem("theme") === "true"){
-  document.body.classList.add("dark");
-}
-
+"use strict";
+const synth=window.speechSynthesis,supported=("speechSynthesis" in window)&&("SpeechSynthesisUtterance" in window);
+const topics=Array.from(document.querySelectorAll(".traffic-lesson"));
+const panel=document.getElementById("motorSpeechPanel"),statusEl=document.getElementById("motorSpeechStatus"),titleEl=document.getElementById("motorSpeechTitle"),pauseBtn=document.getElementById("motorSpeechPause"),restartBtn=document.getElementById("motorSpeechRestart"),stopBtn=document.getElementById("motorSpeechStop"),closeBtn=document.getElementById("motorSpeechClose");
+if(!panel||!statusEl||!titleEl||!pauseBtn||!restartBtn||!stopBtn||!closeBtn)return;
+let token=0,activeTopic=null,activeButton=null,words=[],paused=false,stopped=true,chosenVoice=null,chunks=[],chunkIndex=0,globalText="",wordStarts=[],currentIndex=-1;
+function chooseVoice(){if(!supported)return;const vs=synth.getVoices()||[];chosenVoice=vs.find(v=>/^tr[-_]TR$/i.test(v.lang))||vs.find(v=>/^tr/i.test(v.lang))||null;}
+if(supported){chooseVoice();synth.onvoiceschanged=chooseVoice;}
+function clearHighlight(){words.forEach(w=>w.classList.remove('is-current'));currentIndex=-1;}
+function highlight(i){if(!words.length)return;i=Math.max(0,Math.min(words.length-1,i));if(currentIndex>=0&&words[currentIndex])words[currentIndex].classList.remove('is-current');currentIndex=i;words[i].classList.add('is-current');}
+function clearButton(){if(activeButton){activeButton.classList.remove('is-playing');activeButton.innerHTML='<i class="fa-solid fa-volume-high"></i> Sesli Dinle';}activeButton=null;}
+function stop(hide){token++;stopped=true;paused=false;if(supported)try{synth.cancel();}catch(e){}clearHighlight();clearButton();statusEl.textContent='DURDURULDU';pauseBtn.innerHTML='<i class="fa-solid fa-pause"></i>';if(hide)panel.classList.remove('show');}
+function prepareWords(topic){const roots=[topic.querySelector('.traffic-lesson-heading'),topic.querySelector('.traffic-lesson-body')].filter(Boolean);roots.forEach(root=>{const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode(n){if(!n.nodeValue||!n.nodeValue.trim())return NodeFilter.FILTER_REJECT;if(n.parentElement&&n.parentElement.closest('button,script,style,.traffic-check,[aria-hidden="true"]'))return NodeFilter.FILTER_REJECT;return NodeFilter.FILTER_ACCEPT;}});const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);nodes.forEach(n=>{const frag=document.createDocumentFragment();(n.nodeValue.match(/\s+|[^\s]+/g)||[]).forEach(part=>{if(/^\s+$/.test(part)){frag.appendChild(document.createTextNode(part));}else{const span=document.createElement('span');span.className='motor-speech-word';span.textContent=part;frag.appendChild(span);}});n.parentNode.replaceChild(frag,n);});});
+words=roots.flatMap(r=>Array.from(r.querySelectorAll('.motor-speech-word')));globalText='';wordStarts=[];const rootWalker=document.createTreeWalker(topic,NodeFilter.SHOW_TEXT,{acceptNode(n){if(n.parentElement&&n.parentElement.closest('.traffic-check,button,script,style'))return NodeFilter.FILTER_REJECT;return NodeFilter.FILTER_ACCEPT;}});while(rootWalker.nextNode()){const n=rootWalker.currentNode;const parent=n.parentElement;if(parent&&parent.classList.contains('motor-speech-word'))wordStarts.push({start:globalText.length,end:globalText.length+n.nodeValue.length});globalText+=n.nodeValue;}
+// Başlık ve ders metni dışında kalan arayüz metinlerini konuşmaya katma.
+const heading=topic.querySelector('.traffic-lesson-heading'),body=topic.querySelector('.traffic-lesson-body');globalText=[heading,body].filter(Boolean).map(el=>el.innerText||el.textContent).join('\n');
+// Kelime başlangıçlarını, gerçek DOM metnindeki boşlukları koruyarak yeniden hesapla.
+wordStarts=[];let pos=0;const walk=(root)=>{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode(n){return n.parentElement&&n.parentElement.closest('.traffic-check,button,script,style')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT;}});while(w.nextNode()){const n=w.currentNode;if(n.parentElement&&n.parentElement.classList.contains('motor-speech-word'))wordStarts.push({start:pos,end:pos+n.nodeValue.length});pos+=n.nodeValue.length;}};walk(heading);pos+=1;walk(body);
+// Her kelimenin öncesindeki boşluklar global metinde korunur; kök metni DOM sırasından oluşturulur.
+let exact='';[heading,body].filter(Boolean).forEach((root,i)=>{if(i)exact+='\n';const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode(n){return n.parentElement&&n.parentElement.closest('.traffic-check,button,script,style')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT;}});while(w.nextNode())exact+=w.currentNode.nodeValue;});globalText=exact;
+chunks=[];let from=0;while(from<globalText.length){let to=Math.min(from+220,globalText.length);if(to<globalText.length){let cut=globalText.lastIndexOf(' ',to);if(cut>from+100)to=cut;else{let sentence=Math.max(globalText.lastIndexOf('. ',to),globalText.lastIndexOf('! ',to),globalText.lastIndexOf('? ',to));if(sentence>from+70)to=sentence+1;}}chunks.push({text:globalText.slice(from,to),start:from});from=to;} }
+function indexAt(pos){let lo=0,hi=wordStarts.length-1,ans=0;while(lo<=hi){let m=(lo+hi)>>1;if(wordStarts[m].start<=pos){ans=m;lo=m+1;}else hi=m-1;}return ans;}
+function speakNext(myToken){if(myToken!==token||stopped||paused)return;if(chunkIndex>=chunks.length){stopped=true;statusEl.textContent='KONU TAMAMLANDI';clearButton();if(words.length)highlight(words.length-1);return;}const part=chunks[chunkIndex],u=new SpeechSynthesisUtterance(part.text);u.lang='tr-TR';u.rate=.9;u.pitch=1;if(chosenVoice)u.voice=chosenVoice;u.onboundary=e=>{if(myToken!==token||stopped||paused||typeof e.charIndex!=='number')return;highlight(indexAt(part.start+e.charIndex));};u.onerror=e=>{if(myToken!==token||e.error==='canceled'||e.error==='interrupted')return;stopped=true;statusEl.textContent='SESLİ OKUMA HATASI';clearButton();};u.onend=()=>{if(myToken!==token||stopped)return;chunkIndex++;speakNext(myToken);};try{synth.speak(u);}catch(e){stopped=true;statusEl.textContent='SESLİ OKUMA BAŞLATILAMADI';clearButton();}}
+function readTopic(topic,button){if(!supported){statusEl.textContent='BU CİHAZDA SES DESTEKLENMİYOR';panel.classList.add('show');return;}stop(false);activeTopic=topic;activeButton=button;prepareWords(topic);if(!globalText.trim())return;const myToken=token;chunkIndex=0;stopped=false;paused=false;titleEl.textContent=topic.querySelector('.traffic-lesson-title strong')?.textContent||'İlk Yardım konu anlatımı';statusEl.textContent='OKUNUYOR';panel.classList.add('show');button.classList.add('is-playing');button.innerHTML='<i class="fa-solid fa-volume-high"></i> Dinleniyor';pauseBtn.disabled=false;pauseBtn.innerHTML='<i class="fa-solid fa-pause"></i>';synth.cancel();speakNext(myToken);}
+topics.forEach(topic=>{const h=topic.querySelector('.traffic-lesson-heading');if(!h)return;const b=document.createElement('button');b.type='button';b.className='traffic-listen-button';b.innerHTML='<i class="fa-solid fa-volume-high"></i> Sesli Dinle';b.addEventListener('click',()=>readTopic(topic,b));h.appendChild(b);});
+pauseBtn.addEventListener('click',()=>{if(stopped||!supported)return;if(!paused){synth.pause();paused=true;statusEl.textContent='DURAKLATILDI';pauseBtn.innerHTML='<i class="fa-solid fa-play"></i>';}else{synth.resume();paused=false;statusEl.textContent='OKUNUYOR';pauseBtn.innerHTML='<i class="fa-solid fa-pause"></i>' ;}});
+restartBtn.addEventListener('click',()=>{if(activeTopic)readTopic(activeTopic,activeButton||activeTopic.querySelector('.traffic-listen-button'));});stopBtn.addEventListener('click',()=>stop(false));closeBtn.addEventListener('click',()=>stop(true));window.addEventListener('pagehide',()=>{if(supported)synth.cancel();});
+document.querySelectorAll('.traffic-check').forEach(check=>{const bs=Array.from(check.querySelectorAll('button[data-correct]')),fb=check.querySelector('.traffic-check-feedback');bs.forEach(b=>b.addEventListener('click',()=>{bs.forEach(x=>{x.classList.remove('correct','wrong');x.disabled=true;});const ok=b.dataset.correct==='true';b.classList.add(ok?'correct':'wrong');const right=bs.find(x=>x.dataset.correct==='true');if(!ok&&right)right.classList.add('correct');if(fb)fb.textContent=ok?'Doğru cevap! Harika, bu konuyu öğrendin.':'Bu cevap doğru değil. Doğru seçenek yeşil renkle gösterildi; açıklamayı tekrar gözden geçir.';}));});
 })();
-
-
-/* SAĞ TIK KAPAT */
-document.addEventListener("contextmenu", e => e.preventDefault());
-
-/* UZUN BASMA MENÜSÜ KAPAT */
-document.addEventListener("selectstart", e => e.preventDefault());
-
-/* KOPYALA / KES / YAPIŞTIR KISAYOLLARI KAPAT */
-document.addEventListener("copy", e => e.preventDefault());
-document.addEventListener("cut", e => e.preventDefault());
-document.addEventListener("paste", e => e.preventDefault());
-
-/* MOBİL UZUN BASMA */
-document.addEventListener("touchstart", function(){}, {passive:true});
-
-    </script>
-  <button class="seh-scroll-v10" id="sehScrollV10" aria-label="Yukarı çık"><i class="fa-solid fa-arrow-up"></i></button><script id="seh-scroll-v10">(function(){const b=document.getElementById('sehScrollV10');if(!b)return;const t=()=>b.classList.toggle('show',window.scrollY>280);window.addEventListener('scroll',t,{passive:true});t();b.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));})();</script></body>
+</script>
+</body>
 </html>

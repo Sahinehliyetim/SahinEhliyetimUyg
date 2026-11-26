@@ -1,879 +1,2126 @@
 <!doctype html>
+
 <html lang="tr">
+
   <head>
+
     <meta charset="UTF-8" />
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+
 
     <title>Motor Konu Anlatımı</title>
 
+
+
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1813888095277705"
+
      crossorigin="anonymous"></script>
 
+
+
     <link
+
       href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;400;500;600;700&display=swap"
+
       rel="stylesheet"
+
     />
 
+
+
           <!-- Google Font -->
+
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
+
+
 <!-- Font Awesome Icons -->
+
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
+
+
     <style>
+
       /* GENEL TEMA */
 
+
+
       * {
+
         margin: 0;
+
         padding: 0;
+
         box-sizing: border-box;
+
         font-family: "Poppins", sans-serif;
+
       }
+
+
 
       .main-title {
+
         background: white;
+
         border-radius: 25px;
+
         padding: 25px;
+
         margin-bottom: 25px;
+
         box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+
         text-align: center;
+
       }
+
+
 
       .main-title h1 {
+
         color: var(--green);
+
         font-size: 32px;
+
         margin-bottom: 12px;
+
       }
+
+
 
       .info {
+
         background: #1f4037;
+
         color: white;
+
         padding: 12px 20px;
+
         border-radius: 18px;
+
         font-size: 14px;
+
         display: inline-block;
+
       }
 
+
+
          /* üst banner sistemi back-btn:active e kadar */
+
       :root {
+
   --primary: #1B2FAF;
+
   --secondary: #D62828;
+
   --bg: #F4F6FB;
+
   --card: #ffffff;
+
   --text: #1e293b;
+
   --muted: #64748b;
+
   --radius: 18px;
+
   --shadow: 0 10px 30px rgba(0,0,0,.08);
+
 }
+
 body {
+
   margin: 0;
+
   background: var(--bg);
+
   color: var(--text);
+
   transition: .3s;
+
   padding-top: env(safe-area-inset-top);
 
 
+
+
+
 }
+
       /* ÜST BAR */
 
+
+
    .top-bar {
+
   background: linear-gradient(135deg,var(--primary),#3b5bfd);
+
   color: white;
 
+
+
   padding: 15px 18px;
+
   padding-top: calc(15px + env(safe-area-inset-top));
 
+
+
   display: flex;
+
   align-items: center;
+
   justify-content: space-between;
 
+
+
   border-radius: 0 0 25px 25px;
+
   box-shadow: var(--shadow);
 
+
+
   margin-top: 15px;
+
 }
+
+
+
 
 
 .top-bar h2 {
+
   margin: 0;
+
   font-size: 20px;
+
   font-weight: 600;
+
 }
+
+
 
 .top-icons {
+
   display: flex;
+
   gap: 15px;
+
 }
+
+
 
 .top-icons i {
+
   font-size: 20px;
+
   cursor: pointer;
+
   transition: .3s;
+
 }
 
+
+
 .top-icons i:hover {
+
   transform: scale(1.2);
+
 }
+
+
+
 
 
 /* BACK BUTTON */
 
+
+
 /* HEADER FIX */
 
+
+
 .top-bar{
+
   position: relative;
+
   justify-content: center;
+
 }
+
+
 
 /* BACK BUTTON FIXED */
 
+
+
 .back-btn{
+
   position: absolute;
+
   left: 15px;
+
   top: 50%;
+
   transform: translateY(-50%);
 
+
+
   background: rgba(255,255,255,0.18);
+
   border: none;
+
   color: white;
 
+
+
   width: 38px;
+
   height: 38px;
+
+
 
   border-radius: 50%;
 
+
+
   display: flex;
+
   align-items: center;
+
   justify-content: center;
 
+
+
   font-size: 16px;
+
   cursor: pointer;
 
+
+
   transition: .25s;
+
   backdrop-filter: blur(6px);
+
 }
+
+
 
 .back-btn:hover{
+
   background: rgba(255,255,255,0.28);
+
 }
 
+
+
 .back-btn:active{
+
   transform: translateY(-50%) scale(.9);
+
 }
+
+
 
       /* ANA ALAN */
 
+
+
       .container {
+
         max-width: 900px;
+
         margin: auto;
+
         padding: 25px;
+
         animation: fade 0.7s ease;
+
       }
 
+
+
       @keyframes fade {
+
         from {
+
           opacity: 0;
+
           transform: translateY(25px);
+
         }
+
         to {
+
           opacity: 1;
+
           transform: translateY(0);
+
         }
+
       }
+
+
 
       /* BAŞLIK */
 
+
+
       .main-box {
+
         background: white;
+
         border-radius: 25px;
+
         padding: 28px;
+
         margin-bottom: 25px;
+
         box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+
         text-align: center;
+
       }
+
+
 
       .main-box h1 {
+
         color: #1f4037;
+
         margin-bottom: 10px;
+
       }
 
+
+
       .main-box p {
+
         font-size: 15px;
+
         color: #555;
+
       }
+
+
 
       /* KONU */
 
+
+
       .topic {
+
         background: white;
+
         border-radius: 22px;
+
         padding: 25px;
+
         margin-bottom: 22px;
+
         box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+
         transition: 0.35s;
+
       }
+
+
 
       .topic:hover {
+
         transform: translateY(-6px);
+
         box-shadow: 0 15px 35px rgba(0, 0, 0, 0.18);
+
       }
+
+
 
       .topic h3 {
+
         color: #1f4037;
+
         margin-bottom: 12px;
+
       }
 
+
+
       .topic p {
+
         line-height: 1.8;
+
         font-size: 15px;
+
         margin-bottom: 12px;
+
       }
+
+
 
       /* ÖRNEK */
 
+
+
       .example {
+
         background: #e9f7ec;
+
         border-left: 5px solid #1f4037;
+
         padding: 14px;
+
         border-radius: 12px;
+
         font-size: 14px;
+
       }
+
+
+
 
 
       /* ================= MODERN HEADER ================= */
 
+
+
 .app-header{
 
 
+
+
+
   display:flex;
+
   justify-content:space-between;
+
   align-items:center;
+
+
 
   padding:14px 18px;
 
+
+
   background:linear-gradient(
+
     135deg,
+
     #2563eb,
+
     #3b82f6,
+
     #06b6d4
+
   );
+
+
 
   border-radius:0 0 22px 22px;
 
+
+
   box-shadow:0 8px 25px rgba(0,0,0,.18);
 
+
+
   backdrop-filter: blur(10px);
+
 }
+
+
+
 
 
 /* SOL TARAF */
 
+
+
 .header-left{
+
   display:flex;
+
   align-items:center;
+
   gap:10px;
+
 }
+
+
 
 .app-logo{
+
   font-size:22px;
+
 }
 
+
+
 .app-title{
+
   font-size:18px;
+
   font-weight:700;
+
   color:white;
+
   letter-spacing:.5px;
+
 }
+
+
+
 
 
 /* SAĞ TARAF */
 
+
+
 .header-right{
+
   display:flex;
+
   gap:8px;
+
 }
+
+
 
 .header-btn{
+
   width:34px;
+
   height:34px;
 
+
+
   border:none;
+
   border-radius:50%;
 
+
+
   background:rgba(255,255,255,.18);
+
   color:white;
 
+
+
   font-size:16px;
+
   cursor:pointer;
 
+
+
   display:flex;
+
   align-items:center;
+
   justify-content:center;
 
+
+
   transition:.25s;
+
 }
 
+
+
 .header-btn:hover{
+
   background:rgba(255,255,255,.35);
+
   transform:scale(1.1);
+
 }
+
+
+
 
 
 /* DARK MODE */
 
+
+
 body.dark .app-header{
+
   background:linear-gradient(
+
     135deg,
+
     #020617,
+
     #020b2a,
+
     #020f3a
+
   );
+
 }
+
+
+
 
 
 .app-header{
+
   position: relative;
+
 }
+
+
 
 .app-title{
+
   margin-left: 45px; /* Ok kadar boşluk bırakır */
+
   font-weight: 600;
+
   font-size: 17px;
+
 }
+
+
 
 body.dark .topic{
+
   background:linear-gradient(
+
     135deg,
+
     #020617,
+
     #020b2a,
+
     #020f3a
+
   );
+
   color: white;
+
 }
+
+
 
 body.dark .topic p{
+
   background:linear-gradient(
+
     135deg,
+
     #020617,
+
     #020b2a,
+
     #020f3a
+
   );
+
   color: white;
+
 }
+
+
 
 body.dark .main-title{
+
   background:linear-gradient(
+
     135deg,
+
     #020617,
+
     #020b2a,
+
     #020f3a
+
   );
+
   color: white;
+
 }
+
+
 
 body.dark .example{
+
   background:linear-gradient(
+
     135deg,
+
     #020617,
+
     #020b2a,
+
     #020f3a
+
   );
+
   color: white;
+
 }
+
+
 
 body.dark{
+
   background:linear-gradient(
+
     135deg,
+
     #020617,
+
     #020b2a,
+
     #020f3a
+
   );
+
 }
 
+
+
       .app-header{
+
     position: sticky;
+
     z-index: 999;
 
+
+
     display:flex;
+
     justify-content:space-between;
+
     align-items:center;
+
+
 
     padding:18px 18px 16px;
 
+
+
     background:linear-gradient(
+
         135deg,
+
         #050505 0%,
+
         #101010 40%,
+
         #1a1a1a 70%,
+
         #f4b400 180%
+
     );
 
+
+
     border-bottom-left-radius:24px;
+
     border-bottom-right-radius:24px;
+
+
 
     border-bottom:2px solid rgba(255,200,0,.35);
 
+
+
     box-shadow:
+
         0 8px 25px rgba(0,0,0,.35),
+
         inset 0 -1px rgba(255,215,0,.18);
 
+
+
     backdrop-filter: blur(18px);
+
 }
+
+
 
 .app-header::before{
+
     content:'';
+
     position:absolute;
+
     inset:0;
+
     background:radial-gradient(
+
         circle at top right,
+
         rgba(255,200,0,.18),
+
         transparent 35%
+
     );
+
     pointer-events:none;
+
 }
+
+
 
 .app-title{
+
     font-size:24px;
+
     font-weight:900;
+
     color:#fff;
+
     letter-spacing:.5px;
+
     text-shadow:0 0 16px rgba(255,200,0,.25);
+
 }
+
+
 
 .app-title::first-letter{
+
     color:#f4b400;
+
 }
 
+
+
 .back-btn{
+
     width:46px;
+
     height:46px;
+
     border:none;
+
     border-radius:50%;
 
+
+
     background:rgba(255,255,255,.08);
+
     backdrop-filter:blur(12px);
 
+
+
     color:#f4b400;
+
     font-size:20px;
+
     cursor:pointer;
 
+
+
     display:flex;
+
     align-items:center;
+
     justify-content:center;
+
+
 
     transition:.25s ease;
 
+
+
     box-shadow:
+
         inset 0 1px rgba(255,255,255,.12),
+
         0 4px 14px rgba(0,0,0,.25);
+
 }
 
+
+
 .back-btn:hover{
+
     transform:translateY(-2px) scale(1.05);
+
     background:#f4b400;
+
     color:#000;
+
     box-shadow:0 8px 20px rgba(255,200,0,.35);
+
 }
+
+
 
   /* TÜM KOPYALAMA / SEÇMEYİ KAPAT */
 
+
+
 *{
+
   -webkit-user-select:none !important;
+
   -moz-user-select:none !important;
+
   -ms-user-select:none !important;
+
   user-select:none !important;
 
+
+
   -webkit-touch-callout:none !important;
+
   -webkit-tap-highlight-color:transparent !important;
+
 }
+
+
 
 /* ŞAHİN HEADER */
 
+
+
 .seh-header-wrap{
 
+
+
     position:sticky;
+
     top:0;
+
     z-index:99999;
 
+
+
     width:100%;
+
     height:78px;
 
+
+
     display:flex;
+
     align-items:flex-start;
+
+
 
     padding:12px 18px;
 
+
+
     background:linear-gradient(
+
         135deg,
+
         #050505 0%,
+
         #101010 45%,
+
         #1a1a1a 75%,
+
         #f4b400 220%
+
     );
 
+
+
     border-bottom-left-radius:26px;
+
     border-bottom-right-radius:26px;
+
+
 
     border-bottom:2px solid rgba(255,200,0,.22);
 
+
+
     box-shadow:
+
         0 8px 25px rgba(0,0,0,.30),
+
         inset 0 -1px rgba(255,215,0,.10);
 
+
+
     overflow:hidden;
+
 }
+
+
 
 .seh-header-wrap::before{
 
+
+
     content:'';
 
+
+
     position:absolute;
+
     inset:0;
 
+
+
     background:radial-gradient(
+
         circle at top right,
+
         rgba(255,200,0,.15),
+
         transparent 40%
+
     );
 
+
+
     pointer-events:none;
+
 }
+
+
 
 /* GERİ BUTONU */
 
+
+
 .seh-back-button{
 
+
+
     width:50px;
+
     height:50px;
+
+
 
     border:none;
 
+
+
     border-radius:18px;
+
+
 
     background:rgba(255,255,255,.05);
 
+
+
     color:#facc15;
+
+
 
     font-size:19px;
 
+
+
     display:flex;
+
     align-items:center;
+
     justify-content:center;
+
+
 
     cursor:pointer;
 
+
+
     position:relative;
+
     z-index:2;
+
+
 
     outline:none;
 
+
+
     -webkit-tap-highlight-color:transparent;
 
+
+
     box-shadow:
+
         inset 0 1px rgba(255,255,255,.05),
+
         0 4px 12px rgba(0,0,0,.18);
+
 }
+
+
 
 .seh-back-button:active{
+
     transform:scale(.96);
+
 }
 
+
+
 html,
+
 body{
+
     margin:0 !important;
+
     padding:0 !important;
+
     overflow-x:hidden;
+
 }
+
+
 
 /* Kamera boşluğunu sıfırla */
 
+
+
 body{
+
     padding-top:0 !important;
+
 }
+
+
 
 /* HEADER */
 
+
+
 .seh-header-wrap{
+
     margin-top:0 !important;
+
     top:0 !important;
+
 }
+
     </style>
-  
+
+
+
 <style id="seh-topic-modern-v9">
+
 :root{--yellow:#f3c742;--yellow-strong:#dcae19;--yellow-soft:#fff6d8;--bg:#f8f8f5;--card:#fff;--text:#181815;--muted:#76766f;--line:#e7e5dc;--shadow:0 12px 34px rgba(28,27,20,.07)}
+
 body.dark{--bg:#11110f;--card:#191916;--text:#f5f3e9;--muted:#aaa89e;--line:#32312a;--yellow-soft:#332d16;--shadow:0 14px 38px rgba(0,0,0,.32)}
+
 html,body{max-width:100%;overflow-x:hidden!important} body{margin:0!important;background:var(--bg)!important;color:var(--text)!important;font-family:Manrope,system-ui,sans-serif!important;padding-bottom:30px!important}
+
 .seh-header-wrap,.seh-header-wrap::before,.seh-header-wrap::after{background:var(--bg)!important;background-image:none!important;border:0!important;box-shadow:none!important;color:var(--text)!important}
+
 .seh-header-wrap{position:sticky!important;top:0!important;z-index:100!important;height:56px!important;width:min(100%,760px)!important;margin:0 auto!important;padding:0 15px!important;display:grid!important;grid-template-columns:36px 1fr 36px!important;align-items:center!important;gap:9px!important}
+
 .seh-back-button{width:36px!important;height:36px!important;border:1px solid var(--line)!important;border-radius:12px!important;background:var(--card)!important;color:var(--text)!important;display:grid!important;place-items:center!important;font-size:12px!important;box-shadow:0 5px 14px rgba(28,27,20,.06)!important}
+
 .seh-header-title{display:flex!important;justify-content:center!important;align-items:center!important;gap:7px!important;font-size:14px!important;font-weight:800!important;color:var(--text)!important}
+
 .seh-title-icon{width:28px!important;height:28px!important;border-radius:9px!important;background:var(--yellow-soft)!important;color:var(--yellow-strong)!important;display:grid!important;place-items:center!important;font-size:11px!important}
+
 .container{width:min(100%,760px)!important;box-sizing:border-box!important;margin:0 auto!important;padding:10px 15px 30px!important}
+
 .main-title{background:linear-gradient(135deg,var(--card),var(--yellow-soft))!important;border:1px solid var(--line)!important;border-radius:23px!important;box-shadow:var(--shadow)!important;padding:18px!important;margin:4px 0 14px!important}
+
 .main-title h1{display:flex!important;align-items:center!important;gap:9px!important;color:var(--text)!important;font-size:20px!important;line-height:1.2!important;margin:0 0 10px!important;letter-spacing:-.4px!important}
+
 .main-title .info{background:var(--card)!important;border:1px solid var(--line)!important;color:var(--muted)!important;border-radius:13px!important;padding:10px 12px!important;font-size:10px!important;line-height:1.5!important}
+
 .grid,.topic{display:grid;gap:10px}
+
 .card,.topic{background:var(--card)!important;color:var(--text)!important;border:1px solid var(--line)!important;border-radius:19px!important;box-shadow:var(--shadow)!important;padding:16px!important;margin:0 0 10px!important}
+
 .card h3,.topic h3{display:flex!important;align-items:center!important;gap:8px!important;color:var(--text)!important;font-size:14px!important;line-height:1.3!important;margin:0 0 9px!important}
+
 .topic-heading-icon{width:30px;height:30px;border-radius:10px;background:var(--yellow-soft);color:var(--yellow-strong);display:inline-grid;place-items:center;font-size:12px;flex:0 0 30px}
+
 .card p,.topic p{color:var(--muted)!important;font-size:10.5px!important;line-height:1.65!important;margin:0 0 9px!important}
+
 .example{background:var(--yellow-soft)!important;color:var(--text)!important;border:1px solid var(--line)!important;border-radius:13px!important;padding:11px 12px!important;font-size:10px!important;line-height:1.55!important}
+
 body.dark .seh-header-wrap,body.dark .seh-header-spacer{background:var(--bg)!important}
+
 body.dark .main-title,body.dark .card,body.dark .topic,body.dark .main-title .info{background:var(--card)!important;color:var(--text)!important;border-color:var(--line)!important}
+
 body.dark .example{background:var(--yellow-soft)!important;color:var(--text)!important;border-color:var(--line)!important}
+
 @media(min-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.topic{margin-bottom:12px}}
+
 @media(max-width:520px){.container{padding:8px 12px 26px!important}.main-title{padding:15px!important;border-radius:19px!important}.main-title h1{font-size:18px!important}.card,.topic{padding:14px!important;border-radius:17px!important}.card h3,.topic h3{font-size:12px!important}.card p,.topic p{font-size:9.5px!important;line-height:1.58!important}.example{font-size:9px!important}}
+
 </style>
+
+
 
 <style id="seh-unified-header-v10">
+
 :root{--yellow:#f3c742;--yellow-strong:#dcae19;--yellow-soft:#fff6d8;--bg:#f8f8f5;--card:#fff;--text:#181815;--muted:#76766f;--line:#e7e5dc;}
+
 body.dark{--bg:#11110f;--card:#191916;--text:#f5f3e9;--muted:#aaa89e;--line:#32312a;--yellow-soft:#332d16;}
+
 .seh-header-wrap,.seh-header-wrap::before,.seh-header-wrap::after{background:var(--bg)!important;background-image:none!important;border:0!important;box-shadow:none!important;color:var(--text)!important;}
+
 .seh-header-wrap{position:sticky!important;top:0!important;z-index:9999!important;height:56px!important;width:min(100%,760px)!important;margin:0 auto!important;padding:0 15px!important;display:grid!important;grid-template-columns:36px 1fr 36px!important;align-items:center!important;gap:9px!important;box-sizing:border-box!important;}
-.seh-back-button{width:36px!important;height:36px!important;border:1px solid var(--line)!important;border-radius:12px!important;background:var(--card)!important;color:var(--text)!important;display:grid!important;place-items:center!important;font-size:12px!important;box-shadow:0 5px 14px rgba(28,27,20,.06)!important;transition:transform .18s ease,background .18s ease!important;}
+
+.seh-back-button{width:36px!important;height:36px!important;border:1px solid var(--line)!important;border-radius:12px!important;background:var(--card)!important;color:var(--text)!important;display:grid!important;place-items:center!important;font-size:12px!important;box-shadow:0 5px 14px rgba(28,27,20,.06)!important;transition:transform .18s ease,background-color .18s ease!important;}
+
 .seh-back-button:active{transform:scale(.94)!important;background:var(--yellow-soft)!important;}
+
 .seh-header-title{display:flex!important;justify-content:center!important;align-items:center!important;gap:7px!important;font-size:14px!important;font-weight:800!important;color:var(--text)!important;white-space:nowrap!important;}
+
 .seh-title-icon{width:28px!important;height:28px!important;border-radius:9px!important;background:var(--yellow-soft)!important;color:var(--yellow-strong)!important;display:grid!important;place-items:center!important;font-size:11px!important;flex:0 0 28px!important;}
+
 .seh-header-spacer{width:36px!important;height:36px!important;}
+
 </style>
+
+
 
 <style id="seh-modern-content-v10">
+
 html,body{max-width:100%;overflow-x:hidden!important;}
+
 body{background:var(--bg)!important;color:var(--text)!important;font-family:Manrope,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;}
+
 body.dark{background:var(--bg)!important;color:var(--text)!important;}
+
 .container{width:min(100%,760px)!important;max-width:760px!important;margin:0 auto!important;padding:16px 15px 32px!important;box-sizing:border-box!important;}
+
 .main-title,.hero{background:linear-gradient(135deg,var(--card),var(--yellow-soft))!important;border:1px solid var(--line)!important;border-radius:22px!important;box-shadow:0 12px 34px rgba(28,27,20,.07)!important;color:var(--text)!important;}
+
 .main-title{padding:18px!important;margin:0 0 12px!important;}
+
 .main-title h1,.hero h1{color:var(--text)!important;margin:0 0 7px!important;font-size:21px!important;line-height:1.2!important;font-weight:850!important;letter-spacing:-.4px!important;}
+
 .main-title .info{display:flex!important;align-items:center!important;gap:7px!important;background:var(--card)!important;border:1px solid var(--line)!important;border-radius:12px!important;padding:9px 11px!important;color:var(--muted)!important;font-size:10.5px!important;line-height:1.45!important;}
+
 .main-title .info i{color:var(--yellow-strong)!important;}
+
 .grid,.container .list{display:grid!important;grid-template-columns:1fr!important;gap:10px!important;}
+
 .card,.topic,.tip,.download-card,.info-card,.news-card{background:var(--card)!important;color:var(--text)!important;border:1px solid var(--line)!important;border-radius:19px!important;box-shadow:0 10px 28px rgba(28,27,20,.055)!important;transition:none!important;transform:none!important;}
+
 .card,.topic{padding:16px!important;margin:0 0 10px!important;}
+
 .card h3,.topic h3,.tip h4,.download-card h3,.info-card h3,.news-content h3{color:var(--text)!important;}
+
 .card h3,.topic h3{font-size:14px!important;line-height:1.35!important;margin:0 0 8px!important;font-weight:850!important;display:flex!important;align-items:center!important;gap:8px!important;}
+
 .topic-heading-icon{color:var(--yellow-strong)!important;font-size:13px!important;flex:0 0 auto!important;}
+
 .card p,.topic p,.tip p,.download-card p,.info-card p,.hero p,.desc{color:var(--muted)!important;font-size:11px!important;line-height:1.65!important;}
+
 .example{margin-top:10px!important;padding:10px 11px!important;background:var(--yellow-soft)!important;border:1px solid var(--line)!important;border-radius:12px!important;color:var(--text)!important;font-size:10.5px!important;line-height:1.55!important;}
+
 .example b{color:var(--yellow-strong)!important;}
+
 .hero{padding:18px!important;margin:14px 15px 12px!important;}
+
 .hero .badge,.hero .hero-kicker{display:inline-flex!important;align-items:center!important;gap:7px!important;background:var(--yellow-soft)!important;color:var(--yellow-strong)!important;border:1px solid var(--line)!important;border-radius:999px!important;padding:7px 10px!important;font-size:9.5px!important;font-weight:800!important;margin-bottom:9px!important;}
+
 .download-card,.info-card,.tip{padding:16px!important;margin:0!important;}
+
 .download-card .icon,.info-card .icon-box{width:44px!important;height:44px!important;border-radius:13px!important;background:var(--yellow-soft)!important;color:var(--yellow-strong)!important;display:grid!important;place-items:center!important;font-size:17px!important;margin:0 0 11px!important;}
+
 .download-card .red,.download-card .blue,.download-card .yellow,.download-card .green,.info-card .red,.info-card .blue,.info-card .yellow,.info-card .green{background:var(--yellow-soft)!important;color:var(--yellow-strong)!important;}
+
 .download-card h3,.info-card h3{font-size:14px!important;margin:0 0 6px!important;font-weight:850!important;}
+
 .download-btn,.news-btn{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;background:var(--yellow)!important;color:#181815!important;border:0!important;border-radius:11px!important;padding:9px 13px!important;font-size:10px!important;font-weight:850!important;text-decoration:none!important;box-shadow:none!important;transition:transform .16s ease!important;}
+
 .download-btn:active,.news-btn:active{transform:scale(.96)!important;}
+
 .tip{display:block!important;}
+
 .tip h4{font-size:13px!important;display:flex!important;align-items:center!important;gap:8px!important;margin:0 0 6px!important;}
+
 .tip h4 i{color:var(--yellow-strong)!important;}
+
 .contact-box{display:flex!important;align-items:center!important;gap:10px!important;padding:10px!important;background:var(--yellow-soft)!important;border:1px solid var(--line)!important;border-radius:13px!important;color:var(--text)!important;}
+
 .contact-icon{width:32px!important;height:32px!important;border-radius:10px!important;background:var(--yellow)!important;color:#181815!important;display:grid!important;place-items:center!important;}
+
 .contact-box a{color:var(--text)!important;font-size:11px!important;font-weight:750!important;}
+
 .footer{color:var(--muted)!important;text-align:center!important;font-size:9px!important;padding:0 15px 25px!important;}
+
 body.dark .main-title,body.dark .hero{box-shadow:0 14px 38px rgba(0,0,0,.25)!important;}
+
 body.dark .card,body.dark .topic,body.dark .tip,body.dark .download-card,body.dark .info-card,body.dark .news-card{box-shadow:0 12px 30px rgba(0,0,0,.22)!important;}
+
 @media(max-width:520px){.container{padding-left:11px!important;padding-right:11px!important}.hero{margin-left:11px!important;margin-right:11px!important}.main-title h1,.hero h1{font-size:19px!important;}.card,.topic,.tip,.download-card,.info-card{padding:14px!important;border-radius:17px!important;}}
+
 </style>
-<style id="seh-scroll-style-v10">.seh-scroll-v10{position:fixed!important;right:14px!important;bottom:18px!important;width:40px!important;height:40px!important;border:1px solid var(--line)!important;border-radius:13px!important;background:var(--card)!important;color:var(--text)!important;display:grid!important;place-items:center!important;z-index:999!important;box-shadow:0 10px 24px rgba(0,0,0,.14)!important;opacity:0!important;visibility:hidden!important;transform:translateY(12px) scale(.92)!important;transition:opacity .22s ease,transform .22s ease,visibility .22s ease,background .16s ease!important}.seh-scroll-v10.show{opacity:1!important;visibility:visible!important;transform:translateY(0) scale(1)!important}.seh-scroll-v10:active{background:var(--yellow)!important;color:#181815!important;transform:scale(.94)!important}</style>
+
+<style id="seh-scroll-style-v10">.seh-scroll-v10{position:fixed!important;right:14px!important;bottom:18px!important;width:40px!important;height:40px!important;border:1px solid var(--line)!important;border-radius:13px!important;background:var(--card)!important;color:var(--text)!important;display:grid!important;place-items:center!important;z-index:999!important;box-shadow:0 10px 24px rgba(0,0,0,.14)!important;opacity:0!important;visibility:hidden!important;transform:translateY(12px) scale(.92)!important;transition:opacity .22s ease,transform .22s ease,visibility .22s ease,background-color .16s ease!important}.seh-scroll-v10.show{opacity:1!important;visibility:visible!important;transform:translateY(0) scale(1)!important}.seh-scroll-v10:active{background:var(--yellow)!important;color:#181815!important;transform:scale(.94)!important}</style>
+
 <style id="seh-darkmode-unified-fix">
+
 /* Unified Şahin Ehliyetim dark mode fixes */
+
 html, body { background: var(--bg, #f8fafc); }
+
 body.dark, body.dark html { background: #11110f !important; color: #f5f3e9 !important; }
+
 body.dark .bottom-nav {
+
   background: rgba(25, 25, 22, .97) !important;
+
   border-color: rgba(244, 196, 48, .22) !important;
+
   box-shadow: 0 16px 38px rgba(0, 0, 0, .42) !important;
+
 }
+
 body.dark .bottom-nav button { color: #aaa89e !important; background: transparent !important; }
+
 body.dark .bottom-nav button.active {
+
   background: linear-gradient(135deg, #ffd84d, #f4c430) !important;
+
   color: #27220f !important;
+
 }
+
 body.dark .bottom-nav .premium-btn { color: #f4c430 !important; }
+
 body.dark .bottom-nav button:not(.active):hover { color: #f4c430 !important; background: #332d16 !important; }
+
 body.dark .premium-modal, body.dark .premium-box-modern, body.dark .choice-card,
+
 body.dark .modal-content, body.dark .popup, body.dark .popup-content,
+
 body.dark .premium-popup, body.dark .ad-popup, body.dark .watch-ad-popup {
+
   background: #191916 !important; color: #f5f3e9 !important; border-color: #32312a !important;
+
 }
+
 body.dark .premium-modal *, body.dark .premium-box-modern *, body.dark .choice-card *,
+
 body.dark .modal-content *, body.dark .popup *, body.dark .popup-content *,
+
 body.dark .premium-popup *, body.dark .ad-popup *, body.dark .watch-ad-popup * { color: inherit; }
+
 body.dark .premium-modal p, body.dark .premium-box-modern .desc,
+
 body.dark .choice-card p, body.dark .popup p, body.dark .popup-content p { color: #aaa89e !important; }
+
 </style>
+
+
 
 <style id="seh-premium-popup-v2">
+
 .premium-modal{position:fixed!important;inset:0!important;display:none;align-items:center!important;justify-content:center!important;padding:18px!important;background:rgba(9,9,7,.72)!important;backdrop-filter:blur(12px)!important;-webkit-backdrop-filter:blur(12px)!important;z-index:10001!important;}
+
 .premium-modal[style*="display: flex"],.premium-modal[style*="display:flex"],.premium-modal.open{display:flex!important;}
+
 .premium-box-modern{position:relative!important;width:min(100%,420px)!important;padding:22px!important;border:1px solid rgba(244,196,48,.38)!important;border-radius:28px!important;background:linear-gradient(145deg,#fffdf5 0%,#fff7d6 100%)!important;color:#171717!important;box-shadow:0 30px 90px rgba(0,0,0,.38),0 10px 30px rgba(244,196,48,.12)!important;overflow:hidden!important;}
+
 .premium-box-modern:before{content:"";position:absolute;left:-70px;top:-85px;width:190px;height:190px;border-radius:50%;background:rgba(244,196,48,.18);filter:blur(3px);pointer-events:none;}
+
 .premium-box-modern>*{position:relative;z-index:1;}
+
 .premium-modal-head{display:flex!important;align-items:center!important;gap:13px!important;margin-bottom:18px!important;}
+
 .premium-modal-icon{width:52px!important;height:52px!important;flex:0 0 52px!important;border-radius:17px!important;display:grid!important;place-items:center!important;background:linear-gradient(135deg,#ffd84d,#f4c430)!important;color:#27220f!important;font-size:20px!important;box-shadow:0 10px 25px rgba(244,196,48,.28)!important;}
+
 .premium-modal-title h3,.premium-box-modern h3{margin:0!important;color:#171717!important;font-size:19px!important;font-weight:800!important;line-height:1.2!important;}
+
 .premium-modal-title p,.premium-box-modern .desc{margin:4px 0 0!important;color:#77766f!important;font-size:10.5px!important;line-height:1.55!important;}
+
 .choice-card{position:relative!important;display:flex!important;align-items:center!important;gap:13px!important;margin:10px 0!important;padding:15px!important;border-radius:19px!important;cursor:pointer!important;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease!important;}
+
 .choice-card:hover{transform:translateY(-2px)!important;box-shadow:0 12px 25px rgba(28,27,20,.10)!important;}
+
 .choice-card.ad{background:linear-gradient(135deg,#fff 0%,#f5f8ff 100%)!important;border:1px solid #d6dfed!important;}
+
 .choice-card.premium{background:linear-gradient(135deg,#fff8d8 0%,#ffefaa 100%)!important;border:1px solid #e4b72b!important;}
+
 .choice-icon{width:44px!important;height:44px!important;flex:0 0 44px!important;border-radius:14px!important;display:grid!important;place-items:center!important;font-size:17px!important;}
+
 .choice-card.ad .choice-icon{background:#e8f1ff!important;color:#2563eb!important;}
+
 .choice-card.premium .choice-icon{background:#f4c430!important;color:#27220f!important;}
+
 .choice-copy{min-width:0!important;}
+
 .choice-head{font-size:12.5px!important;font-weight:800!important;color:#171717!important;}
+
 .choice-copy p,.choice-card p{margin:4px 0 0!important;font-size:9.5px!important;line-height:1.55!important;color:#77766f!important;}
+
 .choice-arrow{margin-left:auto!important;color:#a17b00!important;font-size:12px!important;}
+
 .cancel-btn{width:100%!important;margin-top:13px!important;padding:12px!important;border:1px solid #dedbd0!important;border-radius:15px!important;background:#f4f1e7!important;color:#55534b!important;font-size:10.5px!important;font-weight:800!important;cursor:pointer!important;}
+
 body.dark .premium-modal{background:rgba(0,0,0,.78)!important;}
+
 body.dark .premium-box-modern{background:linear-gradient(145deg,#191916 0%,#27261e 100%)!important;border-color:rgba(244,196,48,.34)!important;color:#f7f6ef!important;box-shadow:0 30px 90px rgba(0,0,0,.68)!important;}
+
 body.dark .premium-box-modern:before{background:rgba(244,196,48,.10)!important;}
+
 body.dark .premium-modal-title h3,body.dark .premium-box-modern h3,body.dark .choice-head{color:#f7f6ef!important;}
+
 body.dark .premium-modal-title p,body.dark .premium-box-modern .desc,body.dark .choice-copy p,body.dark .choice-card p{color:#aaa89e!important;}
+
 body.dark .choice-card.ad{background:linear-gradient(135deg,#1b2633,#18202a)!important;border-color:#344a61!important;}
+
 body.dark .choice-card.ad .choice-icon{background:#233b55!important;color:#9fc4ff!important;}
+
 body.dark .choice-card.premium{background:linear-gradient(135deg,#332d16,#433812)!important;border-color:#a77d08!important;}
+
 body.dark .choice-card.premium .choice-icon{background:#f4c430!important;color:#27220f!important;}
+
 body.dark .choice-arrow{color:#f4c430!important;}
+
 body.dark .cancel-btn{background:#24231e!important;color:#aaa89e!important;border-color:#3b392f!important;}
+
 </style>
+
+
+<style id="seh-motor-voice-v1">
+/* Konu başlığı sesli dinleme */
+.topic h3{flex-wrap:wrap;align-items:center;row-gap:9px!important}
+.motor-speak-btn{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;margin-left:auto!important;padding:8px 11px!important;border:1px solid var(--line)!important;border-radius:11px!important;background:var(--yellow-soft)!important;color:var(--text)!important;font:800 10px/1.2 Poppins,sans-serif!important;white-space:nowrap!important;cursor:pointer!important;box-shadow:none!important;transition:transform .16s ease,background-color .16s ease!important}
+.motor-speak-btn i{color:var(--yellow-strong)!important}
+.motor-speak-btn:active{transform:scale(.96)!important;background:var(--yellow)!important}
+.motor-speak-btn.is-playing{background:var(--yellow)!important;color:#181815!important;border-color:var(--yellow-strong)!important}
+.motor-speak-btn.is-playing i{color:#181815!important}
+.motor-speech-word{border-radius:4px;transition:background-color .12s ease,color .12s ease;padding:0 1px}
+.motor-speech-word.is-current{background:#f4c430!important;color:#181815!important;box-shadow:0 0 0 2px rgba(244,196,48,.18);border-radius:4px}
+.motor-speech-panel{position:fixed!important;left:50%!important;bottom:calc(12px + env(safe-area-inset-bottom))!important;transform:translateX(-50%) translateY(18px)!important;width:min( calc(100% - 24px), 520px)!important;z-index:100000!important;display:flex!important;align-items:center!important;gap:10px!important;padding:11px 12px!important;border:1px solid rgba(220,174,25,.35)!important;border-radius:17px!important;background:var(--card)!important;color:var(--text)!important;box-shadow:0 14px 42px rgba(0,0,0,.22)!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important;transition:opacity .2s ease,transform .2s ease,visibility .2s ease!important}
+.motor-speech-panel.show{opacity:1!important;visibility:visible!important;pointer-events:auto!important;transform:translateX(-50%) translateY(0)!important}
+.motor-speech-meta{min-width:0!important;flex:1!important}
+.motor-speech-label{font-size:9px!important;font-weight:800!important;color:var(--yellow-strong)!important;letter-spacing:.3px!important;margin-bottom:3px!important}
+.motor-speech-title{font-size:11px!important;font-weight:800!important;color:var(--text)!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+.motor-speech-controls{display:flex!important;align-items:center!important;gap:6px!important;flex:0 0 auto!important}
+.motor-speech-control{width:34px!important;height:34px!important;border:1px solid var(--line)!important;border-radius:11px!important;background:var(--bg)!important;color:var(--text)!important;display:grid!important;place-items:center!important;font-size:12px!important;cursor:pointer!important;transition:transform .15s ease,background-color .15s ease!important}
+.motor-speech-control:active{transform:scale(.93)!important;background:var(--yellow-soft)!important}
+.motor-speech-control.primary{background:var(--yellow)!important;border-color:var(--yellow)!important;color:#181815!important}
+.motor-speech-control.close{background:transparent!important;border-color:transparent!important;color:var(--muted)!important;width:26px!important}
+body{padding-bottom:calc(95px + env(safe-area-inset-bottom))!important}
+@media(max-width:420px){.motor-speech-panel{gap:7px!important;padding:9px!important}.motor-speech-control{width:31px!important;height:31px!important}.motor-speech-title{font-size:10px!important}.motor-speak-btn{padding:7px 9px!important;font-size:9px!important}}
+</style>
+
+
+<style id="seh-motor-detailed-learning">
+.traffic-learning{display:grid;gap:13px;margin:0 0 22px}
+.traffic-learning-intro{background:var(--card);border:1px solid var(--line);border-radius:19px;padding:16px;box-shadow:var(--shadow)}
+.traffic-learning-kicker{display:inline-flex;align-items:center;gap:6px;padding:6px 9px;border-radius:30px;background:var(--yellow-soft);color:var(--yellow-strong);font-size:10px;font-weight:800;margin-bottom:9px}
+.traffic-learning-intro h2{font-size:17px;line-height:1.35;color:var(--text);margin:0 0 7px}
+.traffic-learning-intro p{font-size:11px;line-height:1.7;color:var(--muted);margin:0}
+.traffic-lesson{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+.traffic-lesson-heading{display:flex;align-items:center;gap:10px;padding:14px;border-bottom:1px solid var(--line)}
+.traffic-lesson-number{width:31px;height:31px;display:grid;place-items:center;border-radius:10px;background:var(--yellow-soft);color:var(--yellow-strong);font-size:11px;font-weight:900;flex:0 0 31px}
+.traffic-lesson-title{min-width:0;flex:1}
+.traffic-lesson-title strong{display:block;color:var(--text);font-size:12px}
+.traffic-lesson-title small{display:block;color:var(--muted);font-size:9px;margin-top:3px}
+.traffic-listen-button{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--yellow);color:#181815;font:800 9px Poppins,sans-serif;cursor:pointer;white-space:nowrap}
+.traffic-listen-button:active{transform:scale(.96)}
+.traffic-listen-button.is-playing{background:#24200b;color:#ffe66b;border-color:#24200b}
+.traffic-lesson-body{padding:12px 14px 15px}
+.traffic-lesson-body h4{font-size:11px;color:var(--text);margin:14px 0 6px}
+.traffic-lesson-body p,.traffic-lesson-body li{font-size:10.5px;line-height:1.75;color:var(--muted)}
+.traffic-lesson-body p{margin:7px 0}
+.traffic-lesson-body ul{padding-left:18px;margin:7px 0}
+.traffic-note{margin-top:10px;padding:11px 12px;border-radius:12px;background:var(--yellow-soft);border:1px solid var(--line);color:var(--text);font-size:10px;line-height:1.7}
+.traffic-note b{color:var(--yellow-strong)}
+.traffic-visual{margin:11px 0;padding:12px;border:1px solid var(--line);border-radius:13px;background:var(--bg)}
+.motor-flow{display:flex;align-items:stretch;justify-content:center;gap:7px;flex-wrap:wrap}
+.motor-flow-step{min-width:100px;flex:1 1 100px;max-width:145px;padding:11px 7px;border:1px solid var(--line);border-radius:12px;background:var(--card);display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px}
+.motor-flow-step i{font-size:18px;color:var(--yellow-strong)}
+.motor-flow-step b{font-size:9px;color:var(--text)}
+.motor-flow-step small{font-size:8px;line-height:1.4;color:var(--muted)}
+.motor-flow-arrow{align-self:center;color:var(--yellow-strong);font-weight:900}
+.motor-cycle-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.motor-cycle{position:relative;display:flex;flex-direction:column;gap:5px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.motor-cycle>span{width:25px;height:25px;border-radius:8px;background:var(--yellow-soft);color:var(--yellow-strong);display:grid;place-items:center;font-size:10px;font-weight:900}
+.motor-cycle b{font-size:10px;color:var(--text)}
+.motor-cycle small{font-size:9px;line-height:1.55;color:var(--muted)}
+.traffic-visual-caption{font-size:9px;color:var(--muted);text-align:center;margin-top:9px;line-height:1.5}
+.traffic-check{margin-top:12px;padding:12px;border:1px dashed var(--yellow-strong);border-radius:13px}
+.traffic-check strong{display:block;font-size:10px;color:var(--text);margin-bottom:8px;line-height:1.5}
+.traffic-check button{display:block;width:100%;text-align:left;margin-top:6px;padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--text);font:500 10px Poppins,sans-serif}
+.traffic-check button.correct{border-color:#24965b;background:rgba(36,150,91,.10)}
+.traffic-check button.wrong{border-color:#d62828;background:rgba(214,40,40,.08)}
+.traffic-check-feedback{font-size:9px;color:var(--muted);margin-top:8px;line-height:1.5}
+.motor-speech-word{border-radius:3px;transition:background-color .12s ease,color .12s ease,box-shadow .12s ease;padding:0 1px}
+.motor-speech-word.is-current{background:#ffe66b!important;color:#24200b!important;box-shadow:0 0 0 2px #ffe66b;border-radius:4px}
+.motor-speech-word.is-current *{color:#24200b!important}
+body.dark .traffic-lesson,body.dark .traffic-learning-intro{background:var(--card);color:var(--text);border-color:var(--line)}
+body.dark .traffic-lesson-body p,body.dark .traffic-lesson-body li{color:var(--muted)}
+body.dark .motor-flow-step,body.dark .motor-cycle{background:var(--card);border-color:var(--line)}
+@media(min-width:700px){.traffic-learning{gap:15px}.traffic-lesson-body{padding:16px 18px 18px}.traffic-listen-button{font-size:10px}}
+@media(max-width:420px){.traffic-lesson-heading{gap:7px;padding:11px}.traffic-listen-button{padding:7px 8px;font-size:8px;gap:4px}.motor-flow{gap:5px}.motor-flow-step{min-width:90px;flex-basis:90px}.motor-flow-arrow{font-size:10px}.traffic-lesson-body p,.traffic-lesson-body li{font-size:10px}}
+</style>
+
 </head>
 
+
+
   <body>
+
+
 
 <header class="seh-header-wrap"><button class="seh-back-button" onclick="history.back()" aria-label="Geri"><i class="fa-solid fa-arrow-left"></i></button><div class="seh-header-title"><span class="seh-title-icon"><i class="fa-solid fa-gears"></i></span>Motor Konu Anlatımı</div><div class="seh-header-spacer"></div></header>
 
 
+
+
+
     <!-- İÇERİK -->
 
+
+
     <div class="container">
+
       <!-- BAŞLIK -->
 
+
+
       <div class="main-title">
+
         <h1><i class="fa-solid fa-car-side topic-heading-icon"></i> Motor Konu Anlatımı</h1>
 
+
+
         <div class="info">
+
           <i class="fa-solid fa-circle-info"></i> 2026 Ehliyet Sınavında Bu Konudan <b>9</b> Adet Soru Çıkmaktadır.
+
         </div>
+
       </div>
 
-      <!-- KONU 1 -->
 
-      <div class="topic">
-        <h3><i class="fa-solid fa-gears topic-heading-icon"></i> 1. Motorun Görevi</h3>
 
-        <p>
-          Motorun temel görevi yakıtı yakarak mekanik enerji üretmektir. Bu
-          enerji sayesinde araç hareket eder.
-        </p>
 
-        <p>
-          Yakıt + hava karışımı silindirlerde yanar ve ortaya çıkan güç
-          pistonları hareket ettirir.
-        </p>
-
-        <div class="example">
-          <b>Örnek:</b><br />
-          Benzin yanar → piston hareket eder → tekerlek döner → araç gider.
+      <section class="traffic-learning" aria-label="Detaylı motor dersleri">
+        <div class="traffic-learning-intro">
+          <span class="traffic-learning-kicker"><i class="fa-solid fa-graduation-cap"></i> ADIM ADIM ÖĞREN</span>
+          <h2>Motorun çalışma mantığını öğren</h2>
+          <p>Motor sistemlerini parça parça incele. Şemaları takip et, günlük örneklerle konuyu pekiştir ve her bölümün sonundaki sorularla kendini dene. Dinlemek istediğin başlığın yanındaki Sesli Dinle düğmesini kullanabilirsin.</p>
         </div>
-      </div>
 
-      <!-- KONU 2 -->
+        <section class="traffic-lesson">
+          <div class="traffic-lesson-heading">
+            <span class="traffic-lesson-number">01</span>
+            <span class="traffic-lesson-title"><strong>Motorun görevi ve temel parçaları</strong><small>Yakıt enerjisinin araç hareketine dönüşmesi</small></span>
+          </div>
+          <div class="traffic-lesson-body">
+            <h4>Motor ne işe yarar?</h4>
+            <p>Motor, araçta yakıtın veya başka bir enerji kaynağının enerjisini hareket oluşturabilecek mekanik enerjiye dönüştüren sistemdir. İçten yanmalı motorlarda yakıtın enerjisi silindir içinde açığa çıkar. Oluşan basınç pistonları hareket ettirir; bu hareket krank miline aktarılır.</p>
+            <p>Krank milinin dönme hareketi, aktarma organları aracılığıyla şanzımana ve ardından tekerleklere iletilir. Böylece araç hareket eder. Motorun ürettiği güç tek başına tekerleğe ulaşmaz; debriyaj, şanzıman, diferansiyel ve akslar gibi parçalar da güç aktarımında görev alır.</p>
+            <div class="traffic-visual">
+              <div class="motor-flow" aria-label="Motor gücünün aktarım sırası">
+                <div class="motor-flow-step"><i class="fa-solid fa-gas-pump"></i><b>Yakıt ve hava</b><small>Enerji kaynağı</small></div>
+                <span class="motor-flow-arrow">→</span>
+                <div class="motor-flow-step"><i class="fa-solid fa-gears"></i><b>Motor</b><small>Mekanik güç üretir</small></div>
+                <span class="motor-flow-arrow">→</span>
+                <div class="motor-flow-step"><i class="fa-solid fa-sliders"></i><b>Aktarma</b><small>Gücü iletir</small></div>
+                <span class="motor-flow-arrow">→</span>
+                <div class="motor-flow-step"><i class="fa-solid fa-car-side"></i><b>Tekerlek</b><small>Araç hareket eder</small></div>
+              </div>
+              <div class="traffic-visual-caption">Motor gücünün tekerleklere ulaşmasını gösteren temsili akış şeması.</div>
+            </div>
+            <h4>Motorun temel parçaları</h4>
+            <ul>
+              <li><b>Silindir:</b> Pistonun ileri-geri hareket ettiği bölümdür. Yanma olayı silindir içinde gerçekleşir.</li>
+              <li><b>Piston:</b> Yanma sonucu oluşan basınçla silindir içinde hareket eder.</li>
+              <li><b>Biyel kolu:</b> Pistonu krank miline bağlar ve piston hareketini krank miline aktarır.</li>
+              <li><b>Krank mili:</b> Pistonların doğrusal hareketini dönme hareketine çevirir.</li>
+              <li><b>Supaplar:</b> Emme sırasında hava-yakıt karışımının veya havanın silindire alınmasını, egzoz sırasında yanmış gazların dışarı atılmasını sağlar.</li>
+              <li><b>Silindir kapağı:</b> Silindirlerin üst kısmını kapatır; supaplar ve motor tipine göre buji veya enjektör gibi parçaları barındırabilir.</li>
+            </ul>
+            <div class="traffic-note"><b>Sınav ipucu:</b> Pistonun hareketini dönme hareketine çeviren parça krank milidir. Biyel kolu ise piston ile krank mili arasındaki bağlantıyı kurar.</div>
+            <h4>Günlük hayattan örnek</h4>
+            <p>Aracın gaz pedalına bastığında motorun çalışma koşulları değişir ve üretilen güç artabilir. Bu güç aktarma organları üzerinden tekerleklere iletilir; araç hızlanır.</p>
+            <div class="traffic-check">
+              <strong>Kontrol sorusu 1: Pistonların hareketini dönme hareketine çeviren parça hangisidir?</strong>
+              <button type="button" data-correct="false">Radyatör</button>
+              <button type="button" data-correct="true">Krank mili</button>
+              <button type="button" data-correct="false">Akü</button>
+              <div class="traffic-check-feedback">Bir seçeneğe dokunarak cevabını kontrol et.</div>
+            </div>
+            <div class="traffic-check">
+              <strong>Kontrol sorusu 2: Biyel kolunun temel görevi nedir?</strong>
+              <button type="button" data-correct="true">Piston ile krank mili arasında bağlantı kurmak</button>
+              <button type="button" data-correct="false">Motor yağını soğutmak</button>
+              <button type="button" data-correct="false">Aküyü şarj etmek</button>
+              <div class="traffic-check-feedback">Bir seçeneğe dokunarak cevabını kontrol et.</div>
+            </div>
+          </div>
+        </section>
 
-      <div class="topic">
-        <h3><i class="fa-solid fa-fire topic-heading-icon"></i> 2. İçten Yanmalı Motor Sistemi</h3>
+        <section class="traffic-lesson">
+          <div class="traffic-lesson-heading">
+            <span class="traffic-lesson-number">02</span>
+            <span class="traffic-lesson-title"><strong>İçten yanmalı motor ve dört zamanlı çalışma</strong><small>Emme, sıkıştırma, yanma ve egzoz aşamaları</small></span>
+          </div>
+          <div class="traffic-lesson-body">
+            <h4>İçten yanmalı motor nedir?</h4>
+            <p>İçten yanmalı motorlarda yakıtın yanması motorun içindeki yanma odasında gerçekleşir. Benzinli motorlarda silindire alınan hava-yakıt karışımı buji kıvılcımıyla ateşlenir. Dizel motorlarda ise silindirde sıkıştırılan hava çok ısınır ve püskürtülen yakıt bu sıcak ortamda kendiliğinden tutuşur.</p>
+            <p>Benzinli ve dizel motorların yakıtı ateşleme biçimleri farklıdır; ancak dört zamanlı çalışma prensibinde emme, sıkıştırma, iş ve egzoz aşamaları bulunur.</p>
+            <div class="traffic-visual">
+              <div class="motor-cycle-grid">
+                <div class="motor-cycle"><span>1</span><b>Emme</b><small>Piston aşağı iner; silindire hava veya hava-yakıt karışımı alınır.</small></div>
+                <div class="motor-cycle"><span>2</span><b>Sıkıştırma</b><small>Piston yukarı çıkar; silindir içindeki gaz sıkıştırılır.</small></div>
+                <div class="motor-cycle"><span>3</span><b>İş / Yanma</b><small>Yanma basıncı pistonu aşağı iter ve güç üretilir.</small></div>
+                <div class="motor-cycle"><span>4</span><b>Egzoz</b><small>Piston yukarı çıkar; yanmış gazlar dışarı atılır.</small></div>
+              </div>
+              <div class="traffic-visual-caption">Dört zamanlı motorun çalışma sırası. Her aşama krank milinin dönüşüyle gerçekleşir.</div>
+            </div>
+            <h4>Dört zamanın ayrıntıları</h4>
+            <ul>
+              <li><b>1. Emme zamanı:</b> Emme supabı açılır. Piston aşağı hareket eder ve silindire hava-yakıt karışımı (benzinli motorda) veya hava (dizel motorda) alınır.</li>
+              <li><b>2. Sıkıştırma zamanı:</b> Supaplar kapalıdır. Piston yukarı hareket ederek silindir içindeki gazı sıkıştırır. Sıkıştırma, yanma için uygun koşulları oluşturur.</li>
+              <li><b>3. İş zamanı:</b> Benzinli motorda buji kıvılcımı karışımı ateşler; dizel motorda püskürtülen yakıt sıcak ve sıkıştırılmış havada tutuşur. Oluşan basınç pistonu aşağı iter. Motorun faydalı gücü bu aşamada üretilir.</li>
+              <li><b>4. Egzoz zamanı:</b> Egzoz supabı açılır. Piston yukarı çıkar ve yanma sonunda oluşan gazları silindir dışına iter.</li>
+            </ul>
+            <div class="traffic-note"><b>Ezberleme yerine mantığını kur:</b> Emme içeri alır, sıkıştırma basıncı artırır, iş zamanı güç üretir, egzoz yanmış gazı dışarı atar.</div>
+            <h4>Buji ve enjektör farkı</h4>
+            <p>Buji, benzinli motorlarda hava-yakıt karışımını kıvılcımla ateşler. Enjektör ise yakıtı uygun miktarda ve zamanda püskürtür. Dizel motorda yakıtın tutuşması için buji kıvılcımı kullanılmaz; kızdırma bujisi soğuk çalıştırmaya yardımcı olur.</p>
+            <div class="traffic-check">
+              <strong>Kontrol sorusu 1: Dört zamanlı motorda güç hangi aşamada üretilir?</strong>
+              <button type="button" data-correct="false">Emme</button>
+              <button type="button" data-correct="false">Egzoz</button>
+              <button type="button" data-correct="true">İş / Yanma</button>
+              <div class="traffic-check-feedback">Bir seçeneğe dokunarak cevabını kontrol et.</div>
+            </div>
+            <div class="traffic-check">
+              <strong>Kontrol sorusu 2: Benzinli motorda karışımı ateşleyen parça hangisidir?</strong>
+              <button type="button" data-correct="true">Buji</button>
+              <button type="button" data-correct="false">Radyatör</button>
+              <button type="button" data-correct="false">Yağ filtresi</button>
+              <div class="traffic-check-feedback">Bir seçeneğe dokunarak cevabını kontrol et.</div>
+            </div>
+          </div>
+        </section>
 
-        <p>
-          Otomobillerde kullanılan motorlar genellikle içten yanmalıdır. Yakıt
-          motorun içinde yanar.
-        </p>
+        <section class="traffic-lesson">
+          <div class="traffic-lesson-heading">
+            <span class="traffic-lesson-number">03</span>
+            <span class="traffic-lesson-title"><strong>Yağlama sistemi</strong><small>Sürtünmeyi, aşınmayı ve aşırı ısınmayı azaltma</small></span>
+          </div>
+          <div class="traffic-lesson-body">
+            <h4>Motor neden yağlanır?</h4>
+            <p>Motor çalışırken piston, krank mili ve yataklar gibi parçalar sürekli hareket eder ve birbirine yakın yüzeyler arasında sürtünme oluşur. Motor yağı bu yüzeylerin arasında ince bir film tabakası oluşturarak metalin metale doğrudan temasını azaltır.</p>
+            <p>Yağlama sistemi yalnızca sürtünmeyi azaltmaz. Uygun koşullarda parçaların soğumasına yardımcı olur, kir ve küçük parçacıkların filtreye taşınmasını sağlar, bazı yüzeyleri korozyona karşı korur ve motorun daha sessiz çalışmasına katkıda bulunur.</p>
+            <div class="traffic-visual">
+              <div class="motor-flow motor-flow-compact">
+                <div class="motor-flow-step"><i class="fa-solid fa-oil-can"></i><b>Karter</b><small>Yağ depolanır</small></div>
+                <span class="motor-flow-arrow">→</span>
+                <div class="motor-flow-step"><i class="fa-solid fa-gears"></i><b>Yağ pompası</b><small>Yağı dolaştırır</small></div>
+                <span class="motor-flow-arrow">→</span>
+                <div class="motor-flow-step"><i class="fa-solid fa-filter"></i><b>Yağ filtresi</b><small>Kirleri süzer</small></div>
+                <span class="motor-flow-arrow">→</span>
+                <div class="motor-flow-step"><i class="fa-solid fa-engine"></i><b>Motor parçaları</b><small>Yağlanır</small></div>
+              </div>
+              <div class="traffic-visual-caption">Yağlama sisteminin temel işleyişini anlatan temsili şema.</div>
+            </div>
+            <h4>Yağlama sisteminin parçaları</h4>
+            <ul>
+              <li><b>Karter:</b> Motor yağının toplandığı ve depolandığı bölümdür.</li>
+              <li><b>Yağ pompası:</b> Yağı basınç oluşturarak motorun yağlanması gereken kanallarına gönderir.</li>
+              <li><b>Yağ filtresi:</b> Yağın içindeki kurum ve kir gibi parçacıkları tutmaya yardımcı olur.</li>
+              <li><b>Yağ kanalları:</b> Yağın motorun hareketli parçalarına ulaşmasını sağlar.</li>
+              <li><b>Yağ seviye çubuğu:</b> Motor yağının seviyesini kontrol etmek için kullanılır.</li>
+            </ul>
+            <h4>Yağ seviyesi nasıl kontrol edilir?</h4>
+            <p>Araç düz bir zeminde olmalı ve üretici talimatında belirtilen kontrol koşulları uygulanmalıdır. Birçok araçta motor durdurulduktan sonra yağın kartere süzülmesi için bir süre beklenir. Yağ çubuğu çıkarılıp temizlenir, tekrar yerine takılır ve yeniden çıkarılarak seviye okunur. Seviye, çubuktaki minimum ve maksimum işaretleri arasında olmalıdır.</p>
+            <div class="traffic-note"><b>Dikkat:</b> Yağ basınç uyarı lambası yanarsa aracı güvenli bir yerde durdurup motoru kapatmak gerekir. Yağ basıncı yetersizken motoru çalıştırmaya devam etmek ciddi hasara yol açabilir. Sadece yağ eklemek her arızayı çözmez; sorun kontrol edilmelidir.</div>
+            <h4>Yağ ve filtre bakımı</h4>
+            <p>Motor yağı zamanla özelliğini kaybeder ve kirlenir. Bu nedenle araç üreticisinin belirttiği kilometre veya zaman aralığında yağ ve yağ filtresi değiştirilmelidir. Yanlış viskozitede veya uygun olmayan özellikte yağ kullanmak motorun korunmasını olumsuz etkileyebilir.</p>
+            <div class="traffic-check">
+              <strong>Kontrol sorusu 1: Motor yağının temel görevi nedir?</strong>
+              <button type="button" data-correct="false">Yakıtı ateşlemek</button>
+              <button type="button" data-correct="true">Sürtünme ve aşınmayı azaltmak</button>
+              <button type="button" data-correct="false">Aküyü şarj etmek</button>
+              <div class="traffic-check-feedback">Bir seçeneğe dokunarak cevabını kontrol et.</div>
+            </div>
+            <div class="traffic-check">
+              <strong>Kontrol sorusu 2: Motor yağındaki kir ve parçacıkları tutmaya yardımcı olan parça hangisidir?</strong>
+              <button type="button" data-correct="true">Yağ filtresi</button>
+              <button type="button" data-correct="false">Termostat</button>
+              <button type="button" data-correct="false">Marş motoru</button>
+              <div class="traffic-check-feedback">Bir seçeneğe dokunarak cevabını kontrol et.</div>
+            </div>
+          </div>
+        </section>
 
-        <p>
-          Dört zamanlı motorlar şu aşamalardan oluşur: Emme → Sıkıştırma → Yanma
-          → Egzoz
-        </p>
+        <section class="traffic-lesson">
+          <div class="traffic-lesson-heading">
+            <span class="traffic-lesson-number">04</span>
+            <span class="traffic-lesson-title"><strong>Soğutma sistemi</strong><small>Motor sıcaklığını uygun çalışma aralığında tutma</small></span>
+          </div>
+          <div class="traffic-lesson-body">
+            <h4>Motor neden soğutulur?</h4>
+            <p>Yakıtın yanması ve hareketli parçaların sürtünmesi sırasında yüksek miktarda ısı oluşur. Motorun aşırı ısınması yağın özelliğini kaybetmesine, parçaların genleşmesine, contaların zarar görmesine ve ciddi motor arızalarına neden olabilir. Soğutma sistemi fazla ısıyı uzaklaştırarak motorun uygun sıcaklık aralığında çalışmasına yardımcı olur.</p>
+            <div class="traffic-visual">
+              <div class="motor-cycle-grid motor-cooling-grid">
+                <div class="motor-cycle"><span><i class="fa-solid fa-temperature-high"></i></span><b>Motor</b><small>Isı oluşur ve soğutma sıvısına aktarılır.</small></div>
+                <div class="motor-cycle"><span><i class="fa-solid fa-arrows-rotate"></i></span><b>Devirdaim pompası</b><small>Sıvıyı sistem içinde dolaştırır.</small></div>
+                <div class="motor-cycle"><span><i class="fa-solid fa-fan"></i></span><b>Radyatör</b><small>Isının havaya aktarılmasını sağlar.</small></div>
+                <div class="motor-cycle"><span><i class="fa-solid fa-temperature-half"></i></span><b>Termostat</b><small>Akışı sıcaklığa göre düzenler.</small></div>
+              </div>
+              <div class="traffic-visual-caption">Sıvı soğutma sistemindeki temel parçaların görevleri. Şema temsili ve sadeleştirilmiştir.</div>
+            </div>
+            <h4>Soğutma sisteminin parçaları</h4>
+            <ul>
+              <li><b>Radyatör:</b> Sıcak soğutma sıvısındaki ısının hava yardımıyla dışarı atılmasını sağlar.</li>
+              <li><b>Devirdaim pompası:</b> Soğutma sıvısının motor ve radyatör arasında dolaşmasını sağlar.</li>
+              <li><b>Termostat:</b> Motorun sıcaklığına göre soğutma sıvısının radyatöre yönlendirilmesini düzenler. Motorun çalışma sıcaklığına ulaşmasına da yardımcı olur.</li>
+              <li><b>Fan:</b> Özellikle araç düşük hızda veya dururken radyatörden hava geçişini artırır.</li>
+              <li><b>Genleşme kabı:</b> Sıvının sıcaklıkla genleşmesi sonucu oluşan hacim değişimini karşılamaya yardımcı olur.</li>
+              <li><b>Antifrizli soğutma sıvısı:</b> Donma ve kaynama koşullarına karşı koruma sağlar; aynı zamanda korozyon önleyici katkılar içerir.</li>
+            </ul>
+            <h4>Hararet yükselirse ne yapılmalı?</h4>
+            <p>Sıcaklık göstergesi tehlikeli seviyeye yükselirse güvenli bir yerde durulmalı, motor zorlanmamalı ve araç kullanım kılavuzundaki talimatlar izlenmelidir. Motor sıcakken radyatör veya genleşme kabı kapağı açılmamalıdır; basınçlı ve sıcak sıvı ciddi yanıklara neden olabilir. Motor soğuduktan sonra da sıvı eksikliği veya kaçak şüphesi varsa servis kontrolü gerekir.</p>
+            <div class="traffic-note"><b>Sınavda dikkat:</b> Hararet yapan motorda radyatör kapağı hemen açılmaz. Sıcak sistem basınçlıdır; kapağın açılması yanıklara yol açabilir.</div>
+            <div class="traffic-check">
+              <strong>Kontrol sorusu 1: Soğutma sıvısının dolaşımını sağlayan parça hangisidir?</strong>
+              <button type="button" data-correct="false">Yağ filtresi</button>
+              <button type="button" data-correct="true">Devirdaim pompası</button>
+              <button type="button" data-correct="false">Marş motoru</button>
+              <div class="traffic-check-feedback">Bir seçeneğe dokunarak cevabını kontrol et.</div>
+            </div>
+            <div class="traffic-check">
+              <strong>Kontrol sorusu 2: Motor aşırı sıcakken radyatör kapağı neden açılmamalıdır?</strong>
+              <button type="button" data-correct="true">Basınçlı sıcak sıvı fışkırıp yanıklara neden olabilir.</button>
+              <button type="button" data-correct="false">Akünün şarjı bitebilir.</button>
+              <button type="button" data-correct="false">Lastik basıncı düşer.</button>
+              <div class="traffic-check-feedback">Bir seçeneğe dokunarak cevabını kontrol et.</div>
+            </div>
+          </div>
+        </section>
 
-        <div class="example">
-          <b>Örnek:</b><br />
-          Yakıt silindire girer, sıkışır, ateşlenir ve dışarı atılır.
-        </div>
-      </div>
-
-      <!-- KONU 3 -->
-
-      <div class="topic">
-        <h3><i class="fa-solid fa-oil-can topic-heading-icon"></i> 3. Yağlama Sistemi</h3>
-
-        <p>Motor çalışırken parçalar sürtünür. Yağ bu sürtünmeyi azaltır.</p>
-
-        <p>
-          Yağ olmazsa motor kısa sürede bozulur. Bu yüzden düzenli yağ kontrolü
-          şarttır.
-        </p>
-
-        <div class="example">
-          <b>Örnek:</b><br />
-          Yağ çubuğu ile seviyeye bakılır. Eksikse yağ eklenir.
-        </div>
-      </div>
-
-      <!-- KONU 4 -->
-
-      <div class="topic">
-        <h3><i class="fa-solid fa-snowflake topic-heading-icon"></i> 4. Soğutma Sistemi</h3>
-
-        <p>Motor çalışırken ısınır. Aşırı ısınırsa zarar görür.</p>
-
-        <p>Radyatör ve antifriz motoru soğutmak için kullanılır.</p>
-
-        <div class="example">
-          <b>Örnek:</b><br />
-          Hararet göstergesi yükselirse aracı durdurmak gerekir.
-        </div>
-      </div>
-
-      <!-- KONU 5 -->
-
-      <div class="topic">
-        <h3><i class="fa-solid fa-battery-half topic-heading-icon"></i> 5. Elektrik ve Marş Sistemi</h3>
-
-        <p>Araç ilk çalıştırılırken marş motoru devreye girer.</p>
-
-        <p>Akü, elektrik sistemine enerji sağlar. Akü biterse araç çalışmaz.</p>
-
-        <div class="example">
-          <b>Örnek:</b><br />
-          Farlar zayıf yanıyorsa akü zayıflamış olabilir.
-        </div>
-      </div>
-    </div>
+        <section class="traffic-lesson">
+          <div class="traffic-lesson-heading">
+            <span class="traffic-lesson-number">05</span>
+            <span class="traffic-lesson-title"><strong>Elektrik, akü ve marş sistemi</strong><small>Motorun çalıştırılması ve elektrik ihtiyacının karşılanması</small></span>
+          </div>
+          <div class="traffic-lesson-body">
+            <h4>Aracın elektrik sistemi ne işe yarar?</h4>
+            <p>Modern araçlarda elektrik sistemi; motorun ilk çalıştırılmasına, aydınlatmaya, gösterge ve kontrol sistemlerine, elektronik donanımlara ve güvenlik ekipmanlarına enerji sağlar. Bu sistemin temel parçaları akü, marş motoru, alternatör ve elektrik tesisatıdır.</p>
+            <div class="traffic-visual">
+              <div class="motor-flow motor-flow-compact">
+                <div class="motor-flow-step"><i class="fa-solid fa-car-battery"></i><b>Akü</b><small>İlk enerjiyi sağlar</small></div>
+                <span class="motor-flow-arrow">→</span>
+                <div class="motor-flow-step"><i class="fa-solid fa-key"></i><b>Kontak</b><small>Çalıştırma komutu</small></div>
+                <span class="motor-flow-arrow">→</span>
+                <div class="motor-flow-step"><i class="fa-solid fa-gear"></i><b>Marş motoru</b><small>Motoru döndürür</small></div>
+                <span class="motor-flow-arrow">→</span>
+                <div class="motor-flow-step"><i class="fa-solid fa-bolt"></i><b>Alternatör</b><small>Elektrik üretir</small></div>
+              </div>
+              <div class="traffic-visual-caption">Aracın çalıştırılması ve motor çalıştıktan sonraki elektrik üretimini özetleyen şema.</div>
+            </div>
+            <h4>Temel elektrik sistemi parçaları</h4>
+            <ul>
+              <li><b>Akü:</b> Elektrik enerjisini kimyasal enerji olarak depolar. Motor çalışmıyorken birçok elektrikli donanıma enerji sağlar ve ilk çalıştırma sırasında marş motorunu besler.</li>
+              <li><b>Marş motoru:</b> Aküden aldığı elektrik enerjisiyle motorun ilk dönme hareketini başlatır. Motor kendi kendine çalışmaya başladıktan sonra marş motorunun görevi sona erer.</li>
+              <li><b>Alternatör:</b> Motor çalışırken mekanik enerjiyi elektrik enerjisine dönüştürür. Araç elektrik donanımlarını besler ve akünün şarj edilmesine yardımcı olur.</li>
+              <li><b>Sigorta:</b> Elektrik devrelerini aşırı akıma karşı korur. Bir devrede arıza olduğunda ilgili sigorta devreyi kesebilir.</li>
+              <li><b>Farlar ve aydınlatma elemanları:</b> Sürücünün yolu görmesini ve aracın diğer yol kullanıcıları tarafından fark edilmesini sağlar.</li>
+            </ul>
+            <h4>Motor nasıl çalıştırılır?</h4>
+            <p>Kontak veya çalıştırma düğmesi kullanıldığında akü, marş sistemine enerji sağlar. Marş motoru krank milini döndürür. Motor gerekli yakıt, hava ve ateşleme koşullarını sağladığında kendi çalışma düzenine geçer. Motor çalıştıktan sonra alternatör elektrik ihtiyacını karşılamaya ve aküyü şarj etmeye yardımcı olur.</p>
+            <div class="traffic-note"><b>Önemli ayrım:</b> Marş motoru motoru ilk hareket ettirir; alternatör motor çalışırken elektrik üretir. Bu iki parçanın görevi birbirinden farklıdır.</div>
+            <h4>Akü zayıflarsa görülebilecek belirtiler</h4>
+            <ul>
+              <li>Marş motoru yavaş dönebilir veya araç çalışmayabilir.</li>
+              <li>Farlar ve iç aydınlatma normalden daha zayıf yanabilir.</li>
+              <li>Gösterge panelinde akü veya şarj sistemi uyarısı görülebilir.</li>
+            </ul>
+            <p>Bu belirtiler yalnızca aküden kaynaklanmayabilir. Alternatör, bağlantılar veya elektrik tesisatındaki bir sorun da benzer belirtilere neden olabilir; kesin teşhis için kontrol yapılmalıdır.</p>
+            <div class="traffic-check">
+              <strong>Kontrol sorusu 1: Motorun ilk hareketini sağlayan parça hangisidir?</strong>
+              <button type="button" data-correct="false">Radyatör</button>
+              <button type="button" data-correct="true">Marş motoru</button>
+              <button type="button" data-correct="false">Termostat</button>
+              <div class="traffic-check-feedback">Bir seçeneğe dokunarak cevabını kontrol et.</div>
+            </div>
+            <div class="traffic-check">
+              <strong>Kontrol sorusu 2: Motor çalışırken elektrik üretip akünün şarjına yardımcı olan parça hangisidir?</strong>
+              <button type="button" data-correct="true">Alternatör</button>
+              <button type="button" data-correct="false">Piston</button>
+              <button type="button" data-correct="false">Yağ pompası</button>
+              <div class="traffic-check-feedback">Bir seçeneğe dokunarak cevabını kontrol et.</div>
+            </div>
+          </div>
+        </section>
+      </section>
         <script>
+
       /* DARK MODE AUTO LOAD */
+
+
 
 (function(){
 
+
+
 if(localStorage.getItem("theme") === "true"){
+
   document.body.classList.add("dark");
+
 }
+
+
 
 })();
 
 
+
+
+
 /* SAĞ TIK KAPAT */
+
 document.addEventListener("contextmenu", e => e.preventDefault());
 
+
+
 /* UZUN BASMA MENÜSÜ KAPAT */
+
 document.addEventListener("selectstart", e => e.preventDefault());
 
+
+
 /* KOPYALA / KES / YAPIŞTIR KISAYOLLARI KAPAT */
+
 document.addEventListener("copy", e => e.preventDefault());
+
 document.addEventListener("cut", e => e.preventDefault());
+
 document.addEventListener("paste", e => e.preventDefault());
 
+
+
 /* MOBİL UZUN BASMA */
+
 document.addEventListener("touchstart", function(){}, {passive:true});
 
+
+
     </script>
-  <button class="seh-scroll-v10" id="sehScrollV10" aria-label="Yukarı çık"><i class="fa-solid fa-arrow-up"></i></button><script id="seh-scroll-v10">(function(){const b=document.getElementById('sehScrollV10');if(!b)return;const t=()=>b.classList.toggle('show',window.scrollY>280);window.addEventListener('scroll',t,{passive:true});t();b.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));})();</script></body>
+
+  <button class="seh-scroll-v10" id="sehScrollV10" aria-label="Yukarı çık"><i class="fa-solid fa-arrow-up"></i></button><script id="seh-scroll-v10">(function(){const b=document.getElementById('sehScrollV10');if(!b)return;const t=()=>b.classList.toggle('show',window.scrollY>280);window.addEventListener('scroll',t,{passive:true});t();b.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));})();</script>
+<div class="motor-speech-panel" id="motorSpeechPanel" role="region" aria-label="Sesli anlatım kontrolleri">
+  <div class="motor-speech-meta">
+    <div class="motor-speech-label" id="motorSpeechStatus">SESLİ ANLATIM</div>
+    <div class="motor-speech-title" id="motorSpeechTitle">Konu seçilmedi</div>
+  </div>
+  <div class="motor-speech-controls">
+    <button class="motor-speech-control" id="motorSpeechRestart" aria-label="Sıfırdan başlat" title="Sıfırdan başlat"><i class="fa-solid fa-rotate-left"></i></button>
+    <button class="motor-speech-control primary" id="motorSpeechPause" aria-label="Duraklat" title="Duraklat"><i class="fa-solid fa-pause"></i></button>
+    <button class="motor-speech-control" id="motorSpeechStop" aria-label="Durdur" title="Durdur"><i class="fa-solid fa-stop"></i></button>
+  </div>
+  <button class="motor-speech-control close" id="motorSpeechClose" aria-label="Kapat" title="Kapat"><i class="fa-solid fa-xmark"></i></button>
+</div>
+<script id="seh-motor-voice-v2-js">
+(function(){
+  "use strict";
+  const synth=window.speechSynthesis;
+  const supported=("speechSynthesis" in window)&&("SpeechSynthesisUtterance" in window);
+  const topics=Array.from(document.querySelectorAll(".traffic-lesson"));
+  const panel=document.getElementById("motorSpeechPanel");
+  const statusEl=document.getElementById("motorSpeechStatus");
+  const titleEl=document.getElementById("motorSpeechTitle");
+  const pauseBtn=document.getElementById("motorSpeechPause");
+  const restartBtn=document.getElementById("motorSpeechRestart");
+  const stopBtn=document.getElementById("motorSpeechStop");
+  const closeBtn=document.getElementById("motorSpeechClose");
+  if(!panel||!statusEl||!titleEl||!pauseBtn||!restartBtn||!stopBtn||!closeBtn)return;
+
+  let token=0, activeTopic=null, activeButton=null, words=[], paused=false, stopped=true;
+  let utterance=null, chosenVoice=null, fallbackTimer=null, fallbackStart=0, fallbackElapsed=0;
+  let durations=[], wordStarts=[], currentIndex=-1, lastBoundary=0;
+
+  function chooseVoice(){
+    if(!supported)return;
+    const voices=synth.getVoices()||[];
+    chosenVoice=voices.find(v=>/^tr[-_]TR$/i.test(v.lang))||voices.find(v=>/^tr/i.test(v.lang))||null;
+  }
+  if(supported){
+    chooseVoice();
+    if(synth.addEventListener)synth.addEventListener("voiceschanged",chooseVoice);
+    else synth.onvoiceschanged=chooseVoice;
+  }
+  function clearTimer(){if(fallbackTimer){clearInterval(fallbackTimer);fallbackTimer=null;}}
+  function clearHighlight(){
+    words.forEach(w=>w.classList.remove("is-current"));
+    currentIndex=-1;
+  }
+  function highlight(index){
+    if(!words.length)return;
+    index=Math.max(0,Math.min(words.length-1,index));
+    if(index===currentIndex)return;
+    if(currentIndex>=0&&words[currentIndex])words[currentIndex].classList.remove("is-current");
+    currentIndex=index;
+    if(words[index])words[index].classList.add("is-current");
+    /* Bilerek otomatik scroll yapılmıyor: sarı vurgu metni veya sayfayı aşağı çekmez. */
+  }
+  function clearActiveButton(){
+    if(activeButton){activeButton.classList.remove("is-playing");activeButton.innerHTML='<i class="fa-solid fa-volume-high"></i> Sesli Dinle';}
+    activeButton=null;
+  }
+  function stop(clearPanel){
+    token++;
+    stopped=true;paused=false;clearTimer();
+    if(supported){try{synth.cancel();}catch(e){}}
+    clearHighlight();clearActiveButton();utterance=null;
+    pauseBtn.innerHTML='<i class="fa-solid fa-pause"></i>';
+    pauseBtn.setAttribute("aria-label","Duraklat");
+    statusEl.textContent="DURDURULDU";
+    if(clearPanel)panel.classList.remove("show");
+  }
+  function mapWords(topic){
+    const existing=Array.from(topic.querySelectorAll(".motor-speech-word"));
+    if(existing.length){
+      // Önceden eşlenmiş kelimeleri yeniden kullan.
+      return existing;
+    }
+    const body=topic.querySelector(".traffic-lesson-body");
+    if(!body)return [];
+    const targets=[topic.querySelector(".traffic-lesson-title strong"),...body.querySelectorAll("h4,p,li,.traffic-note")].filter(Boolean);
+    targets.forEach(el=>{
+      const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,{
+        acceptNode(node){
+          if(!node.nodeValue||!node.nodeValue.trim())return NodeFilter.FILTER_REJECT;
+          if(node.parentElement&&node.parentElement.closest("button,script,style,.traffic-check"))return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      });
+      const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+      nodes.forEach(node=>{
+        const fragment=document.createDocumentFragment();
+        (node.nodeValue.match(/\s+|[^\s]+/g)||[]).forEach(part=>{
+          if(/^\s+$/.test(part)){fragment.appendChild(document.createTextNode(part));return;}
+          const span=document.createElement("span");
+          span.className="motor-speech-word";
+          span.textContent=part;
+          fragment.appendChild(span);
+        });
+        if(node.parentNode)node.parentNode.replaceChild(fragment,node);
+      });
+    });
+    return Array.from(topic.querySelectorAll(".motor-speech-word"));
+  }
+  function makeText(){
+    let text="";wordStarts=[];
+    words.forEach((el,i)=>{if(i)text+=" ";wordStarts.push(text.length);text+=el.textContent;});
+    return text;
+  }
+  function indexFromChar(charIndex){
+    let lo=0,hi=wordStarts.length-1,answer=0;
+    while(lo<=hi){const mid=(lo+hi)>>1;if(wordStarts[mid]<=charIndex){answer=mid;lo=mid+1;}else hi=mid-1;}
+    return answer;
+  }
+  function estimateDurations(){
+    return words.map(el=>{
+      const t=el.textContent;
+      const punctuation=/[.!?…:]$/.test(t)?190:(/[,;]$/.test(t)?100:0);
+      return Math.max(150,t.length*48)+punctuation;
+    });
+  }
+  function startFallback(fromIndex){
+    clearTimer();
+    if(stopped||paused||!words.length)return;
+    fallbackStart=Date.now();
+    fallbackTimer=setInterval(()=>{
+      if(stopped||paused||Date.now()-lastBoundary<700)return;
+      const elapsed=fallbackElapsed+(Date.now()-fallbackStart);
+      let sum=0,index=0;
+      while(index<durations.length-1&&sum+durations[index]<elapsed){sum+=durations[index];index++;}
+      highlight(Math.max(fromIndex,index));
+    },120);
+  }
+  function readTopic(topic,button){
+    if(!supported){statusEl.textContent="BU CİHAZDA SES DESTEKLENMİYOR";panel.classList.add("show");return;}
+    stop(false);
+    activeTopic=topic;activeButton=button;
+    words=mapWords(topic);
+    const text=makeText();
+    if(!text.trim())return;
+    const myToken=token;
+    durations=estimateDurations();fallbackElapsed=0;lastBoundary=0;stopped=false;paused=false;
+    titleEl.textContent=topic.querySelector(".traffic-lesson-title strong")?.textContent||"Motor konu anlatımı";
+    statusEl.textContent="OKUNUYOR";
+    panel.classList.add("show");
+    button.classList.add("is-playing");
+    button.innerHTML='<i class="fa-solid fa-volume-high"></i> Dinleniyor';
+    pauseBtn.innerHTML='<i class="fa-solid fa-pause"></i>';
+    pauseBtn.disabled=false;
+    utterance=new SpeechSynthesisUtterance(text);
+    utterance.lang="tr-TR";utterance.rate=.9;utterance.pitch=1;
+    if(chosenVoice)utterance.voice=chosenVoice;
+    utterance.onstart=()=>{if(myToken!==token||stopped)return;startFallback(Math.max(0,currentIndex));};
+    utterance.onboundary=event=>{
+      if(myToken!==token||stopped||paused||typeof event.charIndex!=="number")return;
+      lastBoundary=Date.now();
+      const index=indexFromChar(event.charIndex);
+      highlight(index);
+      fallbackElapsed=durations.slice(0,index).reduce((a,b)=>a+b,0);
+      fallbackStart=Date.now();
+    };
+    utterance.onerror=event=>{
+      if(myToken!==token||event.error==="canceled"||event.error==="interrupted")return;
+      clearTimer();statusEl.textContent="SESLİ OKUMA HATASI";clearActiveButton();
+    };
+    utterance.onend=()=>{
+      if(myToken!==token||stopped)return;
+      clearTimer();stopped=true;paused=false;
+      if(words.length)highlight(words.length-1);
+      statusEl.textContent="KONU TAMAMLANDI";
+      clearActiveButton();
+      pauseBtn.innerHTML='<i class="fa-solid fa-pause"></i>';
+    };
+    try{synth.cancel();synth.speak(utterance);}catch(e){statusEl.textContent="SESLİ OKUMA BAŞLATILAMADI";}
+  }
+  topics.forEach(topic=>{
+    const heading=topic.querySelector(".traffic-lesson-heading");
+    if(!heading)return;
+    const button=document.createElement("button");
+    button.type="button";button.className="traffic-listen-button";
+    button.innerHTML='<i class="fa-solid fa-volume-high"></i> Sesli Dinle';
+    button.addEventListener("click",()=>readTopic(topic,button));
+    heading.appendChild(button);
+  });
+  pauseBtn.addEventListener("click",()=>{
+    if(stopped||!supported)return;
+    if(!paused){
+      try{synth.pause();}catch(e){}
+      paused=true;clearTimer();statusEl.textContent="DURAKLATILDI";
+      pauseBtn.innerHTML='<i class="fa-solid fa-play"></i>';
+      pauseBtn.setAttribute("aria-label","Devam ettir");
+    }else{
+      try{synth.resume();}catch(e){}
+      paused=false;statusEl.textContent="OKUNUYOR";lastBoundary=Date.now();
+      fallbackElapsed=durations.slice(0,Math.max(0,currentIndex)).reduce((a,b)=>a+b,0);
+      startFallback(Math.max(0,currentIndex));
+      pauseBtn.innerHTML='<i class="fa-solid fa-pause"></i>';
+      pauseBtn.setAttribute("aria-label","Duraklat");
+    }
+  });
+  restartBtn.addEventListener("click",()=>{if(activeTopic)readTopic(activeTopic,activeButton||activeTopic.querySelector(".traffic-listen-button"));});
+  stopBtn.addEventListener("click",()=>stop(false));
+  closeBtn.addEventListener("click",()=>stop(true));
+  window.addEventListener("pagehide",()=>{clearTimer();if(supported)try{synth.cancel();}catch(e){}});
+  document.querySelectorAll(".traffic-check").forEach(check=>{
+    const buttons=Array.from(check.querySelectorAll("button[data-correct]"));
+    const feedback=check.querySelector(".traffic-check-feedback");
+    buttons.forEach(button=>button.addEventListener("click",()=>{
+      buttons.forEach(b=>{b.classList.remove("correct","wrong");b.disabled=true;});
+      const correct=button.dataset.correct==="true";
+      button.classList.add(correct?"correct":"wrong");
+      const right=buttons.find(b=>b.dataset.correct==="true");
+      if(!correct&&right)right.classList.add("correct");
+      if(feedback)feedback.textContent=correct?"Doğru cevap! Harika, bu konuyu öğrendin.":"Bu cevap doğru değil. Doğru seçenek yeşil renkle gösterildi; açıklamayı tekrar gözden geçir.";
+    }));
+  });
+})();
+</script>
+
+</body>
+
 </html>
