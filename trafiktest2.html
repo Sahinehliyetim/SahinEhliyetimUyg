@@ -750,10 +750,26 @@ body.dark .cancel-btn{background:#24231e!important;color:#aaa89e!important;borde
         });
       }
 
-      function selectAnswer(i, btn) {
+      function recordLegacyWrongQuestion(question, isCorrect, questionIndex) {
+  const userData = JSON.parse(localStorage.getItem("user") || "{}");
+  userData.wrongQuestions = Array.isArray(userData.wrongQuestions) ? userData.wrongQuestions : [];
+  const questionId = "legacy-trafiktest2.html-" + questionIndex;
+  const existingIndex = userData.wrongQuestions.findIndex(item => item.id === questionId);
+  if (isCorrect) {
+    if (existingIndex >= 0) userData.wrongQuestions.splice(existingIndex, 1);
+  } else {
+    const item = { id: questionId, category: "traffic", categoryTitle: "Trafik", premium: false, question: question, firstWrongAt: existingIndex >= 0 ? userData.wrongQuestions[existingIndex].firstWrongAt : Date.now() };
+    if (existingIndex >= 0) userData.wrongQuestions[existingIndex] = item;
+    else userData.wrongQuestions.push(item);
+  }
+  localStorage.setItem("user", JSON.stringify(userData));
+}
+
+function selectAnswer(i, btn) {
         if (userAnswers[currentQuestion] !== null) return;
         userAnswers[currentQuestion] = i;
         const q = questions[currentQuestion];
+            recordLegacyWrongQuestion(q, i === q.correct, currentQuestion);
 
         document
           .querySelectorAll("#options button")

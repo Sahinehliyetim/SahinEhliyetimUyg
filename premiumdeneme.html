@@ -357,31 +357,6 @@ Sadece premium üyeler için hazırlanmış gelişmiş Deneme testleri.
 
 <div class="test-list">
 
-<a  class="test-btn" draggable="false" href="premiumdenemetest1.html" id="premium-deneme-test-1">
-Premium Test 1
-<i class="fa-solid fa-crown"></i>
-</a>
-
-<a  class="test-btn" draggable="false" href="premiumdenemetest2.html" id="premium-deneme-test-2">
-Premium Test 2
-<i class="fa-solid fa-crown"></i>
-</a>
-
-<a  class="test-btn" draggable="false" href="premiumdenemetest3.html" id="premium-deneme-test-3">
-Premium Test 3
-<i class="fa-solid fa-crown"></i>
-</a>
-
-<a  class="test-btn" draggable="false" href="premiumdenemetest4.html" id="premium-deneme-test-4">
-Premium Test 4
-<i class="fa-solid fa-crown"></i>
-</a>
-
-<a  class="test-btn" draggable="false" href="premiumdenemetest5.html" id="premium-deneme-test-5">
-Premium Test 5
-<i class="fa-solid fa-crown"></i>
-</a>
-
 </div>
 </div>
 
@@ -429,6 +404,49 @@ document.addEventListener("touchstart", function(){}, {passive:true});
 
 
 </script>
+
+<script src="premiumdenemesoruhavuzu.js"></script>
+<script src="daily-engine.js"></script>
+<script>
+(function () {
+  const category = "premiumExam";
+  const list = document.querySelector(".test-list");
+  if (!list || !window.SAHIN_DAILY_TESTS) return;
+
+  const config = window.SAHIN_DAILY_TESTS.CONFIG[category];
+  const tests = window.SAHIN_DAILY_TESTS.getAvailableTests(category, 10);
+
+  if (!tests.length) {
+    list.innerHTML = '<div class="daily-empty-note">Günlük testler hazırlanıyor. Soru havuzunda yeterli soru bulunduğunda testler otomatik olarak listelenecektir.</div>';
+    return;
+  }
+
+  list.innerHTML = tests.map(function (test) {
+    const url = "gunluk-test.html?category=" + encodeURIComponent(category) + "&date=" + encodeURIComponent(test.date);
+    const label = window.SAHIN_DAILY_TESTS.dateLabel(test.date);
+    return '<a class="test-btn" draggable="false" href="' + url + '">' +
+      label + ' ' + config.title + ' Testi <small>' + config.count + ' soru</small>' +
+      '<i class="fa-solid fa-crown"></i></a>';
+  }).join("");
+
+  const loadedDay = window.SAHIN_DAILY_TESTS.istanbulDate();
+  setInterval(function () {
+    if (window.SAHIN_DAILY_TESTS.istanbulDate() !== loadedDay) location.reload();
+  }, 30000);
+})();
+</script>
+<style>
+.daily-empty-note {
+  padding: 18px;
+  border: 1px dashed var(--line, #e8e6dd);
+  border-radius: 16px;
+  color: var(--muted, #77766f);
+  font-size: 11px;
+  line-height: 1.7;
+  text-align: center;
+  background: var(--card, #fff);
+}
+</style>
 
 </body>
 </html>

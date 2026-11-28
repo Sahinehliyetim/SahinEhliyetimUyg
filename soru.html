@@ -1,322 +1,209 @@
-<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"><title>Soru Sor | Şahin Ehliyet</title><script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script><style>
-:root{--bg:#f8fafc;--card:#fff;--text:#171717;--muted:#77766f;--line:#e8e6dd;--yellow:#f4c430;--yellow-strong:#c18f00;--yellow-soft:#fff4c9;--shadow:0 14px 36px rgba(28,27,20,.08)}body.dark{--bg:#11110f;--card:#191916;--text:#f7f6ef;--muted:#aaa89e;--line:#302f29;--yellow-soft:#332d16}*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Poppins,system-ui,sans-serif;background:var(--bg);color:var(--text)}body{padding-top:env(safe-area-inset-top)}button,textarea{font:inherit}.page{width:min(100%,760px);margin:auto;padding:0 14px 20px}.header{margin-top:12px;padding:17px 18px;border-radius:24px;background:linear-gradient(135deg,var(--card),var(--yellow-soft));border:1px solid var(--line);box-shadow:var(--shadow);display:flex;justify-content:space-between;align-items:center}.header-left{display:flex;gap:12px;align-items:center}.mark{width:42px;height:42px;border-radius:14px;background:#242421;padding:5px}.header h1{margin:0;font-size:20px}.header p{margin:2px 0 0;font-size:10px;color:var(--muted)}.theme{width:42px;height:42px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--text)}.ask,.info,.question{margin-top:12px;padding:19px;border-radius:24px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}.ask-head{display:flex;gap:12px;align-items:center}.ask-icon{width:46px;height:46px;border-radius:15px;background:var(--yellow-soft);color:var(--yellow-strong);display:grid;place-items:center}.ask h2{margin:0;font-size:17px}.ask p{margin:3px 0 0;font-size:9.5px;color:var(--muted);line-height:1.5}.quota{margin:15px 0 8px;padding:9px 11px;border-radius:12px;background:var(--yellow-soft);font-size:9px;color:#765a00;font-weight:700}textarea{width:100%;min-height:135px;resize:none;border:1px solid var(--line);border-radius:17px;background:var(--bg);color:var(--text);padding:14px;outline:0;font-size:12px;line-height:1.6}.send{width:100%;margin-top:10px;border:0;border-radius:15px;padding:13px;background:var(--yellow);color:#27220f;font-size:11px;font-weight:800}.send:disabled{opacity:.5}.info{background:linear-gradient(135deg,var(--card),var(--yellow-soft))}.info h3{margin:0;font-size:12px}.info p{margin:5px 0 0;font-size:9.5px;line-height:1.6;color:var(--muted)}.questions{margin-top:20px}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:10px}.section-head h2{margin:0;font-size:15px}.section-head span{font-size:9px;color:var(--muted)}.question{position:relative;margin-top:9px;padding:15px}.label{font-size:8px;font-weight:800;letter-spacing:1px;color:var(--yellow-strong)}.qtext{margin-top:5px;font-size:11px;line-height:1.6}.answer{margin-top:10px;padding:11px;border-radius:13px;background:#f1f8ff;color:#1d4ed8;font-size:10px;line-height:1.55}.waiting{margin-top:10px;padding:9px;border-radius:12px;background:var(--yellow-soft);color:#765a00;font-size:9px}.delete{position:absolute;right:12px;top:11px;border:0;background:transparent;color:#9b756d;font-size:9px;font-weight:700}.empty{padding:22px;text-align:center;border:1px dashed var(--line);border-radius:18px;color:var(--muted);font-size:10px}.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,15px);opacity:0;padding:11px 15px;border-radius:14px;background:#171717;color:#fff;font-size:10px;z-index:10002;transition:.25s}.toast.show{opacity:1;transform:translate(-50%,0)}
-/* ================= MODERN BOTTOM NAVIGATION ================= */
-body{
-  padding-bottom:102px !important;
-}
-.bottom-nav{
-  position:fixed !important;
-  left:50% !important;
-  bottom:12px !important;
-  transform:translateX(-50%) !important;
-  width:min(94%,520px) !important;
-  height:72px !important;
-  padding:7px !important;
-  display:flex !important;
-  align-items:center !important;
-  justify-content:space-around !important;
-  gap:4px !important;
-  background:rgba(255,255,255,.96) !important;
-  border:1px solid rgba(244,196,48,.24) !important;
-  border-radius:24px !important;
-  box-shadow:0 16px 38px rgba(32,27,10,.14), 0 3px 10px rgba(244,196,48,.08) !important;
-  backdrop-filter:blur(18px) saturate(120%) !important;
-  -webkit-backdrop-filter:blur(18px) saturate(120%) !important;
-  z-index:9999 !important;
-}
-.bottom-nav button{
-  border:0 !important;
-  background:transparent !important;
-  min-width:54px !important;
-  height:56px !important;
-  padding:0 8px !important;
-  border-radius:18px !important;
-  display:flex !important;
-  flex:1 !important;
-  flex-direction:column !important;
-  align-items:center !important;
-  justify-content:center !important;
-  gap:4px !important;
-  color:#8b877b !important;
-  font:600 10.5px/1 Poppins,system-ui,sans-serif !important;
-  cursor:pointer !important;
-  transition:transform .22s ease, background .22s ease, color .22s ease, box-shadow .22s ease !important;
-  -webkit-tap-highlight-color:transparent !important;
-}
-.bottom-nav button i{
-  font-size:18px !important;
-  line-height:1 !important;
-  transition:transform .22s ease !important;
-}
-.bottom-nav button span{
-  display:block !important;
-  white-space:nowrap !important;
-}
-.bottom-nav button.active{
-  background:linear-gradient(135deg,#ffd84d,#f4c430) !important;
-  color:#27220f !important;
-  box-shadow:0 8px 18px rgba(244,196,48,.28) !important;
-}
-.bottom-nav button.active i{
-  transform:translateY(-1px) !important;
-}
-.bottom-nav button:not(.active):hover{
-  color:#c18f00 !important;
-  background:#fff9df !important;
-}
-.bottom-nav button:active{
-  transform:scale(.94) !important;
-}
-.bottom-nav .premium-btn{
-  color:#c18f00 !important;
-}
-@media(max-width:390px){
-  .bottom-nav{
-    width:96% !important;
-    height:70px !important;
-    bottom:9px !important;
-  }
-  .bottom-nav button{
-    min-width:45px !important;
-    padding:0 4px !important;
-    font-size:10px !important;
-  }
-  .bottom-nav button i{
-    font-size:17px !important;
-  }
-}
-
-
-/* Dark mode navigation synchronization */
-body.dark .bottom-nav{background:rgba(25,25,22,.96)!important;border-color:rgba(244,196,48,.22)!important;box-shadow:0 16px 38px rgba(0,0,0,.42),0 3px 10px rgba(0,0,0,.24)!important}
-body.dark .bottom-nav button{color:#aaa89e!important}
-body.dark .bottom-nav button:not(.active):hover{color:#f4c430!important;background:#332d16!important}
-body.dark .bottom-nav .premium-btn{color:#f4c430!important}
-</style>
-<style id="seh-darkmode-final">
-/* Şahin Ehliyetim — ortak dark mode */
-html,body{background:#f8fafc;color:#171717}
-body.dark,body.dark html{background:#11110f!important;color:#f7f6ef!important}
-body.dark .page,body.dark main{background:transparent!important;color:#f7f6ef}
-body.dark .header,
-body.dark .profile-hero,
-body.dark .hero,
-body.dark .active,
-body.dark .price,
-body.dark .card,
-body.dark .ask,
-body.dark .info,
-body.dark .question,
-body.dark .buy,
-body.dark .feature,
-body.dark .content{background:linear-gradient(135deg,#191916,#22221d)!important;color:#f7f6ef!important;border-color:#302f29!important}
-body.dark .stat,
-body.dark .quick{background:#1c1c18!important;color:#f7f6ef!important;border-color:#302f29!important}
-body.dark .test-category,
-body.dark .test-item,
-body.dark .cat-content,
-body.dark .empty{border-color:#302f29!important}
-body.dark textarea,
-body.dark input{background:#151512!important;color:#f7f6ef!important;border-color:#3a3931!important}
-body.dark .xp-track{background:#302f29!important}
-body.dark .answer{background:#182536!important;color:#8db8ff!important}
-body.dark .waiting,
-body.dark .quota{background:#332d16!important;color:#f4c430!important}
-body.dark .checks li{background:rgba(255,255,255,.05)!important}
-body.dark .theme,
-body.dark .edit-name{background:#191916!important;color:#f7f6ef!important;border-color:#302f29!important}
-body.dark .bottom-nav{background:rgba(25,25,22,.97)!important;border-color:rgba(244,196,48,.22)!important;box-shadow:0 16px 38px rgba(0,0,0,.45)!important}
-body.dark .bottom-nav button{background:transparent!important;color:#aaa89e!important}
-body.dark .bottom-nav button.active{background:linear-gradient(135deg,#ffd84d,#f4c430)!important;color:#27220f!important}
-body.dark .bottom-nav .premium-btn{color:#f4c430!important}
-body.dark .bottom-nav button:not(.active):hover{background:#332d16!important;color:#f4c430!important}
-</style>
-
-<style id="seh-dark-viewport-fix">
-html{background:#f8fafc!important;}
-html:has(body.dark){background:#11110f!important;}
-html:has(body.dark),html:has(body.dark) body{color-scheme:dark;}
-body{min-height:100vh!important;background:var(--bg)!important;}
-body.dark{background:#11110f!important;}
-body.dark::before{content:"";position:fixed;inset:0;background:#11110f;z-index:-1;pointer-events:none;}
-</style>
-
-<style id="seh-v22-home-navbar-sync">
-.bottom-nav{
-  position:fixed !important;
-  left:50% !important;
-  bottom:12px !important;
-  transform:translateX(-50%) !important;
-  width:min(94%,520px) !important;
-  height:72px !important;
-  padding:7px !important;
-  display:flex !important;
-  align-items:center !important;
-  justify-content:space-around !important;
-  gap:4px !important;
-  background:rgba(255,255,255,.96) !important;
-  border:1px solid rgba(244,196,48,.24) !important;
-  border-radius:24px !important;
-  box-shadow:0 16px 38px rgba(32,27,10,.14), 0 3px 10px rgba(244,196,48,.08) !important;
-  backdrop-filter:blur(18px) saturate(120%) !important;
-  -webkit-backdrop-filter:blur(18px) saturate(120%) !important;
-  z-index:9999 !important;
-}
-.bottom-nav button{
-  border:0 !important;
-  background:transparent !important;
-  min-width:54px !important;
-  height:56px !important;
-  padding:0 8px !important;
-  border-radius:18px !important;
-  display:flex !important;
-  flex:1 !important;
-  flex-direction:column !important;
-  align-items:center !important;
-  justify-content:center !important;
-  gap:4px !important;
-  color:#8b877b !important;
-  font:600 10.5px/1 Poppins,system-ui,sans-serif !important;
-  cursor:pointer !important;
-  transition:transform .22s ease, background .22s ease, color .22s ease, box-shadow .22s ease !important;
-  -webkit-tap-highlight-color:transparent !important;
-}
-.bottom-nav button i{
-  font-size:18px !important;
-  line-height:1 !important;
-  transition:transform .22s ease !important;
-}
-.bottom-nav button span{
-  display:block !important;
-  white-space:nowrap !important;
-}
-.bottom-nav button.active{
-  background:linear-gradient(135deg,#ffd84d,#f4c430) !important;
-  color:#27220f !important;
-  box-shadow:0 8px 18px rgba(244,196,48,.28) !important;
-}
-.bottom-nav button.active i{
-  transform:translateY(-1px) !important;
-}
-.bottom-nav button:not(.active):hover{
-  color:#c18f00 !important;
-  background:#fff9df !important;
-}
-.bottom-nav button:active{
-  transform:scale(.94) !important;
-}
-.bottom-nav .premium-btn{
-  color:#c18f00 !important;
-}
-@media(max-width:390px){
-  .bottom-nav{
-    width:96% !important;
-    height:70px !important;
-    bottom:9px !important;
-  }
-  .bottom-nav button{
-    min-width:45px !important;
-    padding:0 4px !important;
-    font-size:10px !important;
-  }
-  .bottom-nav button i{
-    font-size:17px !important;
-  }
-}
-</style>
-
-<style id="seh-darkmode-final">
-/* Şahin Ehliyetim — ortak dark mode */
-html,body{background:#f8fafc;color:#171717}
-body.dark,body.dark html{background:#11110f!important;color:#f7f6ef!important}
-body.dark .page,body.dark main{background:transparent!important;color:#f7f6ef}
-body.dark .header,
-body.dark .profile-hero,
-body.dark .hero,
-body.dark .active,
-body.dark .price,
-body.dark .card,
-body.dark .ask,
-body.dark .info,
-body.dark .question,
-body.dark .buy,
-body.dark .feature,
-body.dark .content{background:linear-gradient(135deg,#191916,#22221d)!important;color:#f7f6ef!important;border-color:#302f29!important}
-body.dark .stat,
-body.dark .quick{background:#1c1c18!important;color:#f7f6ef!important;border-color:#302f29!important}
-body.dark .test-category,
-body.dark .test-item,
-body.dark .cat-content,
-body.dark .empty{border-color:#302f29!important}
-body.dark textarea,
-body.dark input{background:#151512!important;color:#f7f6ef!important;border-color:#3a3931!important}
-body.dark .xp-track{background:#302f29!important}
-body.dark .answer{background:#182536!important;color:#8db8ff!important}
-body.dark .waiting,
-body.dark .quota{background:#332d16!important;color:#f4c430!important}
-body.dark .checks li{background:rgba(255,255,255,.05)!important}
-body.dark .theme,
-body.dark .edit-name{background:#191916!important;color:#f7f6ef!important;border-color:#302f29!important}
-</style>
-
-
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f4c430">
+<title>Yanlış Sorularım | Şahin Ehliyetim</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <style>
-/* Kopyalama ve metin seçmeyi engelle */
-body {
-    -webkit-user-select: none;
-    user-select: none;
-    -webkit-touch-callout: none;
-}
-
-/* Link ve butonlarda uzun basma/sürükleme davranışını engelle */
-a,
-button,
-[role="button"] {
-    -webkit-user-select: none;
-    user-select: none;
-    -webkit-touch-callout: none;
-    -webkit-user-drag: none;
-    user-drag: none;
-}
+:root{--bg:#f8fafc;--card:#fff;--text:#171717;--muted:#77766f;--line:#e8e6dd;--yellow:#f4c430;--yellow-strong:#c18f00;--yellow-soft:#fff4c9;--shadow:0 14px 36px rgba(28,27,20,.08);--red:#d84a3a;--green:#229a59}
+body.dark{--bg:#11110f;--card:#191916;--text:#f7f6ef;--muted:#aaa89e;--line:#302f29;--yellow-soft:#332d16;--shadow:0 14px 38px rgba(0,0,0,.3)}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;min-height:100dvh;font-family:Poppins,system-ui,sans-serif;background:var(--bg);color:var(--text)}body{padding:env(safe-area-inset-top) 0 105px}button{font:inherit;cursor:pointer}
+.page{width:min(100%,760px);margin:auto;padding:12px 14px 25px}.header{display:flex;align-items:center;gap:13px;padding:18px;border:1px solid var(--line);border-radius:23px;background:linear-gradient(135deg,var(--card),var(--yellow-soft));box-shadow:var(--shadow)}.header-icon{width:48px;height:48px;flex:0 0 48px;border-radius:16px;background:var(--yellow);color:#27220f;display:grid;place-items:center;font-size:19px}.header-copy{min-width:0;flex:1}.header h1{margin:0;font-size:19px;font-weight:800;letter-spacing:-.5px}.header p{margin:4px 0 0;color:var(--muted);font-size:10px;line-height:1.5}
+.summary{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:17px 2px 10px}.summary h2{margin:0;font-size:14px;font-weight:800}.count{padding:7px 11px;border-radius:12px;background:var(--yellow-soft);color:var(--yellow-strong);font-size:10px;font-weight:800}.intro-note{padding:12px 14px;margin-bottom:12px;border-radius:15px;background:var(--card);border:1px solid var(--line);color:var(--muted);font-size:10px;line-height:1.7}.wrong-list{display:grid;gap:10px}.wrong-category{overflow:hidden;border:1px solid var(--line);border-radius:18px;background:var(--card);box-shadow:var(--shadow)}.wrong-category-head{width:100%;display:flex;align-items:center;gap:11px;padding:14px;border:0;background:transparent;color:var(--text);text-align:left}.wrong-category-icon{width:40px;height:40px;display:grid;place-items:center;border-radius:13px;background:var(--yellow-soft);color:var(--yellow-strong);font-size:16px}.wrong-category-copy{flex:1;min-width:0}.wrong-category-copy strong,.wrong-category-copy small{display:block}.wrong-category-copy strong{font-size:12px;font-weight:800}.wrong-category-copy small{margin-top:3px;color:var(--muted);font-size:9px}.wrong-category-count{min-width:27px;height:27px;padding:0 7px;display:grid;place-items:center;border-radius:9px;background:var(--yellow-soft);color:var(--yellow-strong);font-size:10px;font-weight:800}.category-chevron{font-size:11px;color:var(--muted);transition:transform .2s}.wrong-category.open .category-chevron{transform:rotate(180deg)}.wrong-category-content{display:none;padding:0 10px 10px;gap:8px}.category-actions{display:flex;justify-content:flex-end;padding:0 2px 9px}.create-test-btn{border:0;border-radius:11px;padding:9px 12px;background:var(--yellow);color:#27220f;font-size:9px;font-weight:800}.create-test-btn:disabled{opacity:.45;cursor:not-allowed}.modal-hint{margin-top:10px;padding:9px 11px;border-radius:11px;background:var(--yellow-soft);color:var(--muted);font-size:9px;line-height:1.6}.modal-next{display:none;margin-top:13px;width:100%;border:0;border-radius:12px;padding:12px;background:var(--yellow);color:#27220f;font-size:10px;font-weight:800}.modal-result{text-align:center;padding:18px 8px}.modal-result h3{margin:0 0 8px;font-size:17px}.modal-result p{margin:6px 0;color:var(--muted);font-size:11px}.result-stats{display:flex;justify-content:center;gap:10px;margin:16px 0}.result-stat{min-width:95px;padding:13px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}.result-stat strong{display:block;font-size:22px}.result-stat span{font-size:9px;color:var(--muted)}.wrong-category.open .wrong-category-content{display:grid}.category-empty{padding:17px 10px}.wrong-card{padding:14px;border:1px solid var(--line);border-radius:18px;background:var(--card);box-shadow:var(--shadow)}.wrong-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}.category{font-size:9px;font-weight:800;color:var(--yellow-strong);letter-spacing:.3px}.premium-tag{padding:4px 7px;border-radius:8px;background:var(--yellow-soft);color:var(--yellow-strong);font-size:8px;font-weight:800}.wrong-question{font-size:11px;line-height:1.7;font-weight:700}.wrong-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}.wrong-date{font-size:8px;color:var(--muted)}.solve-btn{border:0;border-radius:12px;padding:9px 13px;background:var(--yellow);color:#27220f;font-size:9px;font-weight:800}.empty{padding:28px 18px;border:1px dashed var(--line);border-radius:19px;background:var(--card);text-align:center;color:var(--muted);font-size:10px;line-height:1.8}.empty i{display:block;margin-bottom:10px;color:var(--yellow-strong);font-size:26px}
+.modal{position:fixed;inset:0;z-index:10000;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.65);backdrop-filter:blur(7px)}.modal.open{display:flex}.modal-box{width:min(100%,560px);max-height:90vh;overflow:auto;padding:19px;border:1px solid var(--line);border-radius:24px;background:var(--card);color:var(--text);box-shadow:0 25px 70px rgba(0,0,0,.3)}.modal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.modal-head strong{font-size:12px}.close{width:34px;height:34px;border:1px solid var(--line);border-radius:11px;background:var(--bg);color:var(--text)}.modal-question{font-size:13px;line-height:1.7;font-weight:800;margin-bottom:12px}.modal-image{display:none;max-width:100%;max-height:240px;object-fit:contain;margin:0 auto 14px;border-radius:13px}.options{display:grid;gap:8px}.option{width:100%;padding:12px;border:1px solid var(--line);border-radius:13px;background:var(--bg);color:var(--text);text-align:left;font-size:10px;line-height:1.5;font-weight:600}.option.correct{background:rgba(34,154,89,.12);border-color:var(--green);color:var(--green)}.option.wrong{background:rgba(216,74,58,.12);border-color:var(--red);color:var(--red)}.explanation{display:none;margin-top:12px;padding:12px;border-left:3px solid var(--yellow-strong);border-radius:12px;background:var(--yellow-soft);color:var(--text);font-size:10px;line-height:1.7}.modal-status{margin-top:11px;font-size:10px;font-weight:800}.modal-status.good{color:var(--green)}.modal-status.bad{color:var(--red)}
+.bottom-nav{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);width:min(94%,520px);height:72px;padding:7px;display:flex;align-items:center;justify-content:space-around;gap:4px;background:rgba(255,255,255,.96);border:1px solid rgba(244,196,48,.24);border-radius:24px;box-shadow:0 16px 38px rgba(32,27,10,.14),0 3px 10px rgba(244,196,48,.08);backdrop-filter:blur(18px) saturate(120%);z-index:9999}.bottom-nav button{border:0;background:transparent;min-width:54px;height:56px;padding:0 8px;border-radius:18px;display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#8b877b;font:600 10.5px/1 Poppins,system-ui,sans-serif}.bottom-nav button i{font-size:18px}.bottom-nav button span{display:block;white-space:nowrap}.bottom-nav button.active{background:linear-gradient(135deg,#ffd84d,#f4c430);color:#27220f;box-shadow:0 8px 18px rgba(244,196,48,.28)}.bottom-nav .premium-btn{color:#c18f00}body.dark .bottom-nav{background:rgba(25,25,22,.97);border-color:rgba(244,196,48,.22);box-shadow:0 16px 38px rgba(0,0,0,.45)}body.dark .bottom-nav button{color:#aaa89e}body.dark .bottom-nav button.active{background:linear-gradient(135deg,#ffd84d,#f4c430);color:#27220f}body.dark .bottom-nav .premium-btn{color:#f4c430}
+@media(max-width:390px){.bottom-nav{width:96%;height:70px;bottom:9px}.bottom-nav button{min-width:45px;padding:0 4px;font-size:10px}.bottom-nav button i{font-size:17px}.header h1{font-size:17px}}
+html,body{background-color:var(--bg)!important}body{min-height:100vh;min-height:100dvh;padding-bottom:110px}body.dark{background-color:#11110f!important}body.dark::before{content:"";position:fixed;inset:0;background:#11110f;z-index:-1;pointer-events:none}
 </style>
-</head><body><main class="page">
-<section class="ask"><div class="ask-head"><div class="ask-icon"><i class="fa-solid fa-circle-question"></i></div><div><h2>Bir konuda yardıma mı ihtiyacın var?</h2><p>Sorunu açık ve anlaşılır şekilde yaz. Yanıtlandığında burada görüntüleyebilirsin.</p></div></div><div id="quota" class="quota">Yanıtsız 2 soru hakkın var</div><textarea id="input" maxlength="500" placeholder="Sorunu buraya yaz..."></textarea><button id="sendBtn" class="send" onclick="send()"><i class="fa-solid fa-paper-plane"></i> Soruyu gönder</button></section><section class="info"><h3>Soru gönderirken</h3><p>Tek bir konuya odaklanman ve mümkün olduğunca ayrıntı vermen daha anlaşılır bir yanıt almana yardımcı olur.</p></section><section class="questions"><div class="section-head"><h2>Sorularım</h2><span>Yanıtlarını burada takip et</span></div><div id="list"><div class="empty">Soruların yükleniyor.</div></div></section></main><div id="toast" class="toast"></div>
+</head>
+<body>
+<main class="page">
+  <header class="header">
+    <div class="header-icon"><i class="fa-solid fa-rotate-left"></i></div>
+    <div class="header-copy"><h1>Yanlış Sorularım</h1><p>Yanlış yaptığın konu ve Premium test sorularını burada tekrar çözebilirsin.</p></div>
+    
+  </header>
+  <div class="summary"><h2>Tekrar etmen gerekenler</h2><span class="count" id="wrongCount">0 Soru</span></div>
+  <div class="intro-note">Bir soruyu tekrar çözdüğünde doğru cevaplarsan listeden kaldırılır. Yanlış cevaplarsan tekrar çalışman için burada kalır.</div>
+  <section class="wrong-list" id="wrongList"></section>
+</main>
+<div class="modal" id="solveModal" onclick="if(event.target===this)closeSolve()">
+  <div class="modal-box">
+    <div class="modal-head"><strong id="modalCategory">Yanlış soru tekrarı</strong><button class="close" onclick="closeSolve()" aria-label="Kapat"><i class="fa-solid fa-xmark"></i></button></div>
+    <div class="modal-question" id="modalQuestion"></div>
+    <img class="modal-image" id="modalImage" alt="Soru görseli">
+    <div class="options" id="modalOptions"></div>
+    <div class="explanation" id="modalExplanation"></div>
+    <div class="modal-status" id="modalStatus"></div>
+    <div class="modal-hint" id="modalHint">Doğru cevapladığın soru yanlışlar listesinden kaldırılır. Yanlış cevapladığın sorular listende kalır. İstediğin zaman sağ üstteki kapatma düğmesine basabilirsin.</div>
+    <button class="modal-next" id="modalNext" onclick="nextWrongTestQuestion()">Sonraki soru</button>
+  </div>
+</div>
+<nav class="bottom-nav">
+  <button onclick="location.href='katagoriler.html'"><i class="fa-solid fa-house"></i><span>Ana</span></button>
+  <button onclick="location.href='hesabim.html'"><i class="fa-solid fa-user"></i><span>Profil</span></button>
+  <button class="premium-btn" onclick="location.href='premium.html'"><i class="fa-solid fa-crown"></i><span>Premium</span></button>
+  <button class="active" onclick="location.href='soru.html'"><i class="fa-solid fa-rotate-left"></i><span>Yanlışlar</span></button>
+  <button onclick="toggleTheme()"><i class="fa-solid fa-circle-half-stroke"></i><span>Mod</span></button>
+</nav>
+<script src="question-banks.js"></script>
 <script>
-if(localStorage.getItem("theme")==="true")document.body.classList.add("dark");
-  document.documentElement.classList.add("dark");function toggleTheme(){document.body.classList.toggle("dark");
-  document.documentElement.classList.toggle("dark", document.body.classList.contains("dark"));localStorage.setItem("theme",document.body.classList.contains("dark")?"true":"false")}
-const firebaseConfig={apiKey:"AIzaSyADUE7MKvWQLKh3kU4RgF2Xn_CFGV0bXN4",authDomain:"sahinehliyetsoru.firebaseapp.com",projectId:"sahinehliyetsoru",storageBucket:"sahinehliyetsoru.appspot.com",messagingSenderId:"239399083549",appId:"1:239399083549:web:bc00cb1671802fccbb70f4"};if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);const db=firebase.firestore(),MAX=2,input=document.getElementById("input"),list=document.getElementById("list"),quota=document.getElementById("quota"),btn=document.getElementById("sendBtn"),toast=document.getElementById("toast");let uid=localStorage.getItem("uid");if(!uid){uid="user_"+Date.now();localStorage.setItem("uid",uid)}let rows=[];
-function esc(v){return String(v).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}function toastMsg(t){toast.textContent=t;toast.className="toast show";setTimeout(()=>toast.className="toast",2500)}
-function render(){list.innerHTML="";rows.sort((a,b)=>(b.d.time||0)-(a.d.time||0));let active=0;if(!rows.length)list.innerHTML='<div class="empty">Henüz soru göndermedin.</div>';rows.forEach(({id,d})=>{if(!d.answer)active++;const e=document.createElement("article");e.className="question";e.innerHTML='<button class="delete" onclick="del(\''+id+'\')">Sil</button><div class="label">SORU</div><div class="qtext">'+esc(d.question||"")+'</div>'+(d.answer?'<div class="answer"><strong>Yanıt</strong><br>'+esc(d.answer)+'</div>':'<div class="waiting"><i class="fa-regular fa-clock"></i> Yanıt bekleniyor</div>');list.appendChild(e)});quota.textContent=Math.max(0,MAX-active)+" yanıtsız soru hakkın var";btn.disabled=active>=MAX;btn.innerHTML=active>=MAX?"Soru hakkın doldu":'<i class="fa-solid fa-paper-plane"></i> Soruyu gönder'}
-async function load(){try{const s=await db.collection("questions").where("userId","==",uid).get();rows=[];s.forEach(d=>rows.push({id:d.id,d:d.data()}));render()}catch(e){list.innerHTML='<div class="empty">Sorular şu anda yüklenemiyor. İnternet bağlantını kontrol et.</div>';toastMsg("Sorular yüklenemedi")}}
-async function send(){const text=input.value.trim();if(text.length<10){toastMsg("En az 10 karakter yazmalısın");return}btn.disabled=true;try{const active=rows.reduce((n,r)=>n+(r.d.answer?0:1),0);if(active>=MAX){toastMsg("Soru hakkın doldu");return}const time=Date.now(),ref=await db.collection("questions").add({question:text,answer:"",userId:uid,time});rows.unshift({id:ref.id,d:{question:text,answer:"",userId:uid,time}});input.value="";toastMsg("Sorun gönderildi");render()}catch(e){toastMsg("Soru gönderilemedi")}finally{render()}}
-async function del(id){try{await db.collection("questions").doc(id).delete();rows=rows.filter(r=>r.id!==id);render();toastMsg("Soru silindi")}catch(e){toastMsg("Soru silinemedi")}}load();
-</script><nav class="bottom-nav"><button onclick="location.href='katagoriler.html'"><i class="fa-solid fa-house"></i><span>Ana</span></button><button onclick="location.href='hesabim.html'"><i class="fa-solid fa-user"></i><span>Profil</span></button><button class="premium-btn" onclick="location.href='premium.html'"><i class="fa-solid fa-crown"></i><span>Premium</span></button><button class="active" onclick="location.href='soru.html'"><i class="fa-solid fa-circle-question"></i><span>Sor</span></button><button onclick="toggleTheme()"><i class="fa-solid fa-circle-half-stroke"></i><span>Mod</span></button></nav>
-
-
-<script>
-document.addEventListener("contextmenu", function(e) {
-    e.preventDefault();
-});
-
-document.addEventListener("selectstart", function(e) {
-    e.preventDefault();
-});
-
-document.addEventListener("dragstart", function(e) {
-    e.preventDefault();
-});
-
-document.addEventListener("copy", function(e) {
-    e.preventDefault();
-});
-
-document.addEventListener("cut", function(e) {
-    e.preventDefault();
-});
+function getUser(){try{return JSON.parse(localStorage.getItem("user")||"{}")||{}}catch(e){return {}}}
+function saveUser(user){localStorage.setItem("user",JSON.stringify(user))}
+function syncTheme(){const dark=localStorage.getItem("theme")==="true";document.body.classList.toggle("dark",dark);document.documentElement.classList.toggle("dark",dark);}
+function toggleTheme(){const dark=!document.body.classList.contains("dark");localStorage.setItem("theme",dark?"true":"false");syncTheme();}
+syncTheme();
+function escapeHtml(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+let activeWrongId=null;
+let wrongTestState=null;
+const wrongCategories=[
+  {key:"traffic",title:"Trafik",icon:"fa-road"},
+  {key:"firstAid",title:"İlk Yardım",icon:"fa-kit-medical"},
+  {key:"motor",title:"Motor",icon:"fa-gears"},
+  {key:"manners",title:"Trafik Adabı",icon:"fa-handshake"}
+];
+function classifyWrong(item){
+  const c=String(item.category||"").toLowerCase();
+  const t=String(item.categoryTitle||"").toLocaleLowerCase("tr-TR");
+  if(c.includes("firstaid")||c.includes("ilkyardim")||t.includes("ilk yardım"))return "firstAid";
+  if(c.includes("motor")||t.includes("motor"))return "motor";
+  if(c.includes("manner")||c.includes("adab")||t.includes("adabı"))return "manners";
+  return "traffic";
+}
+function renderWrongList(){
+  const user=getUser();
+  const rows=Array.isArray(user.wrongQuestions)?user.wrongQuestions:[];
+  document.getElementById("wrongCount").textContent=rows.length+" Soru";
+  const list=document.getElementById("wrongList");
+  list.innerHTML=wrongCategories.map(cat=>{
+    const items=rows.filter(item=>classifyWrong(item)===cat.key);
+    const count=items.length;
+    const cards=count?items.map(item=>{
+      const q=item.question||{};
+      return `<article class="wrong-card"><div class="wrong-top"><span class="category">${escapeHtml(item.categoryTitle||cat.title)}</span>${item.premium?'<span class="premium-tag">PREMIUM</span>':''}</div><div class="wrong-question">${escapeHtml(q.text||q.question||"Soru metni bulunamadı")}</div><div class="wrong-bottom"><span class="wrong-date">${item.firstWrongAt?new Date(item.firstWrongAt).toLocaleDateString("tr-TR"):""}</span><button class="solve-btn" onclick="openSolve('${escapeHtml(item.id)}')">Tekrar çöz <i class="fa-solid fa-arrow-right"></i></button></div></article>`;
+    }).join(""):`<div class="empty category-empty"><i class="fa-solid fa-circle-check"></i>Bu konudan 0 yanlışın var, tebrikler!</div>`;
+    const createButton=`<div class="category-actions"><button class="create-test-btn" ${count?"":"disabled"} onclick="startWrongTest('${cat.key}')"><i class="fa-solid fa-clipboard-question"></i> Yanlışlarınla test oluştur (${count})</button></div>`;
+    return `<section class="wrong-category"><button class="wrong-category-head" type="button" onclick="this.parentElement.classList.toggle('open')"><span class="wrong-category-icon"><i class="fa-solid ${cat.icon}"></i></span><span class="wrong-category-copy"><strong>${cat.title}</strong><small>Bu konudan ${count} yanlışın var${count?" · Tıkla çöz!":" · Tebrikler!"}</small></span><span class="wrong-category-count">${count}</span><i class="fa-solid fa-chevron-down category-chevron"></i></button><div class="wrong-category-content">${createButton}${cards}</div></section>`;
+  }).join("");
+}
+function resetModal(){
+  document.getElementById("modalQuestion").style.display="";
+  document.getElementById("modalImage").style.display="none";
+  document.getElementById("modalOptions").style.display="grid";
+  document.getElementById("modalExplanation").style.display="none";
+  document.getElementById("modalStatus").textContent="";
+  document.getElementById("modalStatus").className="modal-status";
+  document.getElementById("modalHint").style.display="block";
+  document.getElementById("modalNext").style.display="none";
+}
+function openSolve(id){
+  const user=getUser();
+  const item=(user.wrongQuestions||[]).find(x=>x.id===id);
+  if(!item)return;
+  wrongTestState=null;
+  activeWrongId=id;
+  document.getElementById("modalCategory").textContent=item.categoryTitle||"Yanlış soru tekrarı";
+  resetModal();
+  showWrongQuestion(item);
+  document.getElementById("solveModal").classList.add("open");
+}
+function showWrongQuestion(item){
+  const q=item.question||{};
+  document.getElementById("modalQuestion").textContent=q.text||q.question||"Soru metni bulunamadı";
+  const img=document.getElementById("modalImage");
+  if(q.image){img.src=q.image;img.style.display="block";}else{img.removeAttribute("src");img.style.display="none";}
+  document.getElementById("modalExplanation").style.display="none";
+  const options=document.getElementById("modalOptions");options.innerHTML="";options.style.display="grid";
+  (q.options||[]).forEach((option,index)=>{
+    const btn=document.createElement("button");btn.className="option";btn.textContent=String.fromCharCode(65+index)+") "+option;
+    btn.onclick=()=>answerWrongAgain(item,index,btn);options.appendChild(btn);
+  });
+}
+function startWrongTest(categoryKey){
+  const user=getUser();
+  const questions=(user.wrongQuestions||[]).filter(item=>classifyWrong(item)===categoryKey).map(item=>({...item}));
+  if(!questions.length)return;
+  wrongTestState={categoryKey,categoryTitle:wrongCategories.find(c=>c.key===categoryKey)?.title||"Yanlışlar",questions,index:0,correct:0,wrong:0,answered:false};
+  activeWrongId=null;
+  document.getElementById("modalCategory").textContent=wrongTestState.categoryTitle+" · Yanlışlarınla test";
+  resetModal();
+  document.getElementById("modalHint").textContent="Doğru cevapladığın sorular listeden kaldırılır. Yanlış cevapladığın sorular listende kalır. Testi istediğin zaman kapatabilirsin.";
+  showBatchQuestion();
+  document.getElementById("solveModal").classList.add("open");
+}
+function showBatchQuestion(){
+  if(!wrongTestState)return;
+  const state=wrongTestState;
+  if(state.index>=state.questions.length){showWrongTestResult();return;}
+  state.answered=false;
+  const item=state.questions[state.index];
+  document.getElementById("modalCategory").textContent=`${state.categoryTitle} · Soru ${state.index+1}/${state.questions.length}`;
+  resetModal();
+  document.getElementById("modalHint").textContent="Doğru cevapladığın soru yanlışlar listesinden kaldırılır. Yanlış cevapladığın soru listende kalır. Testi istediğin zaman kapatabilirsin.";
+  showWrongQuestion(item);
+}
+function answerWrongAgain(item,index,clicked){
+  const q=item.question||{};
+  const buttons=[...document.querySelectorAll("#modalOptions .option")];
+  buttons.forEach(btn=>btn.disabled=true);
+  const correct=Number(q.correct)===index;
+  if(buttons[q.correct])buttons[q.correct].classList.add("correct");
+  const status=document.getElementById("modalStatus");
+  const explanation=document.getElementById("modalExplanation");
+  explanation.textContent=q.explanation||"Açıklama bulunmuyor.";
+  explanation.style.display="block";
+  const user=getUser();
+  if(correct){
+    user.wrongQuestions=(user.wrongQuestions||[]).filter(row=>row.id!==item.id);
+    saveUser(user);
+    status.className="modal-status good";status.textContent="Doğru cevap! Bu soru yanlışlar listesinden kaldırıldı.";
+    renderWrongList();
+  }else{
+    clicked.classList.add("wrong");
+    status.className="modal-status bad";status.textContent="Yanlış cevap. Bu soru yanlışlar listende kalacak.";
+  }
+  if(wrongTestState){
+    if(correct)wrongTestState.correct++;else wrongTestState.wrong++;
+    wrongTestState.answered=true;
+    const next=document.getElementById("modalNext");
+    next.textContent=wrongTestState.index===wrongTestState.questions.length-1?"Sonuçları göster":"Sonraki soru";
+    next.style.display="block";
+  }else{
+    document.getElementById("modalHint").textContent="Bu soru için cevabın kaydedildi. İstersen sağ üstteki kapatma düğmesiyle soruyu kendin kapatabilirsin.";
+  }
+}
+function nextWrongTestQuestion(){
+  if(!wrongTestState||!wrongTestState.answered)return;
+  wrongTestState.index++;
+  if(wrongTestState.index>=wrongTestState.questions.length)showWrongTestResult();
+  else showBatchQuestion();
+}
+function showWrongTestResult(){
+  const state=wrongTestState;
+  document.getElementById("modalCategory").textContent=state.categoryTitle+" · Test sonucu";
+  document.getElementById("modalQuestion").style.display="none";
+  document.getElementById("modalImage").style.display="none";
+  document.getElementById("modalOptions").style.display="none";
+  document.getElementById("modalExplanation").style.display="none";
+  document.getElementById("modalStatus").textContent="";
+  document.getElementById("modalHint").style.display="none";
+  document.getElementById("modalNext").style.display="none";
+  const result=document.createElement("div");result.className="modal-result";
+  result.innerHTML=`<h3>Test tamamlandı!</h3><p>${state.questions.length} soruluk yanlışlar testini bitirdin.</p><div class="result-stats"><div class="result-stat"><strong style="color:var(--green)">${state.correct}</strong><span>Doğru</span></div><div class="result-stat"><strong style="color:var(--red)">${state.wrong}</strong><span>Yanlış</span></div></div><p>Doğru cevapladığın sorular listeden kaldırıldı. Yanlış cevapladıkların listende kaldı.</p>`;
+  document.getElementById("modalOptions").parentNode.insertBefore(result,document.getElementById("modalOptions"));
+  result.id="wrongTestResult";
+  renderWrongList();
+}
+function closeSolve(){
+  document.getElementById("solveModal").classList.remove("open");
+  activeWrongId=null;wrongTestState=null;
+  const result=document.getElementById("wrongTestResult");if(result)result.remove();
+}
+renderWrongList();
 </script>
-
-
-</body></html>
+</body>
+</html>

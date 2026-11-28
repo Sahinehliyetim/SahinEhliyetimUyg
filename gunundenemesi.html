@@ -108,7 +108,7 @@ button,
 <section id="result" class="result"><div class="result-hero"><div class="result-icon"><i id="resultIcon" class="fa-solid fa-chart-column"></i></div><h2 id="resultTitle">Deneme tamamlandı</h2><div id="resultSub" class="result-sub"></div><div class="result-stats"><div class="result-stat"><strong id="correct">0</strong><span>Doğru</span></div><div class="result-stat"><strong id="wrong">0</strong><span>Yanlış</span></div><div class="result-stat"><strong id="empty">0</strong><span>Boş</span></div></div><div class="result-stats" style="margin-top:8px"><div class="result-stat" style="grid-column:span 3"><strong id="percent">0%</strong><span>Başarı oranı</span></div></div><div class="result-buttons"><button onclick="openWrongQuestions()"><i class="fa-solid fa-circle-xmark"></i> Yanlışları gör</button><button class="primary" onclick="goCategory()"><i class="fa-solid fa-house"></i> Ana sayfaya dön</button></div></div></section>
 </div>
 <div id="confirmModal" class="modal"><div class="modal-box"><div id="modalIcon" class="modal-icon"><i class="fa-solid fa-circle-question"></i></div><h3 id="modalTitle">Testi bitirmek istiyor musun?</h3><p id="modalText">Testi bitirdiğinde cevapların değerlendirilir ve bugünkü deneme tamamlanmış sayılır.</p><div class="modal-actions"><button onclick="closeModal()">Vazgeç</button><button id="modalConfirm" class="confirm">Onayla</button></div></div></div>
-<script src="sorular.js"></script>
+<script src="gunundenemesisoruhavuzu.js"></script>
 <script>
 if(localStorage.getItem("theme")==="true")document.body.classList.add("dark");
 const TOTAL_SECONDS=3000,PASS_SCORE=35,TODAY_KEY=()=>new Date().toDateString();

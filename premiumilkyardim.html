@@ -356,32 +356,7 @@ Sadece premium üyeler için hazırlanmış gelişmiş İlk Yardım testleri.
 </div>
 
 <div class="test-list">
-
-<a  class="test-btn" draggable="false" href="premiumyardimtest1.html" id="premium-ilkyardim-test-1">
-Premium Test 1
-<i class="fa-solid fa-crown"></i>
-</a>
-
-<a  class="test-btn" draggable="false" href="premiumyardimtest2.html" id="premium-ilkyardim-test-2">
-Premium Test 2
-<i class="fa-solid fa-crown"></i>
-</a>
-
-<a  class="test-btn" draggable="false" href="premiumyardimtest3.html" id="premium-ilkyardim-test-3">
-Premium Test 3
-<i class="fa-solid fa-crown"></i>
-</a>
-
-<a  class="test-btn" draggable="false" href="premiumyardimtest4.html" id="premium-ilkyardim-test-4">
-Premium Test 4
-<i class="fa-solid fa-crown"></i>
-</a>
-
-<a  class="test-btn" draggable="false" href="premiumyardimtest5.html" id="premium-ilkyardim-test-5">
-Premium Test 5
-<i class="fa-solid fa-crown"></i>
-</a>
-
+<!-- Günlük Premium testler JavaScript ile oluşturulur. -->
 </div>
 </div>
 
@@ -429,6 +404,35 @@ document.addEventListener("touchstart", function(){}, {passive:true});
 
 
 </script>
+
+<script src="premiumilkyardimsoruhavuzu.js"></script>
+<script src="daily-engine.js"></script>
+<script>
+(function(){
+  const category = "premiumFirstAid";
+  const isPremiumList = true;
+  const list = document.querySelector(isPremiumList ? ".test-list" : ".v7-test-list");
+  if (!list || !window.SAHIN_DAILY_TESTS) return;
+  const tests = window.SAHIN_DAILY_TESTS.getAvailableTests(category, 10);
+  const count = window.SAHIN_DAILY_TESTS.CONFIG[category].count;
+  if (!tests.length) {
+    list.innerHTML = '<div class="daily-empty-note">Günlük testler hazırlanıyor. Soru havuzunda yeterli soru bulunduğunda testler otomatik olarak listelenecektir.</div>';
+    return;
+  }
+  list.innerHTML = tests.map((test, index) => {
+    const url = `gunluk-test.html?category=${category}&date=${test.date}`;
+    const label = window.SAHIN_DAILY_TESTS.dateLabel(test.date);
+    if (isPremiumList) {
+      return `<a class="test-btn" draggable="false" href="${url}">${label} ${window.SAHIN_DAILY_TESTS.CONFIG[category].title} Testi <small>${count} soru</small><i class="fa-solid fa-crown"></i></a>`;
+    }
+    const padded = String(index + 1).padStart(2, "0");
+    return `<a href="javascript:void(0)" class="v7-test-card" draggable="false" onclick="openPremium('${url}')"><span class="v7-test-number">${padded}</span><span class="v7-test-main"><strong>${label} ${window.SAHIN_DAILY_TESTS.CONFIG[category].title} Testi</strong><small><i class="fa-solid fa-circle-check"></i> ${count} soru · Günlük test</small></span><span class="v7-test-go"><i class="fa-solid fa-arrow-right"></i></span></a>`;
+  }).join("");
+  const loadedDay = window.SAHIN_DAILY_TESTS.istanbulDate();
+  setInterval(() => { if (window.SAHIN_DAILY_TESTS.istanbulDate() !== loadedDay) location.reload(); }, 30000);
+})();
+</script>
+<style>.daily-empty-note{padding:18px;border:1px dashed var(--line,#e8e6dd);border-radius:16px;color:var(--muted,#77766f);font-size:11px;line-height:1.7;text-align:center;background:var(--card,#fff)}</style>
 
 </body>
 </html>

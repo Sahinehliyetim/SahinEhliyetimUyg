@@ -1971,7 +1971,18 @@ a {
 }
 
 </style>
-</head>
+</head><style id="daily-exam-compact-v1">
+.daily-exam{min-height:0!important;padding:12px 15px!important;gap:10px!important;margin-bottom:15px!important;border-radius:20px!important}
+.daily-exam-copy{min-width:0;flex:1}
+.daily-exam h2{font-size:clamp(17px,4.5vw,20px)!important;line-height:1.2;margin:2px 0 3px!important}
+.daily-exam p{font-size:10px!important;line-height:1.35;margin:0 0 5px!important}
+.daily-exam .eyebrow{font-size:9px!important}.daily-exam .exam-cta{font-size:10px!important}
+.daily-exam .exam-visual{width:58px!important;height:58px!important;min-width:58px;border-radius:17px!important;gap:3px!important}
+.daily-exam .exam-visual i{font-size:19px!important}.daily-exam .exam-visual span{font-size:7px!important}
+@media(max-width:380px){.daily-exam{padding:10px 12px!important;gap:8px!important}.daily-exam h2{font-size:17px!important}.daily-exam p{font-size:9px!important;max-width:235px}.daily-exam .exam-visual{width:52px!important;height:52px!important;min-width:52px}}
+@media(min-width:600px){.daily-exam{padding:14px 18px!important}.daily-exam .exam-visual{width:62px!important;height:62px!important;min-width:62px}}
+</style>
+
   <body>
 <main class="modern-page home-page">
 <header class="modern-header home-header">
@@ -2003,28 +2014,46 @@ a {
   <div class="daily-exam-copy"><span class="eyebrow">Bugünün önerisi</span><h2>Günün Denemesi</h2><p>Gerçek sınav temposunda kendini test et. Her gün sorular değişir.</p><span class="exam-cta">Denemeye başla <i class="fa-solid fa-arrow-right"></i></span></div>
   <div class="exam-visual"><i class="fa-solid fa-road"></i><span>DENEME</span></div>
 </section>
-<!-- KİM EHLİYETLİ OLMAK İSTER -->
-<a href="kimehliyetliolmakister.html" class="kim-ehliyetli-card">
+
+<style id="seh-mini-bilgi-oyunlari">
+.mini-games-panel{margin:12px 0 16px;padding:10px 11px 9px;border:1px solid var(--line);border-radius:20px;background:var(--surface);box-shadow:0 7px 20px rgba(28,27,20,.045)}
+.mini-games-heading{display:flex;align-items:center;gap:7px;margin:0 2px 9px;color:var(--text);font-size:10px;font-weight:900;letter-spacing:1.15px;text-transform:uppercase}
+.mini-games-heading i{color:#d6a900;font-size:12px}
+.mini-games-panel .kim-ehliyetli-card{height:60px;min-height:60px;margin:0 0 8px;padding:9px 11px;border-radius:17px}
+.mini-games-panel .kim-ehliyetli-card:last-child{margin-bottom:0}
+.mini-games-panel .kim-ehliyetli-icon{width:43px;height:43px;flex-basis:43px;border-radius:13px;font-size:17px}
+.mini-games-panel .kim-ehliyetli-title{font-size:14px}
+.mini-games-panel .kim-ehliyetli-small{font-size:7px}
+.mini-games-panel .kim-ehliyetli-subtitle{font-size:8px}
+@media(max-width:430px){.mini-games-panel{padding:9px 9px 8px}.mini-games-panel .kim-ehliyetli-card{height:60px;min-height:60px;padding:9px 10px}}
+body.dark .mini-games-panel{background:var(--surface);border-color:var(--line);box-shadow:0 8px 22px rgba(0,0,0,.22)}
+</style>
+
+<section class="mini-games-panel" aria-label="Mini Bilgi Oyunları">
+  <div class="mini-games-heading"><i class="fa-solid fa-gamepad"></i> Mini Bilgi Oyunları</div>
+  <a href="kimehliyetliolmakister.html" class="kim-ehliyetli-card">
     <div class="kim-ehliyetli-left">
-        <div class="kim-ehliyetli-icon">
-            <i class="fa-solid fa-trophy"></i>
-        </div>
-        <div class="kim-ehliyetli-text">
-            <div class="kim-ehliyetli-small">
-                10 SORU • JOKERLİ YARIŞMA
-            </div>
-            <div class="kim-ehliyetli-title">
-                Kim Ehliyetli Olmak İster?
-            </div>
-            <div class="kim-ehliyetli-subtitle">
-                Bil, ödül basamaklarını tırman!
-            </div>
-        </div>
+      <div class="kim-ehliyetli-icon"><i class="fa-solid fa-trophy"></i></div>
+      <div class="kim-ehliyetli-text">
+        <div class="kim-ehliyetli-small">10 SORU • JOKERLİ YARIŞMA</div>
+        <div class="kim-ehliyetli-title">Kim Ehliyetli Olmak İster?</div>
+        <div class="kim-ehliyetli-subtitle">Bil, ödül basamaklarını tırman!</div>
+      </div>
     </div>
-    <div class="kim-ehliyetli-right">
-        <i class="fa-solid fa-chevron-right"></i>
+    <div class="kim-ehliyetli-right"><i class="fa-solid fa-chevron-right"></i></div>
+  </a>
+  <a href="kelimeoyunu.html" class="kim-ehliyetli-card" aria-label="Ehliyet Kelime Avı oyununu aç">
+    <div class="kim-ehliyetli-left">
+      <div class="kim-ehliyetli-icon"><i class="fa-solid fa-spell-check"></i></div>
+      <div class="kim-ehliyetli-text">
+        <div class="kim-ehliyetli-small">100 SEVİYE • COIN ÖDÜLLÜ</div>
+        <div class="kim-ehliyetli-title">Ehliyet Kelime Avı</div>
+        <div class="kim-ehliyetli-subtitle">Harfleri bul, seviyeleri tamamla!</div>
+      </div>
     </div>
-</a>
+    <div class="kim-ehliyetli-right"><i class="fa-solid fa-chevron-right"></i></div>
+  </a>
+</section>
 <section class="section-block">
   <div class="section-head"><span class="eyebrow">Çalışma merkezi</span><h2>Hazırlık alanları</h2></div>
   <div class="study-grid">
@@ -2036,12 +2065,14 @@ a {
     <a class="study-card featured" href="deneme.html"><span class="study-icon"><i class="fa-solid fa-flag-checkered"></i></span><b>Deneme Sınavı</b><small>Tüm konulardan karışık</small><i class="fa-solid fa-arrow-up-right-from-square card-arrow"></i></a>
   </div>
 </section>
-<a href="videocozum.html" class="video-card"><span class="video-icon"><i class="fa-solid fa-play"></i></span><span><b>Soru çözüm videoları</b><small>Takıldığın soruları videolarla öğren.</small></span><i class="fa-solid fa-chevron-right"></i></a>
-<a href="akillicalisma.html" class="smart-study-card" aria-label="Akıllı Çalışma Sistemi">
-  <span class="smart-study-icon"><i class="fa-solid fa-brain"></i></span>
-  <span class="smart-study-copy"><b>Akıllı Çalışma Sistemi</b><small>Yanlışlarını analiz et, zayıf konularını keşfet ve gelişimini takip et.</small></span>
-  <span class="smart-study-arrow"><i class="fa-solid fa-chevron-right"></i></span>
-</a>
+<a href="videocozum.html" class="video-card"><span class="smart-study-icon"><i class="fa-solid fa-play"></i></span><span><b>Soru çözüm videoları</b><small>Takıldığın soruları videolarla öğren.</small></span><i class="fa-solid fa-chevron-right"></i></a>
+<a href="akillicalisma.html" class="video-card"><span class="smart-study-icon"><i class="fa-solid fa-brain"></i></span><span><b>Akıllı Çalışma Sistemi</b><small>Yanlışlarını analiz et, zayıf konularını keşfet ve gelişimini takip et.</small></span><i class="fa-solid fa-chevron-right"></i></a>
+  <!-- Bizi Değerlendir -->
+
+    <a onclick="openPlayStore()"
+       target="_blank" 
+       draggable="false"
+       class="video-card"><span class="smart-study-icon"><i class="fa-solid fa-star"></i></span><span><b>Uygulamayı puanla</b><small>Görüşlerin bizim için önemli. 2 dakikanı ayırıp uygulamayı puanlayarak bize katkıda bulunabilirsin.</small></span><i class="fa-solid fa-chevron-right"></i></a>
 
 <div id="xpPopupBox" class="xp-popup"><div class="xp-card"><span class="xp-icon"><i class="fa-solid fa-bolt"></i></span><h2>Tebrikler</h2><p><span id="xpAmount">+15</span> XP kazandın.</p><button onclick="closeXPPopup()">Tamam</button></div></div>
 <div id="taskPopup" style="display:none"></div><div id="notifyPopup" style="display:none"></div>
@@ -2074,6 +2105,19 @@ a {
   </div>
 </div>
 <script>
+
+function openPlayStore(){
+  const url = "https://play.google.com/store/apps/details?id=com.hakanokul.sahinehliyet&hl=en-US&ah=tGtxOkLIe13CFn0o23GJ5FwVrak";
+  // Android WebView kontrolü
+  if(window.Android){
+    window.Android.openExternal(url);
+  }else{
+
+    window.open(url, "_blank");
+  }
+}
+
+
 (function(){
   const b=document.getElementById('brandSwitch');
   if(!b) return;
@@ -2793,7 +2837,7 @@ document.addEventListener("contextmenu", function(e) {
   btn.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
 })();
 </script>
-<nav class="bottom-nav"><button class="active" onclick="location.href='katagoriler.html'"><i class="fa-solid fa-house"></i><span>Ana</span></button><button onclick="location.href='hesabim.html'"><i class="fa-solid fa-user"></i><span>Profil</span></button><button class="premium-btn" onclick="location.href='premium.html'"><i class="fa-solid fa-crown"></i><span>Premium</span></button><button id="askBtn" onclick="location.href='soru.html'"><i class="fa-solid fa-circle-question"></i><span>Sor</span></button><button onclick="toggleTheme()"><i class="fa-solid fa-circle-half-stroke"></i><span>Mod</span></button></nav></body>
+<nav class="bottom-nav"><button class="active" onclick="location.href='katagoriler.html'"><i class="fa-solid fa-house"></i><span>Ana</span></button><button onclick="location.href='hesabim.html'"><i class="fa-solid fa-user"></i><span>Profil</span></button><button class="premium-btn" onclick="location.href='premium.html'"><i class="fa-solid fa-crown"></i><span>Premium</span></button><button id="askBtn" onclick="location.href='soru.html'"><i class="fa-solid fa-rotate-left"></i><span>Yanlışlar</span></button><button onclick="toggleTheme()"><i class="fa-solid fa-circle-half-stroke"></i><span>Mod</span></button></nav></body>
 </html>
 
 <style id="sh-v6-logo-bg">

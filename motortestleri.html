@@ -1586,11 +1586,21 @@ body.dark .choice-card.premium .choice-icon{background:#f4c430!important;color:#
 body.dark .choice-arrow{color:#f4c430!important;}
 body.dark .cancel-btn{background:#24231e!important;color:#aaa89e!important;border-color:#3b392f!important;}
 </style>
-</head>
+<style>
+html,body{min-height:100%;min-height:100dvh;background-color:var(--bg,#f8fafc)!important}
+body{min-height:100vh;min-height:100dvh;background-color:var(--bg,#f8fafc)!important}
+body.dark,html:has(body.dark){background-color:#11110f!important}
+body.dark::before{content:"";position:fixed;inset:0;background:#11110f;z-index:-1;pointer-events:none}
+.v7-test-card.completed{border-color:#d7ad24!important;background:linear-gradient(135deg,var(--card),var(--yellow-soft))!important}
+.v7-test-card.completed .v7-test-number{background:#f4c430!important;color:#27220f!important}
+.v7-test-card.completed .v7-test-go{background:var(--yellow)!important;color:#27220f!important;border-color:var(--yellow)!important}
+</style></head>
 
   <body>
 
-<header class="seh-header-wrap"><button class="seh-back-button" onclick="history.back()" aria-label="Geri"><i class="fa-solid fa-arrow-left"></i></button><div class="seh-header-title"><span class="seh-title-icon"><i class="fa-solid fa-gears"></i></span>Motor Testleri</div><div></div></header><main class="v7-test-page"><section class="v7-intro"><div class="v7-intro-icon"><i class="fa-solid fa-gears"></i></div><div><span class="v7-eyebrow">MOTOR</span><h1>Motor Testleri</h1><p>Motor parçaları, bakım, sistemler ve teknik bilgilerle bilgilerini pekiştir.</p></div></section><h2 class="v7-section-title">Testlerini seç</h2><section class="v7-test-list"><a href="javascript:void(0)" class="v7-test-card " id="motor-test-1" draggable="false" onclick="openPremium('motortest1.html')"><span class="v7-test-number">01</span><span class="v7-test-main"><strong>Test 1</strong><small><i class="fa-solid fa-gauge-high"></i> Kolay</small></span><span class="v7-test-go"><i class="fa-solid fa-arrow-right"></i></span></a><a href="javascript:void(0)" class="v7-test-card v7-hard" id="motor-test-2" draggable="false" onclick="openPremium('motortest2.html')"><span class="v7-test-number">02</span><span class="v7-test-main"><strong>Test 2</strong><small><i class="fa-solid fa-gauge-high"></i> Zor</small></span><span class="v7-test-go"><i class="fa-solid fa-arrow-right"></i></span></a><a href="javascript:void(0)" class="v7-test-card " id="motor-test-3" draggable="false" onclick="openPremium('motortest3.html')"><span class="v7-test-number">03</span><span class="v7-test-main"><strong>Test 3</strong><small><i class="fa-solid fa-gauge-high"></i> Orta</small></span><span class="v7-test-go"><i class="fa-solid fa-arrow-right"></i></span></a><a href="javascript:void(0)" class="v7-test-card " id="motor-test-4" draggable="false" onclick="openPremium('motortest4.html')"><span class="v7-test-number">04</span><span class="v7-test-main"><strong>Test 4</strong><small><i class="fa-solid fa-gauge-high"></i> Kolay</small></span><span class="v7-test-go"><i class="fa-solid fa-arrow-right"></i></span></a><a href="javascript:void(0)" class="v7-test-card " id="motor-test-5" draggable="false" onclick="openPremium('motortest5.html')"><span class="v7-test-number">05</span><span class="v7-test-main"><strong>Test 5</strong><small><i class="fa-solid fa-gauge-high"></i> Kolay</small></span><span class="v7-test-go"><i class="fa-solid fa-arrow-right"></i></span></a><a href="javascript:void(0)" class="v7-test-card v7-hard" id="motor-test-6" draggable="false" onclick="openPremium('motortest6.html')"><span class="v7-test-number">06</span><span class="v7-test-main"><strong>Test 6</strong><small><i class="fa-solid fa-gauge-high"></i> Zor</small></span><span class="v7-test-go"><i class="fa-solid fa-arrow-right"></i></span></a><a href="javascript:void(0)" class="v7-test-card v7-hard" id="motor-test-7" draggable="false" onclick="openPremium('motortest7.html')"><span class="v7-test-number">07</span><span class="v7-test-main"><strong>Test 7</strong><small><i class="fa-solid fa-gauge-high"></i> Zor</small></span><span class="v7-test-go"><i class="fa-solid fa-arrow-right"></i></span></a><a href="javascript:void(0)" class="v7-test-card " id="motor-test-8" draggable="false" onclick="openPremium('motortest8.html')"><span class="v7-test-number">08</span><span class="v7-test-main"><strong>Test 8</strong><small><i class="fa-solid fa-gauge-high"></i> Kolay</small></span><span class="v7-test-go"><i class="fa-solid fa-arrow-right"></i></span></a></section><a href="javascript:void(0)" class="v7-premium" draggable="false" onclick="openPremium2('premiummotor.html')"><div class="v7-card-icon"><i class="fa-solid fa-crown"></i></div><div class="v7-card-content"><h4>Daha fazla test için Premium</h4><p>Premium üyeler için hazırlanmış gelişmiş testlere eriş.</p></div><div class="v7-card-arrow"><i class="fa-solid fa-arrow-right"></i></div></a><a href="hesabim.html" class="v7-repeat" draggable="false"><div class="v7-card-icon"><i class="fa-solid fa-rotate-right"></i></div><div class="v7-card-content"><h4>Tekrar Et, Daha İyi Öğren</h4><p>Çözdüğün testleri profilinden tekrar çözerek bilgilerini pekiştir.</p></div><div class="v7-card-arrow"><i class="fa-solid fa-arrow-right"></i></div></a></main><button class="v7-scroll" id="v7Scroll" aria-label="Yukarı çık"><i class="fa-solid fa-arrow-up"></i></button><script>(function(){const b=document.getElementById('v7Scroll');if(!b)return;const t=()=>b.classList.toggle('show',window.scrollY>280);window.addEventListener('scroll',t,{passive:true});t();b.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));})();</script><script>
+<header class="seh-header-wrap"><button class="seh-back-button" onclick="history.back()" aria-label="Geri"><i class="fa-solid fa-arrow-left"></i></button><div class="seh-header-title"><span class="seh-title-icon"><i class="fa-solid fa-gears"></i></span>Motor Testleri</div><div></div></header><main class="v7-test-page"><section class="v7-intro"><div class="v7-intro-icon"><i class="fa-solid fa-gears"></i></div><div><span class="v7-eyebrow">MOTOR</span><h1>Motor Testleri</h1><p>Motor parçaları, bakım, sistemler ve teknik bilgilerle bilgilerini pekiştir.</p></div></section><h2 class="v7-section-title">Testlerini seç</h2><section class="v7-test-list">
+<!-- Günlük testler JavaScript ile oluşturulur. -->
+</section><a href="javascript:void(0)" class="v7-premium" draggable="false" onclick="openPremium2('premiummotor.html')"><div class="v7-card-icon"><i class="fa-solid fa-crown"></i></div><div class="v7-card-content"><h4>Daha fazla test için Premium</h4><p>Premium üyeler için hazırlanmış gelişmiş testlere eriş.</p></div><div class="v7-card-arrow"><i class="fa-solid fa-arrow-right"></i></div></a><a href="hesabim.html" class="v7-repeat" draggable="false"><div class="v7-card-icon"><i class="fa-solid fa-rotate-right"></i></div><div class="v7-card-content"><h4>Tekrar Et, Daha İyi Öğren</h4><p>Çözdüğün testleri profilinden tekrar çözerek bilgilerini pekiştir.</p></div><div class="v7-card-arrow"><i class="fa-solid fa-arrow-right"></i></div></a></main><button class="v7-scroll" id="v7Scroll" aria-label="Yukarı çık"><i class="fa-solid fa-arrow-up"></i></button><script>(function(){const b=document.getElementById('v7Scroll');if(!b)return;const t=()=>b.classList.toggle('show',window.scrollY>280);window.addEventListener('scroll',t,{passive:true});t();b.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));})();</script><script>
     let user = JSON.parse(localStorage.getItem("user")) || { tests: {} };
 
     function loadStatus() {
@@ -1873,6 +1883,55 @@ document.getElementById("premiumModal2").style.display="none";
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',decorateSolved);else decorateSolved();
 })();
 </script>
+
+<script src="motorsoruhavuzu.js"></script>
+<script src="daily-engine.js"></script>
+<script>
+(function(){
+  const category = "motor";
+  const isPremiumList = false;
+  const list = document.querySelector(isPremiumList ? ".test-list" : ".v7-test-list");
+  if (!list || !window.SAHIN_DAILY_TESTS) return;
+  const tests = window.SAHIN_DAILY_TESTS.getAvailableTests(category, 10);
+  const count = window.SAHIN_DAILY_TESTS.CONFIG[category].count;
+  if (!tests.length) {
+    list.innerHTML = '<div class="daily-empty-note">Yeni günlük test oluşturulabilmesi için bu konuya yeni sorular eklenmesi gerekiyor.</div>';
+    return;
+  }
+  const savedUser = (() => { try { return JSON.parse(localStorage.getItem("user") || "{}"); } catch(e) { return {}; } })();
+  const savedTests = savedUser.tests || {};
+  list.innerHTML = tests.map((test, index) => {
+    const url = `gunluk-test.html?category=${category}&date=${test.date}`;
+    const testKey = `daily-${category}-${test.date}`;
+    const solved = !!savedTests[testKey];
+    const label = window.SAHIN_DAILY_TESTS.dateLabel(test.date);
+    if (isPremiumList) {
+      return `<a class="test-btn" draggable="false" href="${url}">${label} ${window.SAHIN_DAILY_TESTS.CONFIG[category].title} Testi <small>${count} soru</small><i class="fa-solid fa-crown"></i></a>`;
+    }
+    const padded = String(index + 1).padStart(2, "0");
+    return `<a href="javascript:void(0)" class="v7-test-card ${solved ? 'completed' : ''}" draggable="false" onclick="openDailyTest('${url}','${testKey}')"><span class="v7-test-number">${solved ? "<i class='fa-solid fa-check'></i>" : padded}</span><span class="v7-test-main"><strong>${label} ${window.SAHIN_DAILY_TESTS.CONFIG[category].title} Testi</strong><small><i class="fa-solid ${solved ? 'fa-circle-check' : 'fa-list-check'}"></i> ${solved ? 'Çözüldü · Tekrar çöz' : `${count} soru · Günlük test`}</small></span><span class="v7-test-go"><i class="fa-solid fa-arrow-right"></i></span></a>`;
+  }).join("");
+  const loadedDay = window.SAHIN_DAILY_TESTS.istanbulDate();
+  setInterval(() => { if (window.SAHIN_DAILY_TESTS.istanbulDate() !== loadedDay) location.reload(); }, 30000);
+  window.openDailyTest = function(url, key) {
+    let u = {}; try { u = JSON.parse(localStorage.getItem("user") || "{}"); } catch(e) {}
+    const solved = !!(u.tests && u.tests[key]);
+    if (solved && localStorage.getItem("premium") !== "true") {
+      if (typeof window.openPremium === "function") window.openPremium(url);
+      else location.href = url;
+      return;
+    }
+    if (localStorage.getItem("premium") === "true" || !solved) {
+      if (!solved && localStorage.getItem("premium") !== "true" && typeof window.openPremium === "function") window.openPremium(url);
+      else location.href = url;
+    }
+  };
+})();
+</script>
+<style>.daily-empty-note{padding:18px;border:1px dashed var(--line,#e8e6dd);border-radius:16px;color:var(--muted,#77766f);font-size:11px;line-height:1.7;text-align:center;background:var(--card,#fff)}</style>
+
+
+
 
 </body>
 </html>
