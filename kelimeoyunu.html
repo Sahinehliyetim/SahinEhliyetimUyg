@@ -208,8 +208,9 @@ levels.sort((a,b)=>difficultyScore(a)-difficultyScore(b));
 const legacyLevelIndex={};
 legacyLevels.forEach((oldLevel,index)=>{const key=oldLevel.a.toLocaleUpperCase("tr-TR").replace(/\s/g,"");legacyLevelIndex[index+1]=levels.findIndex(level=>level.a.toLocaleUpperCase("tr-TR").replace(/\s/g,"")===key)+1;});
 
-const STORE='sahinKelimeAvi_new_v1', HINT_PENDING='sahinKelimeAvi_pendingHintReward';
-const defaults={unlocked:1,completed:{},coins:0,hintsUsed:0,hintDate:'',dailyHints:3,inventory:[]};
+const STORE='sahinKelimeAvi_new_v1', HINT_PENDING='sahinKelimeAvi_pendingHintReward', HINT_GAME_PENDING='sahinKelimeAvi_pendingHintGame';
+const MAX_DAILY_REWARDED_HINT_ADS=3;
+const defaults={unlocked:1,completed:{},coins:0,hintsUsed:0,hintDate:'',dailyHints:3,dailyHintRewardDate:'',dailyHintRewardAds:0,inventory:[]};
 const shopItems=[
 {id:'phone',name:'Akıllı Telefon',desc:'Koleksiyonunun ilk teknolojik parçası.',icon:'fa-mobile-screen-button',price:25},
 {id:'scooter',name:'Şehir Motoru',desc:'Şehir içinde özgürce dolaş.',icon:'fa-motorcycle',price:45},
@@ -225,7 +226,7 @@ let state=readState(),currentLevel=1,chosen=[],pool=[],hintedIndexes=[],answerLo
 if(state.levelSetVersion!=='100-v2'){const oldCompleted=state.completed||{},migratedCompleted={};Object.entries(oldCompleted).forEach(([oldNo,done])=>{const newNo=legacyLevelIndex[Number(oldNo)];if(done&&newNo)migratedCompleted[newNo]=true;});state.completed=migratedCompleted;const hasLegacyProgress=Object.keys(oldCompleted).length>0||Number(state.unlocked)>1;const oldUnlocked=Math.min(60,Math.max(1,Number(state.unlocked)||1));const mappedUnlocked=hasLegacyProgress?(legacyLevelIndex[oldUnlocked]||1):1;const completedNumbers=Object.keys(migratedCompleted).map(Number);const afterCompleted=completedNumbers.length?Math.max(...completedNumbers)+1:1;state.unlocked=Math.min(100,Math.max(mappedUnlocked,afterCompleted,1));state.levelSetVersion='100-v2';localStorage.setItem(STORE,JSON.stringify(state));}
 const $=id=>document.getElementById(id);
 function dateKey(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
-function refreshHints(){if(state.hintDate!==dateKey()){state.hintDate=dateKey();state.dailyHints=3;localStorage.removeItem(HINT_PENDING);}state.dailyHints=Math.max(0,Number(state.dailyHints??3));saveState(false);}
+function refreshHints(){const today=dateKey();if(state.hintDate!==today){state.hintDate=today;state.dailyHints=3;state.dailyHintRewardDate=today;state.dailyHintRewardAds=0;localStorage.removeItem(HINT_PENDING);localStorage.removeItem(HINT_GAME_PENDING);}if(state.dailyHintRewardDate!==today){state.dailyHintRewardDate=today;state.dailyHintRewardAds=0;}state.dailyHints=Math.max(0,Number(state.dailyHints??3));state.dailyHintRewardAds=Math.max(0,Number(state.dailyHintRewardAds??0));saveState(false);}
 function saveState(update=true){localStorage.setItem(STORE,JSON.stringify(state));if(update)renderStats();}
 function norm(s){return s.toLocaleUpperCase('tr-TR').replace(/\s/g,'');}
 function words(){return levels[currentLevel-1].a.toLocaleUpperCase('tr-TR').trim().split(/\s+/);}
@@ -244,7 +245,7 @@ function makePool(answer){const chars=[...norm(answer)];const extras='AEİNRSTKL
 function slotSize(max){const available=Math.min(window.innerWidth-52,440);return Math.max(14,Math.min(38,Math.floor((available-(max-1)*4)/max)));}
 function renderAnswer(){const ws=words(),max=Math.max(...ws.map(w=>[...w].length));const size=slotSize(max);let offset=0;$('answerWrap').innerHTML=ws.map(w=>{const n=[...w].length;const group=Array.from({length:n},(_,j)=>{const index=offset+j;const item=chosen[index];return `<div class="slot ${item?'filled':''} ${hintedIndexes.includes(index)?'hinted':''}" data-slot="${index}" style="--slot:${size}px">${item?item.ch:''}</div>`;}).join('');offset+=n;return `<div class="word-slots" style="--slot:${size}px;grid-template-columns:repeat(${n},${size}px);width:${n*size+(n-1)*4}px">${group}</div>`;}).join('');document.querySelectorAll('.slot').forEach(s=>s.addEventListener('click',()=>removeAt(Number(s.dataset.slot))));}
 function renderPool(){ $('letterPool').innerHTML=pool.map((item,index)=>`<button class="letter ${item.used?'used':''}" data-index="${index}" ${item.used||answerLocked?'disabled':''}>${item.ch}</button>`).join('');document.querySelectorAll('.letter:not(.used)').forEach(b=>b.addEventListener('click',()=>chooseLetter(Number(b.dataset.index))));}
-function renderHint(){const left=state.dailyHints;$('hintCount').textContent=`Günlük ipucu: ${left} hak`;$('hintButton').innerHTML=left>0?`<i class="fa-regular fa-lightbulb"></i> İpucu kullan · ${left} hak`:`<i class="fa-solid fa-play"></i> Ödüllü reklam izle · +2 ipucu`;}
+function renderHint(){const left=state.dailyHints,adsLeft=Math.max(0,MAX_DAILY_REWARDED_HINT_ADS-state.dailyHintRewardAds);$('hintCount').textContent=`Günlük ipucu: ${left} hak`;$('hintButton').innerHTML=left>0?`<i class="fa-regular fa-lightbulb"></i> İpucu kullan · ${left} hak`:adsLeft>0?`<i class="fa-solid fa-play"></i> Ödüllü reklam izle · +2 ipucu (${adsLeft}/3)`: `<i class="fa-solid fa-lock"></i> Günlük reklam hakkın doldu`;$('hintButton').disabled=left<=0&&adsLeft<=0;}
 function startLevel(n){if(n<1||n>state.unlocked||n>levels.length)return;currentLevel=n;chosen=[];hintedIndexes=[];answerLocked=false;document.body.classList.remove('answer-complete');pool=makePool(levels[n-1].a);$('levelBadge').textContent=`SEVİYE ${n}`;$('coinBadge').innerHTML=`<i class="fa-solid fa-coins"></i> ${state.coins}`;$('gameProgressText').textContent=`${n} / ${levels.length}`;$('gameProgressFill').style.width=`${n/levels.length*100}%`;$('questionText').textContent=levels[n-1].q;$('questionHelp').textContent='Cevabı oluşturmak için aşağıdaki harflere sırayla dokun.';$('feedback').className='feedback';$('feedback').innerHTML='';$('nextButton').classList.remove('show');$('checkButton').disabled=true;$('clearButton').disabled=false;$('hintButton').disabled=false;renderAnswer();renderPool();renderHint();setScreen('gameScreen');}
 function chooseLetter(i){if(answerLocked||pool[i].used)return;const target=norm(levels[currentLevel-1].a);if(chosen.length>=target.length)return;pool[i].used=true;chosen.push(pool[i]);renderAnswer();renderPool();$('checkButton').disabled=chosen.length!==target.length;}
 function removeAt(index){if(answerLocked||index<0||index>=chosen.length)return;const removed=chosen.splice(index,1)[0];const item=pool.find(x=>x.id===removed.id);if(item)item.used=false;hintedIndexes=hintedIndexes.filter(x=>x!==index).map(x=>x>index?x-1:x);renderAnswer();renderPool();$('checkButton').disabled=chosen.length!==norm(levels[currentLevel-1].a).length;}
@@ -253,29 +254,67 @@ function checkAnswer(){if(answerLocked)return;const actual=chosen.map(x=>x.ch).j
 function nextLevel(){if(!answerLocked)return;if(currentLevel===levels.length){showModal('fa-solid fa-trophy','Tebrikler!',`${levels.length} seviyenin tamamını bitirdin. Ehliyet Kelime Avı ustası oldun!`,'Seviyelere dön',()=>setScreen('homeScreen'));return;}startLevel(Math.min(levels.length,state.unlocked));}
 function useHint(){if(answerLocked)return;if(state.dailyHints<=0){requestReward();return;}const target=norm(levels[currentLevel-1].a);const prefix=Math.min(chosen.length+1,target.length);pool.forEach(x=>x.used=false);chosen=[];hintedIndexes=[];for(let pos=0;pos<prefix;pos++){const idx=pool.findIndex(x=>!x.used&&x.ch===target[pos]);if(idx===-1){showModal('fa-solid fa-circle-exclamation','İpucu kullanılamadı','Bu seviyenin harfleri yeniden hazırlanıyor. Tekrar deneyebilirsin.','Tamam');pool=makePool(levels[currentLevel-1].a);renderPool();return;}pool[idx].used=true;chosen.push(pool[idx]);}hintedIndexes=[prefix-1];state.dailyHints--;state.hintsUsed++;saveState();renderAnswer();renderPool();renderHint();$('checkButton').disabled=chosen.length!==target.length;const slot=$('answerWrap').querySelectorAll('.slot')[prefix-1];if(slot)slot.classList.add('hint-pulse');if(chosen.length===target.length)checkAnswer();}
 function showModal(icon,title,message,button,callback){$('modalIcon').innerHTML=`<i class="${icon}"></i>`;$('modalTitle').textContent=title;$('modalText').textContent=message;$('modalButton').textContent=button;$('modalBg').classList.add('show');$('modalButton').onclick=()=>{$('modalBg').classList.remove('show');callback&&callback();};}
+function saveHintGameSnapshot(){
+  const snapshot={currentLevel,pool,chosenIds:chosen.map(item=>item.id),hintedIndexes,answerLocked};
+  localStorage.setItem(HINT_GAME_PENDING,JSON.stringify(snapshot));
+}
+function restoreHintGameSnapshot(){
+  let snapshot=null;
+  try{snapshot=JSON.parse(localStorage.getItem(HINT_GAME_PENDING)||'null');}catch(e){}
+  if(!snapshot||!Number.isInteger(Number(snapshot.currentLevel))||Number(snapshot.currentLevel)<1||Number(snapshot.currentLevel)>levels.length)return false;
+  currentLevel=Number(snapshot.currentLevel);
+  pool=Array.isArray(snapshot.pool)?snapshot.pool:makePool(levels[currentLevel-1].a);
+  chosen=(Array.isArray(snapshot.chosenIds)?snapshot.chosenIds:[]).map(id=>pool.find(item=>item.id===id)).filter(Boolean);
+  hintedIndexes=Array.isArray(snapshot.hintedIndexes)?snapshot.hintedIndexes:[];
+  answerLocked=!!snapshot.answerLocked;
+  document.body.classList.toggle('answer-complete',answerLocked);
+  $('levelBadge').textContent=`SEVİYE ${currentLevel}`;
+  $('coinBadge').innerHTML=`<i class="fa-solid fa-coins"></i> ${state.coins}`;
+  $('gameProgressText').textContent=`${currentLevel} / ${levels.length}`;
+  $('gameProgressFill').style.width=`${currentLevel/levels.length*100}%`;
+  $('questionText').textContent=levels[currentLevel-1].q;
+  $('questionHelp').textContent='Cevabı oluşturmak için aşağıdaki harflere sırayla dokun.';
+  $('feedback').className='feedback';$('feedback').innerHTML='';
+  $('nextButton').classList.toggle('show',answerLocked);
+  $('nextButton').textContent=currentLevel===levels.length?'Oyunu tamamla':'Sonraki seviye';
+  $('checkButton').disabled=answerLocked||chosen.length!==norm(levels[currentLevel-1].a).length;
+  $('clearButton').disabled=answerLocked;
+  setScreen('gameScreen');renderAnswer();renderPool();renderHint();
+  return true;
+}
 function grantRewardedHints(token){
   const pending=localStorage.getItem(HINT_PENDING);
   if(!token || !pending || token!==pending) return false;
   refreshHints();
+  if(state.dailyHintRewardAds>=MAX_DAILY_REWARDED_HINT_ADS){
+    localStorage.removeItem(HINT_PENDING);localStorage.removeItem(HINT_GAME_PENDING);
+    renderHint();
+    showModal('fa-solid fa-lock','Günlük reklam hakkın doldu','Bir günde en fazla 3 ödüllü reklamdan ipucu kazanabilirsin. Yarın tekrar deneyebilirsin.','Tamam');
+    return false;
+  }
+  state.dailyHintRewardAds++;
   state.dailyHints+=2;
   saveState();
+  const restored=restoreHintGameSnapshot();
   renderHint();
-  const back=Number(localStorage.getItem('sahinKelimeAvi_new_returnLevel')||0);
   localStorage.removeItem(HINT_PENDING);
-  localStorage.removeItem('sahinKelimeAvi_new_returnLevel');
-  if(back>=1&&back<=state.unlocked) startLevel(back);
+  localStorage.removeItem(HINT_GAME_PENDING);
   showModal('fa-solid fa-gift','2 ipucu kazandın!','Ödüllü reklam tamamlandı. İki ek ipucu hakkın eklendi.','Devam et');
   return true;
 }
 function requestReward(){
+  refreshHints();
+  if(localStorage.getItem(HINT_PENDING)){showModal('fa-solid fa-hourglass-half','Reklam bekleniyor','Mevcut ödüllü reklam işlemi tamamlanana kadar lütfen bekle.','Tamam');return;}
+  if(state.dailyHintRewardAds>=MAX_DAILY_REWARDED_HINT_ADS){renderHint();showModal('fa-solid fa-lock','Günlük reklam hakkın doldu','Bir günde en fazla 3 kez ödüllü reklam izleyerek ipucu kazanabilirsin. Yarın tekrar deneyebilirsin.','Tamam');return;}
   if(window.Android&&typeof Android.showRewardedAd==='function'){
     const token=`${Date.now()}-${Math.random().toString(36).slice(2,9)}`;
+    saveHintGameSnapshot();
     localStorage.setItem(HINT_PENDING,token);
-    localStorage.setItem('sahinKelimeAvi_new_returnLevel',String(currentLevel));
-    // Android bridge diğer sayfalarda olduğu gibi göreli sayfa adresi bekler.
+    // Premium üyelik bu oyun içindeki ödüllü reklam isteğini atlamamalıdır.
+    // Ödül yalnızca Android tarafındaki reklam tamamlanma callback'i geldikten sonra verilir.
     const target=`kelimeoyunu.html?reward=hint&token=${encodeURIComponent(token)}`;
     try{Android.showRewardedAd(target);}
-    catch(e){localStorage.removeItem(HINT_PENDING);localStorage.removeItem('sahinKelimeAvi_new_returnLevel');showModal('fa-solid fa-triangle-exclamation','Reklam açılamadı','Ödüllü reklam şu anda başlatılamıyor. Lütfen tekrar dene.','Tamam');}
+    catch(e){localStorage.removeItem(HINT_PENDING);localStorage.removeItem(HINT_GAME_PENDING);showModal('fa-solid fa-triangle-exclamation','Reklam açılamadı','Ödüllü reklam şu anda başlatılamıyor. Lütfen tekrar dene.','Tamam');}
   }else{showModal('fa-solid fa-play','2 ipucu kazan','Ek ipucu kazanmak için Şahin Ehliyetim Android uygulamasında ödüllü reklam izleyebilirsin.','Tamam');}
 }
 function applyRewardReturn(){
