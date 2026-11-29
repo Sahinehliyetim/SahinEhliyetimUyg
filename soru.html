@@ -18,6 +18,21 @@ body.dark{--bg:#11110f;--card:#191916;--text:#f7f6ef;--muted:#aaa89e;--line:#302
 .bottom-nav{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);width:min(94%,520px);height:72px;padding:7px;display:flex;align-items:center;justify-content:space-around;gap:4px;background:rgba(255,255,255,.96);border:1px solid rgba(244,196,48,.24);border-radius:24px;box-shadow:0 16px 38px rgba(32,27,10,.14),0 3px 10px rgba(244,196,48,.08);backdrop-filter:blur(18px) saturate(120%);z-index:9999}.bottom-nav button{border:0;background:transparent;min-width:54px;height:56px;padding:0 8px;border-radius:18px;display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#8b877b;font:600 10.5px/1 Poppins,system-ui,sans-serif}.bottom-nav button i{font-size:18px}.bottom-nav button span{display:block;white-space:nowrap}.bottom-nav button.active{background:linear-gradient(135deg,#ffd84d,#f4c430);color:#27220f;box-shadow:0 8px 18px rgba(244,196,48,.28)}.bottom-nav .premium-btn{color:#c18f00}body.dark .bottom-nav{background:rgba(25,25,22,.97);border-color:rgba(244,196,48,.22);box-shadow:0 16px 38px rgba(0,0,0,.45)}body.dark .bottom-nav button{color:#aaa89e}body.dark .bottom-nav button.active{background:linear-gradient(135deg,#ffd84d,#f4c430);color:#27220f}body.dark .bottom-nav .premium-btn{color:#f4c430}
 @media(max-width:390px){.bottom-nav{width:96%;height:70px;bottom:9px}.bottom-nav button{min-width:45px;padding:0 4px;font-size:10px}.bottom-nav button i{font-size:17px}.header h1{font-size:17px}}
 html,body{background-color:var(--bg)!important}body{min-height:100vh;min-height:100dvh;padding-bottom:110px}body.dark{background-color:#11110f!important}body.dark::before{content:"";position:fixed;inset:0;background:#11110f;z-index:-1;pointer-events:none}
+/* Mobil WebView: uzun basma ile metin seçilmesini ve mavi seçimi engelle */
+html, body, body *, body *::before, body *::after {
+  -webkit-user-select: none !important;
+  user-select: none !important;
+  -webkit-touch-callout: none !important;
+  -webkit-tap-highlight-color: transparent !important;
+}
+html::selection, body::selection, body *::selection {
+  background: transparent !important;
+  color: inherit !important;
+}
+html::-moz-selection, body::-moz-selection, body *::-moz-selection {
+  background: transparent !important;
+  color: inherit !important;
+}
 </style>
 <script src="seh-copy-protection.js" defer></script>
 </head>
@@ -205,6 +220,24 @@ function closeSolve(){
   const result=document.getElementById("wrongTestResult");if(result)result.remove();
 }
 renderWrongList();
+
+// Android WebView uzun basma seçimini engelleyen sayfa-özel koruma.
+document.addEventListener("contextmenu", function(event) {
+  event.preventDefault();
+  return false;
+}, true);
+document.addEventListener("selectstart", function(event) {
+  event.preventDefault();
+  return false;
+}, true);
+document.addEventListener("copy", function(event) {
+  event.preventDefault();
+  return false;
+}, true);
+document.addEventListener("cut", function(event) {
+  event.preventDefault();
+  return false;
+}, true);
 </script>
 </body>
 </html>
