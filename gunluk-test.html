@@ -623,7 +623,34 @@ body.dark .choice-card.premium .choice-icon{background:#f4c430!important;color:#
 body.dark .choice-arrow{color:#f4c430!important;}
 body.dark .cancel-btn{background:#24231e!important;color:#aaa89e!important;border-color:#3b392f!important;}
 </style>
-</head>
+<script src="seh-copy-protection.js" defer></script>
+</he>
+<style id="seh-daily-test-root-dark-fix">
+/* Günlük test WebView: html kökünün alt boşlukta açık renkte kalmasını önler. */
+html.dark {
+  --seh-bg: #11110f !important;
+  --seh-surface: #191916 !important;
+  --seh-surface-2: #22221d !important;
+  --seh-text: #f7f6ef !important;
+  --seh-muted: #aaa89e !important;
+  --seh-line: #302f29 !important;
+  --seh-yellow-soft: #332d16 !important;
+  background: #11110f !important;
+  background-color: #11110f !important;
+  background-image: none !important;
+  color: #f7f6ef !important;
+  color-scheme: dark;
+}
+html.dark body,
+body.dark {
+  background: #11110f !important;
+  background-color: #11110f !important;
+  background-image: none !important;
+}
+html, body { min-height: 100% !important; }
+body { min-height: 100vh !important; }
+@supports (min-height: 100dvh) { body { min-height: 100dvh !important; } }
+</style>
 </head>
 
       <body>
@@ -1011,7 +1038,11 @@ document.addEventListener("touchstart", function(){}, {passive:true});
   else if(filename.includes('trafikadabitest')||filename.includes('adaptest')) meta=map.trafikadabi;
 
   // Persist the same theme selection used by the main app.
-  if(localStorage.getItem('theme')==='true') document.body.classList.add('dark');
+  // The WebView can expose the HTML root behind the body at the bottom of
+  // the viewport, so synchronize the theme class on both elements.
+  const dailyTestDarkMode = localStorage.getItem('theme') === 'true';
+  document.documentElement.classList.toggle('dark', dailyTestDarkMode);
+  document.body.classList.toggle('dark', dailyTestDarkMode);
 
   function injectHeader(){
     if(document.querySelector('.seh-quiz-header')) return;
