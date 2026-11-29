@@ -37,6 +37,7 @@ body.dark.game-open #gameScreen.active{background:var(--bg)}
 @media(max-width:380px){.level-stage{padding:11px}.level-stage-grid{gap:7px}.level{border-radius:12px}.game-shell{padding-left:10px;padding-right:10px}.letter{width:clamp(29px,8.2vw,35px)}}
 </style>
 
+<script src="seh-copy-protection.js" defer></script>
 </head>
 <body>
 <div class="app">
@@ -252,8 +253,45 @@ function checkAnswer(){if(answerLocked)return;const actual=chosen.map(x=>x.ch).j
 function nextLevel(){if(!answerLocked)return;if(currentLevel===levels.length){showModal('fa-solid fa-trophy','Tebrikler!',`${levels.length} seviyenin tamamını bitirdin. Ehliyet Kelime Avı ustası oldun!`,'Seviyelere dön',()=>setScreen('homeScreen'));return;}startLevel(Math.min(levels.length,state.unlocked));}
 function useHint(){if(answerLocked)return;if(state.dailyHints<=0){requestReward();return;}const target=norm(levels[currentLevel-1].a);const prefix=Math.min(chosen.length+1,target.length);pool.forEach(x=>x.used=false);chosen=[];hintedIndexes=[];for(let pos=0;pos<prefix;pos++){const idx=pool.findIndex(x=>!x.used&&x.ch===target[pos]);if(idx===-1){showModal('fa-solid fa-circle-exclamation','İpucu kullanılamadı','Bu seviyenin harfleri yeniden hazırlanıyor. Tekrar deneyebilirsin.','Tamam');pool=makePool(levels[currentLevel-1].a);renderPool();return;}pool[idx].used=true;chosen.push(pool[idx]);}hintedIndexes=[prefix-1];state.dailyHints--;state.hintsUsed++;saveState();renderAnswer();renderPool();renderHint();$('checkButton').disabled=chosen.length!==target.length;const slot=$('answerWrap').querySelectorAll('.slot')[prefix-1];if(slot)slot.classList.add('hint-pulse');if(chosen.length===target.length)checkAnswer();}
 function showModal(icon,title,message,button,callback){$('modalIcon').innerHTML=`<i class="${icon}"></i>`;$('modalTitle').textContent=title;$('modalText').textContent=message;$('modalButton').textContent=button;$('modalBg').classList.add('show');$('modalButton').onclick=()=>{$('modalBg').classList.remove('show');callback&&callback();};}
-function requestReward(){if(window.Android&&typeof Android.showRewardedAd==='function'){const token=`${Date.now()}-${Math.random().toString(36).slice(2,9)}`;localStorage.setItem(HINT_PENDING,token);localStorage.setItem('sahinKelimeAvi_new_returnLevel',String(currentLevel));const target=`${location.pathname}?reward=hint&token=${encodeURIComponent(token)}`;try{Android.showRewardedAd(target);}catch(e){localStorage.removeItem(HINT_PENDING);showModal('fa-solid fa-triangle-exclamation','Reklam açılamadı','Ödüllü reklam şu anda başlatılamıyor. Lütfen tekrar dene.','Tamam');}}else{showModal('fa-solid fa-play','2 ipucu kazan','Ek ipucu kazanmak için Şahin Ehliyetim Android uygulamasında ödüllü reklam izleyebilirsin.','Tamam');}}
-function applyRewardReturn(){const params=new URLSearchParams(location.search);if(params.get('reward')!=='hint')return;const token=params.get('token'),pending=localStorage.getItem(HINT_PENDING);if(token&&pending&&token===pending){refreshHints();state.dailyHints+=2;saveState();renderHint();const back=Number(localStorage.getItem('sahinKelimeAvi_new_returnLevel')||0);localStorage.removeItem(HINT_PENDING);localStorage.removeItem('sahinKelimeAvi_new_returnLevel');if(back>=1&&back<=state.unlocked)startLevel(back);showModal('fa-solid fa-gift','2 ipucu kazandın!','Ödüllü reklam tamamlandı. İki ek ipucu hakkın eklendi.','Devam et');}if(history.replaceState)history.replaceState({},document.title,location.pathname);}
+function grantRewardedHints(token){
+  const pending=localStorage.getItem(HINT_PENDING);
+  if(!token || !pending || token!==pending) return false;
+  refreshHints();
+  state.dailyHints+=2;
+  saveState();
+  renderHint();
+  const back=Number(localStorage.getItem('sahinKelimeAvi_new_returnLevel')||0);
+  localStorage.removeItem(HINT_PENDING);
+  localStorage.removeItem('sahinKelimeAvi_new_returnLevel');
+  if(back>=1&&back<=state.unlocked) startLevel(back);
+  showModal('fa-solid fa-gift','2 ipucu kazandın!','Ödüllü reklam tamamlandı. İki ek ipucu hakkın eklendi.','Devam et');
+  return true;
+}
+function requestReward(){
+  if(window.Android&&typeof Android.showRewardedAd==='function'){
+    const token=`${Date.now()}-${Math.random().toString(36).slice(2,9)}`;
+    localStorage.setItem(HINT_PENDING,token);
+    localStorage.setItem('sahinKelimeAvi_new_returnLevel',String(currentLevel));
+    // Android bridge diğer sayfalarda olduğu gibi göreli sayfa adresi bekler.
+    const target=`kelimeoyunu.html?reward=hint&token=${encodeURIComponent(token)}`;
+    try{Android.showRewardedAd(target);}
+    catch(e){localStorage.removeItem(HINT_PENDING);localStorage.removeItem('sahinKelimeAvi_new_returnLevel');showModal('fa-solid fa-triangle-exclamation','Reklam açılamadı','Ödüllü reklam şu anda başlatılamıyor. Lütfen tekrar dene.','Tamam');}
+  }else{showModal('fa-solid fa-play','2 ipucu kazan','Ek ipucu kazanmak için Şahin Ehliyetim Android uygulamasında ödüllü reklam izleyebilirsin.','Tamam');}
+}
+function applyRewardReturn(){
+  const params=new URLSearchParams(location.search);
+  if(params.get('reward')==='hint') grantRewardedHints(params.get('token'));
+  if(history.replaceState&&params.has('reward')) history.replaceState({},document.title,location.pathname);
+}
+// Android tarafındaki mevcut Rewarded Ad köprüsünün reklam tamamlanma callback'i.
+window.adCompleted=function(url){
+  let token=null;
+  try{if(url){const callbackUrl=new URL(url,location.href);token=callbackUrl.searchParams.get('token');}}catch(e){}
+  if(token&&grantRewardedHints(token)) return;
+  const pending=localStorage.getItem(HINT_PENDING);
+  if(pending&&grantRewardedHints(pending)) return;
+  if(url) location.href=url;
+};
 $('categoriesBackButton')?.addEventListener('click',()=>location.href='katagoriler.html');$('backButton').addEventListener('click',()=>setScreen('homeScreen'));$('marketTopButton').addEventListener('click',()=>setScreen('marketScreen'));$('marketHomeButton').addEventListener('click',()=>setScreen('marketScreen'));$('marketBackButton').addEventListener('click',()=>setScreen('homeScreen'));$('statsHomeButton').addEventListener('click',()=>setScreen('statsScreen'));$('statsBackButton').addEventListener('click',()=>setScreen('homeScreen'));$('clearButton').addEventListener('click',clearAnswer);$('checkButton').addEventListener('click',checkAnswer);$('nextButton').addEventListener('click',nextLevel);$('hintButton').addEventListener('click',useHint);$('modalBg').addEventListener('click',e=>{if(e.target===$('modalBg'))$('modalBg').classList.remove('show');});
 refreshHints();renderHome();renderStats();applyRewardReturn();
 </script>
